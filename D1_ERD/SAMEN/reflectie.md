@@ -6,8 +6,8 @@
 
 
  - **Name:** Stef Brouwers (S2)
- - **Studentnr:** 0123456789
- - **Class:** INF207B
+ - **Studentnr:** 0160538-03
+ - **Class:** INF203A
 
 **Year:** 2023-2024
 
@@ -100,20 +100,3 @@ S2 Attributen:
     - follower_id (PK)
     - Score
     - body
-
-Samen: Extra Entiteittypes:
---------------
-- Game Studio
-
-Relatietypes:
--------------
-- Computer Game
-  - was made by
-  - Game Studio
-
-SAMEN Attributen:
---------------
-
-- Game Studio
-  - game studio name
-  - game studio address
