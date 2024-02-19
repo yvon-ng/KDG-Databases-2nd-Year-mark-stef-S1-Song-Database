@@ -1,11 +1,11 @@
-**Team:** INF207_1_TDR_tom_anniek
+**Team:** INF203_16_DB_mark_stef
 
- - **Name:** Tom De Reys (S1)
- - **Studentnr:** 0123456789
- - **Class:** INF207A
+ - **Name:** Mark Ng (S1)
+ - **Studentnr:** 0162253-69
+ - **Class:** INF203A
 
 
- - **Name:** Anniek Cornelis (S2)
+ - **Name:** Stef Brouwers (S2)
  - **Studentnr:** 0123456789
  - **Class:** INF207B
 
@@ -14,53 +14,46 @@
 
 S1: Onderwerp: (veel op veel)
 ------------------------------------
-- A: Players
-- B: Computergames
-- C: Game_servers
-- D: Game_session
-
-
+- A: Songs
+- B: Artists
+- C: Events
+- D: Performances
 
 S1 Relatietypes:
 -------------
-- Player
-    - start
-    - Game_session
--  Computer game
-    - is played in
-    - Game_Session
--  Game_session
+- Song
+    - belongs to
+    - Performance
+-  Artist
+    - performs
+    - Performance
+-  Performance
     - is hosted on
-    - Game_Server
+    - Event
 
 S1 Attributen:
 -----------
-- A: Players
-    - Player_id (PK)
-    - name
-    - email
-    - street
-    - street number
-    - city
-    - country
-- B: Computergames
-    - Game_id (PK)
-    - computergame title
-    - release_date
-    - last updated
-    - patch_title
-- C: Game_servers
-    - Game_server_id
-    - Server_name
-    - region
-- D: Game_session
-    - player_ID, game_id, start_date (PK)
-    - player_ID (FK)
-    - game_ID (FK)
-    - game_server_id (FK)
-    - high score
-    - start_date
-    - Version
+- A: Song
+    - Song_id (PK)
+    - song_title
+    - duration
+    - bpm
+- B: Artist
+    - Artists_id (PK)
+    - real_name
+    - stage_name
+    - nationality
+- C: Event
+    - Event_id (PK)
+    - location
+    - event_date
+    - event_name
+- D: Performance
+    - Artists_id, Song_id (PK)
+    - Event_id (FK)
+    - location
+    - event_date
+    - event_name
 
 
 S2: Onderwerp: (2 niveaus diep)
