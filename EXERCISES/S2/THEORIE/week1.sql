@@ -1,1 +1,1 @@
-select sysdate from dual;
+SELECT table_name FROM all_tables;
