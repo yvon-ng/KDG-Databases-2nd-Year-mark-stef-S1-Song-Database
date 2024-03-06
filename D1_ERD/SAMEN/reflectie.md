@@ -40,20 +40,21 @@ S1 Attributen:
     - bpm
 - B: Artist
     - Artists_id (PK)
-    - real_name
+    - name
+    - surname
     - stage_name
     - nationality
 - C: Event
     - Event_id (PK)
     - location
-    - event_date
+    - event_start_date
+    - event_end_date
     - event_name
 - D: Performance
     - Artists_id, Song_id (PK)
     - Event_id (FK)
-    - location
-    - event_date
-    - event_name
+    - isLive
+    - performance_time
 
 
 S2: Onderwerp: (2 niveaus diep)
