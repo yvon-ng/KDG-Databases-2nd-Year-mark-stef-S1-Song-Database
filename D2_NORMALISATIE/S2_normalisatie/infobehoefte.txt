@@ -1,0 +1,75 @@
+Muziekbeoordelingenrapport
+
+Inleiding
+Het muziekbeoordelingenrapport geeft een overzicht van de recente beoordelingen van verschillende muzieknummers en de bijbehorende artiesten. Dit rapport biedt inzicht in de populariteit en kwaliteit van de nummers op basis van scores gegeven door gebruikers.
+
+Overzicht van beoordeelde nummers
+
+
+1 - "Title" - Pop
+Artiest: Onbekend
+Releasedatum: 1 januari 2022
+Lengte: 3:15
+Reviews: {
+	{
+	By: Jhon from antwerp (jhon@mail.com) 15/02/2000
+	score: 5/10
+	text: pretty meh
+	}
+	{
+	By: Mike from Berlin (mike@mail.com) 10/04/1980
+	Score: 9/10
+	Text: Absolutely love it! Catchy tune and great vocals
+	}
+}
+
+
+2 - "Title" - Rock
+Artiest: Onbekend
+Releasedatum: 15 februari 2022
+Lengte: 4:15
+Reviews: {
+	{
+	By: Jhon from antwerp (jhon@mail.com) 15/02/2000
+	score: 9/10
+	text: pretty gub
+	}
+	{
+	By: Mike from Berlin (mike@mail.com) 10/04/1980
+	Score: 1/10
+	Text: Absolutely hate it! no Catchy tune and bad vocals.
+	}
+}
+
+
+3 - "Title" - Hip Hop
+Artiest: Onbekend
+Releasedatum: 20 maart 2022
+Lengte: 5:30
+Reviews: {
+	{
+	By: Emily from Paris (emily@mail.com) 25/04/2004
+	Score: 6/10
+	Text: Not my style, but I can see why others might like it.
+	}
+}
+
+
+4 - "Title" - Pop
+Artiest: Onbekend
+Releasedatum: 10 april 2022
+Lengte: 2:55
+Reviews: {}
+
+
+5 - "Title" - Jazz
+Artiest: Onbekend
+Releasedatum: 5 mei 2022
+Lengte: 1:50
+Reviews: {
+	{
+	By: Mike from Berlin (mike@mail.com) 10/04/1980
+	Score: 1/10
+	Text: Absolutely hate it! no Catchy tune and bad vocals.
+	}
+}
