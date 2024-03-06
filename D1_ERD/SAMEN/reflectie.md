@@ -59,44 +59,45 @@ S1 Attributen:
 S2: Onderwerp: (2 niveaus diep)
 -----------------------------
 - W: Genre
-- X: Artists (table s1)
-- Y: Followers
-- Z: Reviews
+- X: Song (table s1)
+- Y: Review
+- Z: Person
 
 S2 Relatietypes:
 -------------
-- Artist
-  - is followed by
-  - followers
-- followers
-  - makes
+- Genre
+  - Has many 
+  - songs
+- song
+  - has many
   - reviews
 - review
-  - is made by 
-  - follower
-- review
-  - is about a 
+  - is about a
   - song
+- person
+  - makes
+  - reviews
 
 S2 Attributen:
 --------------
 - W: Genre
     - genre_id (PK)
     - name
-- X: Artists
-    - artist_ID (PK)
+- X: Song.
+    - song_ID (PK)
     - Name
-    - Biography
+    - ReleaseDate
+    - Lenght
     - genre_id (FK)
-- Y: Followers
-    - follower_id (PK)
-    - artist_id (FK)
+- Y: Reviews
+  - song_id (PK)
+  - Person_id (PK)
+  - Score
+  - body
+  - review_date
+- Z: Person
+    - Person_id (PK)
     - name
     - birthday
     - email
     - location
-- Z: Reviews
-    - song_id (PK)
-    - follower_id (PK)
-    - Score
-    - body

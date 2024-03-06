@@ -65,7 +65,7 @@
     <column id="COL15" populated="true" UUID="5a676eb4-7aac-4fcb-999f-e44a25d0a240" autoIncrement="false" autoIncrementSequenceName="Song_song_id_seq" defaultValue="" name="song_id" nullable="0" physicalName="song_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
      <remarks></remarks>
     </column>
-    <column id="COL16" populated="true" UUID="07d3dc4e-9500-4d1d-9497-c2fe12cbde96" autoIncrement="false" autoIncrementSequenceName="Person_follower_id_seq" defaultValue="" name="follower_id" nullable="0" physicalName="follower_id" precision="0" primaryKeySeq="1" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+    <column id="COL16" populated="true" UUID="07d3dc4e-9500-4d1d-9497-c2fe12cbde96" autoIncrement="false" autoIncrementSequenceName="Person_person_id_seq" defaultValue="" name="person_id" nullable="0" physicalName="person_id" precision="0" primaryKeySeq="1" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
      <remarks></remarks>
     </column>
     <column id="COL17" populated="true" UUID="6dfd7c0b-3be3-41f2-8083-699800a9662a" autoIncrement="false" autoIncrementSequenceName="review_scores_seq" defaultValue="" name="Score" nullable="0" physicalName="scores" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="8" userDefinedTypeUUID="4fc90970-b2e5-41dd-911c-cc605d87e7a8" >
@@ -85,14 +85,14 @@
     <folder id="FOLTAB144" populated="true" name="Indices" physicalName="Indices" type="4">
     <index id="IDX20" populated="true" UUID="3fb90285-68c3-412a-9650-3cf88ffab158" clustered="false" name="review_pk" physicalName="review_pk" primaryKeyIndex="true" unique="false" >
      <index-column id="IDC21" populated="true" UUID="d2687d40-504d-4bf2-a14d-48a15f87afdc" ascendingOrDescending="UNSPECIFIED" column-ref="COL15" name="song_id" physicalName="song_id" />
-     <index-column id="IDC22" populated="true" UUID="4e1cc047-5c21-4dbf-8489-56bb14c13486" ascendingOrDescending="UNSPECIFIED" column-ref="COL16" name="follower_id" physicalName="follower_id" />
+     <index-column id="IDC22" populated="true" UUID="4e1cc047-5c21-4dbf-8489-56bb14c13486" ascendingOrDescending="UNSPECIFIED" column-ref="COL16" name="person_id" physicalName="person_id" />
     </index>
    </folder>
   </table>
   <table id="TAB23" populated="true" UUID="2b36ae50-3b79-4db3-ae3c-fbd415a7fcd8" name="Person" objectType="TABLE" physicalName="Person" >
    <remarks></remarks>
    <folder id="FOLTAB231" populated="true" name="Columns" physicalName="Columns" type="1">
-    <column id="COL24" populated="true" UUID="f2a483cc-0a0f-4375-9028-4d28ec265f91" autoIncrement="true" autoIncrementSequenceName="Person_follower_id_seq" defaultValue="" name="follower_id" nullable="0" physicalName="follower_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+    <column id="COL24" populated="true" UUID="f2a483cc-0a0f-4375-9028-4d28ec265f91" autoIncrement="true" autoIncrementSequenceName="Person_person_id_seq" defaultValue="" name="person_id" nullable="0" physicalName="person_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
      <remarks></remarks>
     </column>
     <column id="COL25" populated="true" UUID="9f693b39-09ef-45b9-83a6-c25fd18a7c4b" autoIncrement="false" autoIncrementSequenceName="Person_namess_seq" defaultValue="" name="Name" nullable="0" physicalName="namess" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
@@ -114,7 +114,7 @@
     </folder>
     <folder id="FOLTAB234" populated="true" name="Indices" physicalName="Indices" type="4">
     <index id="IDX29" populated="true" UUID="e59f8e6a-3889-4ea6-b091-c34f99e3d6ae" clustered="false" name="person_pk" physicalName="followerbase_pk" primaryKeyIndex="true" unique="false" >
-     <index-column id="IDC30" populated="true" UUID="fd8b5b95-858f-42d8-8f8f-e87f18c82c76" ascendingOrDescending="UNSPECIFIED" column-ref="COL24" name="follower_id" physicalName="follower_id" />
+     <index-column id="IDC30" populated="true" UUID="fd8b5b95-858f-42d8-8f8f-e87f18c82c76" ascendingOrDescending="UNSPECIFIED" column-ref="COL24" name="person_id" physicalName="person_id" />
     </index>
    </folder>
   </table>
