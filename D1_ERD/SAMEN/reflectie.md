@@ -36,7 +36,7 @@ S1 Attributen:
 - A: Song
     - Song_id (PK)
     - song_title
-    - duration
+    - genre
     - bpm
 - B: Artist
     - Artists_id (PK)
@@ -54,7 +54,7 @@ S1 Attributen:
     - Artists_id, Song_id (PK)
     - Event_id (FK)
     - isLive
-    - performance_time
+    - performance_duration
 
 
 S2: Onderwerp: (2 niveaus diep)

@@ -19,7 +19,7 @@
     <column id="COL3" populated="true" UUID="99b048d6-f5d3-4fbd-a217-fa4f039c91a6" autoIncrement="false" autoIncrementSequenceName="songs_song_title_seq" defaultValue="" name="song_title" nullable="0" physicalName="song_title" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
-    <column id="COL4" populated="true" UUID="b86f4f55-3066-465a-b24c-8d8a2bf1d356" autoIncrement="false" autoIncrementSequenceName="songs_duration_seq" defaultValue="" name="duration" nullable="0" physicalName="duration" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="6" userDefinedTypeUUID="7e55bcd0-7606-4153-b749-9c397f12c4d8" >
+    <column id="COL4" populated="true" UUID="b86f4f55-3066-465a-b24c-8d8a2bf1d356" autoIncrement="false" autoIncrementSequenceName="songs_genre_seq" defaultValue="" name="genre" nullable="0" physicalName="genre" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
     <column id="COL5" populated="true" UUID="74d2e84d-4093-438a-ae09-60fb1c878aa6" autoIncrement="false" autoIncrementSequenceName="songs_bpm_seq" defaultValue="" name="bpm" nullable="0" physicalName="bpm" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
@@ -80,7 +80,7 @@
     <column id="COL20" populated="true" UUID="ec15829f-9029-4fe0-bd8d-b560c9bfd49a" autoIncrement="false" autoIncrementSequenceName="performances_isLive_seq" defaultValue="" name="isLive" nullable="0" physicalName="isLive" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="16" userDefinedTypeUUID="a26374aa-3026-4bb8-b564-eb2e186dfa5d" >
      <remarks></remarks>
     </column>
-    <column id="COL21" populated="true" UUID="3623cf59-f9a8-489b-baf9-47bd4fea4a7b" autoIncrement="false" autoIncrementSequenceName="performances_performance_time_seq" defaultValue="" name="performance_time" nullable="0" physicalName="performance_time" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="93" userDefinedTypeUUID="6497d8de-0e00-40d6-a42e-e2adca83be64" >
+    <column id="COL21" populated="true" UUID="3623cf59-f9a8-489b-baf9-47bd4fea4a7b" autoIncrement="false" autoIncrementSequenceName="performances_performance_duration_seq" defaultValue="" name="performance_duration" nullable="0" physicalName="performance_duration" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="93" userDefinedTypeUUID="6497d8de-0e00-40d6-a42e-e2adca83be64" >
      <remarks></remarks>
     </column>
     </folder>
@@ -143,7 +143,7 @@
   <table-pane table-ref="TAB1" x="113" y="174" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
   <table-pane table-ref="TAB8" x="1260" y="170" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
   <table-pane table-ref="TAB16" x="649" y="179" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB25" x="665" y="450" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB25" x="675" y="560" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
   <table-link relationship-ref="REL37" pkConnection="0.4977578475336323" fkConnection="0.49416342412451364" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="72"/>
   <table-link relationship-ref="REL35" pkConnection="0.5052631578947369" fkConnection="0.42342342342342343" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="18"/>
   <table-link relationship-ref="REL33" pkConnection="0.5263157894736842" fkConnection="0.40540540540540543" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="33"/>
