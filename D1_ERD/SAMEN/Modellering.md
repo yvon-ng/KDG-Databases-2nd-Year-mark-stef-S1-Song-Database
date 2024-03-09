@@ -67,6 +67,5 @@
 [//]: # (- Tabel player_locations heeft gewijzigde samengestelde sleutel omdat je als speler bijvoorbeeld verschillende)
 [//]: # (  huureigendommen kunt hebben.)
 [//]: # (    - PK: &#40;Player_id, location_id, startdatum&#41;)
-
-![Finaal Model](Finaal_ERD_M2.png)
-
+[Finaal Model](..%2F..%2FD2_NORMALISATIE%2FSAMEN_integratie%2Fdb_integratie_s12.pdf)
+![Finaal Model](..%2F..%2FD2_NORMALISATIE%2FSAMEN_integratie%2Fdb_integratie_s12.png)

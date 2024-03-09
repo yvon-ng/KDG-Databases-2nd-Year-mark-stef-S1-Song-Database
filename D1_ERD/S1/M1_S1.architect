@@ -68,10 +68,10 @@
   <table id="TAB16" populated="true" UUID="67573893-af52-40af-a3a0-c8d09a1cf25a" name="Performance" objectType="TABLE" physicalName="performances" >
    <remarks></remarks>
    <folder id="FOLTAB161" populated="true" name="Columns" physicalName="Columns" type="1">
-    <column id="COL17" populated="true" UUID="a4b6df5a-6b72-4278-bcb3-e8ec4b5ad7a5" autoIncrement="false" autoIncrementSequenceName="performances_artist_id_seq" defaultValue="" name="artist_id" nullable="0" physicalName="artist_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+    <column id="COL17" populated="true" UUID="a4b6df5a-6b72-4278-bcb3-e8ec4b5ad7a5" autoIncrement="false" autoIncrementSequenceName="performances_artist_id_seq" defaultValue="" name="artist_id" nullable="0" physicalName="artist_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" source-column-ref="COL9" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
-    <column id="COL18" populated="true" UUID="6ae77731-5756-4223-a1a5-c71d3b46dd8a" autoIncrement="false" autoIncrementSequenceName="performances_song_id_seq" defaultValue="" name="song_id" nullable="0" physicalName="song_id" precision="0" primaryKeySeq="1" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+    <column id="COL18" populated="true" UUID="6ae77731-5756-4223-a1a5-c71d3b46dd8a" autoIncrement="false" autoIncrementSequenceName="performances_song_id_seq" defaultValue="" name="song_id" nullable="0" physicalName="song_id" precision="0" primaryKeySeq="1" referenceCount="1" scale="0" source-column-ref="COL2" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
     <column id="COL19" populated="true" UUID="1c1d6f9e-27c8-4c91-b9e8-ec6c919bce68" autoIncrement="false" autoIncrementSequenceName="performances_cover_id_seq" defaultValue="" name="event_id" nullable="0" physicalName="event_id" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
