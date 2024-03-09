@@ -6,8 +6,8 @@ Het muziekbeoordelingenrapport geeft een overzicht van de recente beoordelingen 
 Overzicht van beoordeelde nummers
 
 
-1 - "Title" - Pop
-Artiest: Onbekend
+1 - "Dance with me" - Pop
+Artiest: CORBAL
 Releasedatum: 1 januari 2022
 Lengte: 3:15
 Reviews: {
@@ -24,8 +24,8 @@ Reviews: {
 }
 
 
-2 - "Title" - Rock
-Artiest: Onbekend
+2 - "Blackout" - Rock
+Artiest: CHVSE
 Releasedatum: 15 februari 2022
 Lengte: 4:15
 Reviews: {
@@ -42,8 +42,8 @@ Reviews: {
 }
 
 
-3 - "Title" - Hip Hop
-Artiest: Onbekend
+3 - "Cherry blossoms" - Hip Hop
+Artiest: Shady Moon
 Releasedatum: 20 maart 2022
 Lengte: 5:30
 Reviews: {
@@ -55,15 +55,15 @@ Reviews: {
 }
 
 
-4 - "Title" - Pop
-Artiest: Onbekend
+4 - "as it was" - Pop
+Artiest: Harry styles
 Releasedatum: 10 april 2022
 Lengte: 2:55
 Reviews: {}
 
 
-5 - "Title" - Jazz
-Artiest: Onbekend
+5 - "Babydoll" - Jazz
+Artiest: Dominic Fike
 Releasedatum: 5 mei 2022
 Lengte: 1:50
 Reviews: {
