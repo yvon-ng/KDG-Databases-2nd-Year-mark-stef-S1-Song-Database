@@ -53,13 +53,13 @@ VALUES ('jhon',
 insert into REVIEWER(names, birthdays, emails, country_code, city)
 VALUES ('Mike',
         '1980-04-10',
-        'mike@mail.com',
+        'mike@example.com',
         'GR',
         'Berlin');
 insert into REVIEWER(names, birthdays, emails, country_code, city)
-VALUES ('Emily',
+VALUES ('Amelie',
         '2022-03-20',
-        'emily@example.com',
+        'amelie@example.com',
         'FR',
         'Paris');
 insert into REVIEWER(names, birthdays, emails, country_code, city)
@@ -74,20 +74,34 @@ VALUES ('Domenique',
         'Domenique@example.com',
         'NL',
         'Amsterdam');
-
-
-
-
-
-
-
-
-
-
-    Review-tabel
-song_id	person_id	Score	Body	review_date
-1	1	4.5	Great song!	2022-01-05
-1	2	3.0	Not my favorite	2022-01-06
-2	3	5.0	Amazing track!	2022-02-20
-3	4	4.0	Good beat	2022-03-25
-4	5	4.5	Awesome melody	2022-04-15
+--Reviews
+insert into REVIEW(song_id, reviewer_id, scores, bodys, reviewdates)
+VALUES ((select SONG_ID from SONG where TITLES = 'Dance with me'),
+        (select REVIEWER_ID from REVIEWER where EMAILS = 'jhon@mail.com'),
+        5.6,
+        'pretty meh',
+        '2023-02-02');
+insert into REVIEW(song_id, reviewer_id, scores, bodys, reviewdates)
+VALUES ((select SONG_ID from SONG where TITLES = 'Dance with me'),
+        (select REVIEWER_ID from REVIEWER where EMAILS = 'mike@mail.com'),
+        9.8,
+        'very good song',
+        '2023-04-02');
+insert into REVIEW(song_id, reviewer_id, scores, bodys, reviewdates)
+VALUES ((select SONG_ID from SONG where TITLES = 'Blackout'),
+        (select REVIEWER_ID from REVIEWER where EMAILS = 'jhon@mail.com'),
+        9,
+        'pretty gud',
+        '2022-04-02');
+insert into REVIEW(song_id, reviewer_id, scores, bodys, reviewdates)
+VALUES ((select SONG_ID from SONG where TITLES = 'as it was'),
+        (select REVIEWER_ID from REVIEWER where EMAILS = 'amelie@mail.com'),
+        10,
+        'omg my fav',
+        '2022-04-02');
+insert into REVIEW(song_id, reviewer_id, scores, bodys, reviewdates)
+VALUES ((select SONG_ID from SONG where TITLES = 'Babydoll'),
+        (select REVIEWER_ID from REVIEWER where EMAILS = 'jhon@mail.com'),
+        8.9,
+        'its pretty fire but can be more catchty',
+        '2022-09-02');

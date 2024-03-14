@@ -12,7 +12,7 @@ Releasedatum: 1 januari 2022
 Lengte: 3:15
 Reviews: {
 	{
-	By: Jhon from antwerp (jhon@mail.com) 15/02/2000
+	By: Jhon from antwerp (jhon@mail.com) 15/02/2023
 	score: 5/10
 	text: pretty meh
 	}
@@ -57,7 +57,7 @@ Reviews: {
 
 4 - "as it was" - Pop
 Artiest: Harry styles
-Releasedatum: 10 april 2022
+Releasedatum: 10 april 2002
 Lengte: 2:55
 Reviews: {}
 
