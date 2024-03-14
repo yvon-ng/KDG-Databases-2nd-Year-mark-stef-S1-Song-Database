@@ -7,6 +7,7 @@ BEGIN
     execute immediate 'drop table Song cascade constraints purge';
     execute immediate 'drop table Performance cascade constraints purge';
     execute immediate 'drop table review cascade constraints purge';
+    execute immediate 'drop table Country cascade constraints purge';
 EXCEPTION
     WHEN OTHERS THEN
         IF SQLCODE = -942 THEN
@@ -57,13 +58,13 @@ CREATE TABLE Reviewer
 --    surnames     VARCHAR2(150) NOT NULL,
     Birthdays    DATE                 NOT NULL,
     emails       VARCHAR2(150) unique NOT NULL,
-    country_code char(2),
-    city         VARCHAR2(150),
+    country_id number               not null,
+--     city         VARCHAR2(150),
     CONSTRAINT REVIEWER_ID PRIMARY KEY (reviewer_id),
-    CONSTRAINT email_format_check CHECK (REGEXP_LIKE(emails, '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')),
-    CONSTRAINT country_lenght CHECK (length(country_code) = 2),
-    CONSTRAINT country_upper CHECK (country_code = upper(country_code)),
-    CONSTRAINT city_initcap CHECK (city = initcap(city))
+    CONSTRAINT email_format_check CHECK (REGEXP_LIKE(emails, '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'))
+--     CONSTRAINT country_lenght CHECK (length(country_code) = 2),
+--     CONSTRAINT country_upper CHECK (country_code = upper(country_code)),
+--     CONSTRAINT city_initcap CHECK (city = initcap(city))
 );
 
 
@@ -102,11 +103,23 @@ CREATE TABLE review
     CONSTRAINT REVIEW_PK PRIMARY KEY (song_id, reviewer_id),
     CONSTRAINT score_in_range check (scores >= 0 AND scores <= 10)
 );
-
+create table Country
+(
+    country_id   number primary key,
+    letter_code  char(2) unique not null,
+    country_name varchar(70)    not null,
+    constraint letter_code_capital check ( letter_code = upper(letter_code) )
+);
 
 --FK
+alter table REVIEWER
+    add constraint REVIEWER_COUNTRY_FK
+        foreign key (country_id)
+            references Country (country_id)
+                not deferrable;
+
 ALTER TABLE Performance
-    ADD CONSTRAINT COVERS_ALBUMS_FK
+    ADD CONSTRAINT EVENT_FK
         FOREIGN KEY (event_id)
             REFERENCES Event (event_id)
                 NOT DEFERRABLE;
