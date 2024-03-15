@@ -4,12 +4,12 @@ Milestone 3: Creatie Databank en Security
     Identity columns
 ---
 - Mandatory
-    - A: players: player_id
-    - B/X: computergames: game_id
+    - A: songs: song_id
+    - B/X: artists: artist_id
     - Y: youtubevideos: video_id
     - Z: youtubechannels: channel_id
 - other:
-    - C: gameservers: server_id
+    - C: events: event_id
     - W: videocategories: category_id
     - gamestudios: studio_id
     - Locations: location_id
