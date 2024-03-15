@@ -1,15 +1,3 @@
--- Delete all data from Performance table
-DELETE FROM Performance;
-
--- Delete all data from Song table
-DELETE FROM Song;
-
--- Delete all data from Artist table
-DELETE FROM Artist;
-
--- Delete all data from Event table
-DELETE FROM Event;
-
 -- Inserting sample data into Event table
 INSERT INTO Event (names, start_dates, end_dates, locations)
 VALUES ('SXSW Music Festival', TO_DATE('2024-03-11', 'YYYY-MM-DD'), TO_DATE('2024-03-20', 'YYYY-MM-DD'), 'Austin, Texas');

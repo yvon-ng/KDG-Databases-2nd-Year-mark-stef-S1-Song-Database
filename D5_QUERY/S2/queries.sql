@@ -1,13 +1,17 @@
---TABLE overview
-select 'S1-A : Songs' as table_name,(select count(*) from SONG )  as amount_rows from dual union
-select 'S1-B : Artists' ,(select count(*) from  ARTIST) from dual union
-select 'S1-C : Events' ,(select count(*) from EVENT) from dual union
-select 'S1-D : Performances' ,(select count(*) from PERFORMANCE) from dual union
-select 'S2-W : Genre' ,(select count(*) from GENRE ) from dual union
-select 'S2-X : Song' ,(select count(*) from  SONG) from dual union
-select 'S2-Y : Review' ,(select count(*) from REVIEW ) from dual union
-select 'S2-Z : Person' ,(select count(*) from PERSON ) from dual union
-select 'S2_  : Country' ,(select count(*) from COUNTRY ) from dual;
---S1 query
+--constraint bewijs
+-- valid email cnonstraint
+insert into person(names, birthdays, emails, country_id)
+VALUES ('EmailTest',
+        TO_DATE(' 2024-03-15 ', ' YYYY-MM-DD '),
+        'geenemail@mail',
+        (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'FR'));
 
---S2 query
+insert into REVIEW(song_id, person_id, scores, bodies, review_dates)
+VALUES ((select SONG_ID from SONG where TITLES = 'Shape of You'),
+        (select person_ID from person where EMAILS = 'jhon@example.com'),
+        56,
+        'very good',
+        TO_DATE(' 202-03-15 ', ' YYYY-MM-DD '));
+
+insert into COUNTRY(country_id, letter_code, country_name)
+VALUES (6000, 'fk','Fake Country')

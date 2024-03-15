@@ -1,23 +1,3 @@
--- Delete existing data
-DELETE
-FROM REVIEW;
-DELETE
-FROM PERSON;
-DELETE
-FROM COUNTRY;
-DELETE
-FROM PERFORMANCE;
-DELETE
-FROM SONG;
-DELETE
-FROM GENRE;
-DELETE
-FROM ARTIST;
-DELETE
-FROM EVENT;
-
-commit;
-
 --country https://www.iban.com/country-codes
 INSERT INTO Country (COUNTRY_ID, LETTER_CODE, COUNTRY_NAME)
 WITH names AS (SELECT 004 AS code, 'AF' AS abbreviation, 'Afghanistan' AS name
