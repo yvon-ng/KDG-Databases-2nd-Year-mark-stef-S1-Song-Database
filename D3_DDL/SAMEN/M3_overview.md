@@ -62,13 +62,12 @@ group by P.NAMES || ' (' ||p.EMAILS || ')', P.BIRTHDAYS, CU.LETTER_CODE;
 
 ## Bewijs Domeinen - constraints M2
 ### S1
-- Player: zipcodes - minimum 4 characters
-TODO
-![S1_bewijs_zipcodes.png](screenshots%2FS1_bewijs_zipcodes.png)
+- Song: bpm - moet onder 1000
+![song_bpm_constraint.png](../../D5_QUERY/S1/constraints/song_bpm_constraint.png)
+- 
+- Event: end_date > start_date 
+![event_endDate_startDate_constraint.png](../../D5_QUERY/S1/constraints/event_endDate_startDate_constraint.png)
 
-- Computergame: release_date < last_updated
-  TODO
-![S1_bewijs_computergames_date.png](screenshots%2FS1_bewijs_computergames_date.png)
 ### S2
 - email van persoon moet een echte email zijn
 ![email_format_check.png](..%2F..%2FD5_QUERY%2FS2%2Fconstraints%2Femail_format_check.png)

@@ -1,5 +1,5 @@
 --constraint bewijs
--- valid email cnonstraint
+-- valid email constraint
 insert into person(names, birthdays, emails, country_id)
 VALUES ('EmailTest',
         TO_DATE(' 2024-03-15 ', ' YYYY-MM-DD '),

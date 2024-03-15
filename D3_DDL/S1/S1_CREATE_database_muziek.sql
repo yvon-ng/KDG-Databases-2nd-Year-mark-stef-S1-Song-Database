@@ -22,7 +22,7 @@ CREATE TABLE Event
     end_dates   DATE          NOT NULL,
     locations   VARCHAR2(150) NOT NULL,
     CONSTRAINT EVENT_ID PRIMARY KEY (event_id),
-    constraint endDate_after_beginDate check ( end_dates > start_dates )
+    constraint endDate_after_startDate check ( end_dates > start_dates )
 );
 
 

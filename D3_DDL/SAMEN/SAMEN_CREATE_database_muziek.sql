@@ -26,7 +26,7 @@ CREATE TABLE Event
     end_dates   DATE          NOT NULL,
     locations   VARCHAR2(150) NOT NULL,
     CONSTRAINT EVENT_ID PRIMARY KEY (event_id),
-    constraint endDate_after_beginDate check ( end_dates > start_dates )
+    constraint endDate_after_startDate check ( end_dates > start_dates )
 );
 
 
@@ -107,8 +107,8 @@ create table Country
 );
 
 --FK
-alter table person
-    add constraint person_COUNTRY_FK
+alter table Person
+    add constraint PERSON_COUNTRY_FK
         foreign key (country_id)
             references Country (country_id)
                 not deferrable;
