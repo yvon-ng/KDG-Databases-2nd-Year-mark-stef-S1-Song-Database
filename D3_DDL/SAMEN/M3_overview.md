@@ -64,7 +64,7 @@ group by P.NAMES || ' (' ||p.EMAILS || ')', P.BIRTHDAYS, CU.LETTER_CODE;
 ### S1
 - Song: bpm - moet onder 1000
 ![song_bpm_constraint.png](../../D5_QUERY/S1/constraints/song_bpm_constraint.png)
-- 
+
 - Event: end_date > start_date 
 ![event_endDate_startDate_constraint.png](../../D5_QUERY/S1/constraints/event_endDate_startDate_constraint.png)
 
@@ -85,13 +85,28 @@ group by P.NAMES || ' (' ||p.EMAILS || ')', P.BIRTHDAYS, CU.LETTER_CODE;
 
 ### S2:
 - view
-![S2_view_WXYZ.png](screenshots/S2_view_WXYZ.png)   
-
-- overzicht system privileges
+```oraclesqlplus
+create or replace view S2_view as
+(
+select song_id, titles, releasedates, lengths, S.genre_id, bpms, names
+from SONG S
+         join PROJECT.GENRE G on S.GENRE_ID = G.GENRE_ID
+    );
+```
+![view_S2.png](..%2FS2%2Fimg%2Fview_S2.png)
+## overzicht system privileges
 ![dict_tab_privs.png](screenshots/dict_tab_privs.png)
 
-- S1: 
+### S1: 
 ![S1_bewijs_syn_DML_DDL.png](screenshots/S1_bewijs_syn_DML_DDL.png)
 
-- S2:
-![S2_bewijs_insertKeyPresserved.png](screenshots/S2_bewijs_insertKeyPresserved.png)
+### S2:
+```oraclesqlplus
+insert into S2_VIEW(titles, releasedates, lengths, genre_id, bpms)
+values ('InsertFromView',
+        TO_DATE('2004-02-16', 'YYYY-MM-DD'),
+        INTERVAL '5:16' minute to second,
+        (select genre_id from GENRE where names = 'Pop'),
+        160)
+````
+![bewijs_insert_view.png](..%2FS2%2Fimg%2Fbewijs_insert_view.png)
