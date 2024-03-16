@@ -87,10 +87,7 @@
     <column id="COL23" populated="true" UUID="39782075-46b9-48ed-b3cd-a3eb959724de" autoIncrement="false" autoIncrementSequenceName="Reviewer_emails_seq" defaultValue="" name="Email" nullable="0" physicalName="emails" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks>must be valid email</remarks>
     </column>
-    <column id="COL24" populated="true" UUID="cb6bf934-deb0-496a-bc0b-6779e02b811c" autoIncrement="false" autoIncrementSequenceName="Reviewer_locations_seq" defaultValue="" name="Location" nullable="1" physicalName="locations" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
-     <remarks></remarks>
-    </column>
-    <column id="COL25" populated="true" UUID="9f0b9b1b-1b1f-4e80-9808-dbaff02d3fd4" autoIncrement="false" autoIncrementSequenceName="Country_country_id_seq" defaultValue="" name="country_id" nullable="0" physicalName="country_id" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+    <column id="COL24" populated="true" UUID="9f0b9b1b-1b1f-4e80-9808-dbaff02d3fd4" autoIncrement="false" autoIncrementSequenceName="Country_country_id_seq" defaultValue="" name="country_id" nullable="0" physicalName="country_id" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
     </folder>
@@ -99,192 +96,189 @@
     <folder id="FOLTAB192" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
     </folder>
     <folder id="FOLTAB194" populated="true" name="Indices" physicalName="Indices" type="4">
-    <index id="IDX26" populated="true" UUID="6ec5f94d-f3d6-4306-8092-7944c7dc9f43" clustered="false" name="Reviewer_id" physicalName="REVIEWER_ID" primaryKeyIndex="true" unique="false" >
-     <index-column id="IDC27" populated="true" UUID="0a283406-971b-4a32-ae48-b14fc8afc6be" ascendingOrDescending="UNSPECIFIED" column-ref="COL20" name="reviewer_id" physicalName="reviewer_id" />
+    <index id="IDX25" populated="true" UUID="6ec5f94d-f3d6-4306-8092-7944c7dc9f43" clustered="false" name="Reviewer_id" physicalName="REVIEWER_ID" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC26" populated="true" UUID="0a283406-971b-4a32-ae48-b14fc8afc6be" ascendingOrDescending="UNSPECIFIED" column-ref="COL20" name="reviewer_id" physicalName="reviewer_id" />
     </index>
    </folder>
   </table>
-  <table id="TAB28" populated="true" UUID="61b96548-dbfd-4d40-9648-2b3830f403be" name="Genre" objectType="TABLE" physicalName="Genre" >
+  <table id="TAB27" populated="true" UUID="61b96548-dbfd-4d40-9648-2b3830f403be" name="Genre" objectType="TABLE" physicalName="Genre" >
    <remarks></remarks>
-   <folder id="FOLTAB281" populated="true" name="Columns" physicalName="Columns" type="1">
-    <column id="COL29" populated="true" UUID="834ed5af-a3be-410f-886b-7c27cdbeab8d" autoIncrement="true" autoIncrementSequenceName="Genre_genre_id_seq_1" defaultValue="" name="genre_id" nullable="0" physicalName="genre_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+   <folder id="FOLTAB271" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL28" populated="true" UUID="834ed5af-a3be-410f-886b-7c27cdbeab8d" autoIncrement="true" autoIncrementSequenceName="Genre_genre_id_seq_1" defaultValue="" name="genre_id" nullable="0" physicalName="genre_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
      <remarks></remarks>
     </column>
-    <column id="COL30" populated="true" UUID="6776b661-eb09-4d74-8496-28bbb6455bff" autoIncrement="false" autoIncrementSequenceName="Genre_names_seq" defaultValue="" name="Name" nullable="0" physicalName="names" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL29" populated="true" UUID="6776b661-eb09-4d74-8496-28bbb6455bff" autoIncrement="false" autoIncrementSequenceName="Genre_names_seq" defaultValue="" name="Name" nullable="0" physicalName="names" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
     </folder>
-    <folder id="FOLTAB283" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    <folder id="FOLTAB273" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
     </folder>
-    <folder id="FOLTAB282" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    <folder id="FOLTAB272" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
     </folder>
-    <folder id="FOLTAB284" populated="true" name="Indices" physicalName="Indices" type="4">
-    <index id="IDX31" populated="true" UUID="2700d1d9-2fa9-4350-845a-4a581952a298" clustered="false" name="genre_id" physicalName="GENRE_ID" primaryKeyIndex="true" unique="false" >
-     <index-column id="IDC32" populated="true" UUID="6ce59f41-3965-4c9c-9efc-67ba48fb53b3" ascendingOrDescending="UNSPECIFIED" column-ref="COL29" name="genre_id" physicalName="genre_id" />
+    <folder id="FOLTAB274" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX30" populated="true" UUID="2700d1d9-2fa9-4350-845a-4a581952a298" clustered="false" name="genre_id" physicalName="GENRE_ID" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC31" populated="true" UUID="6ce59f41-3965-4c9c-9efc-67ba48fb53b3" ascendingOrDescending="UNSPECIFIED" column-ref="COL28" name="genre_id" physicalName="genre_id" />
     </index>
    </folder>
   </table>
-  <table id="TAB33" populated="true" UUID="7202d32c-accf-43ee-afde-6eb948e48e63" name="Artist" objectType="TABLE" physicalName="Artist" >
+  <table id="TAB32" populated="true" UUID="7202d32c-accf-43ee-afde-6eb948e48e63" name="Artist" objectType="TABLE" physicalName="Artist" >
    <remarks></remarks>
-   <folder id="FOLTAB331" populated="true" name="Columns" physicalName="Columns" type="1">
-    <column id="COL34" populated="true" UUID="df35197f-9da1-43d7-8bfa-ddfc7e023646" autoIncrement="true" autoIncrementSequenceName="artists_artist_id_seq" defaultValue="" name="artist_id" nullable="0" physicalName="artist_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+   <folder id="FOLTAB321" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL33" populated="true" UUID="df35197f-9da1-43d7-8bfa-ddfc7e023646" autoIncrement="true" autoIncrementSequenceName="artists_artist_id_seq" defaultValue="" name="artist_id" nullable="0" physicalName="artist_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
-    <column id="COL35" populated="true" UUID="27c702a4-e561-4513-ac65-8b4a000cf465" autoIncrement="false" autoIncrementSequenceName="artists_names_seq" defaultValue="" name="Name" nullable="1" physicalName="names" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL34" populated="true" UUID="27c702a4-e561-4513-ac65-8b4a000cf465" autoIncrement="false" autoIncrementSequenceName="artists_names_seq" defaultValue="" name="Name" nullable="1" physicalName="names" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
-    <column id="COL36" populated="true" UUID="5613fe87-52d5-44b7-8c6e-3936903fd1e5" autoIncrement="false" autoIncrementSequenceName="artists_surnames_seq" defaultValue="" name="Surname" nullable="1" physicalName="surnames" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL35" populated="true" UUID="5613fe87-52d5-44b7-8c6e-3936903fd1e5" autoIncrement="false" autoIncrementSequenceName="artists_surnames_seq" defaultValue="" name="Surname" nullable="1" physicalName="surnames" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
-    <column id="COL37" populated="true" UUID="16a77c40-7362-4448-a05a-ef34d280e300" autoIncrement="false" autoIncrementSequenceName="artists_stagenames_seq" defaultValue="" name="Stagename" nullable="0" physicalName="stagenames" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL36" populated="true" UUID="16a77c40-7362-4448-a05a-ef34d280e300" autoIncrement="false" autoIncrementSequenceName="artists_stagenames_seq" defaultValue="" name="Stagename" nullable="0" physicalName="stagenames" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
-    <column id="COL38" populated="true" UUID="2e25ac1b-9e64-4ed5-a436-3d9502048993" autoIncrement="false" autoIncrementSequenceName="artists_nationalitys_seq" defaultValue="" name="Nationality" nullable="1" physicalName="nationalitys" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
-     <remarks></remarks>
-    </column>
-    <column id="COL39" populated="true" UUID="ffc8197a-5056-4615-bf1d-22984280717c" autoIncrement="false" autoIncrementSequenceName="Country_country_id_seq" defaultValue="" name="country_id" nullable="0" physicalName="country_id" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+    <column id="COL37" populated="true" UUID="ffc8197a-5056-4615-bf1d-22984280717c" autoIncrement="false" autoIncrementSequenceName="Country_country_id_seq" defaultValue="" name="country_id" nullable="0" physicalName="country_id" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
     </folder>
-    <folder id="FOLTAB333" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    <folder id="FOLTAB323" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
     </folder>
-    <folder id="FOLTAB332" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    <folder id="FOLTAB322" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
     </folder>
-    <folder id="FOLTAB334" populated="true" name="Indices" physicalName="Indices" type="4">
-    <index id="IDX40" populated="true" UUID="5bbee672-a97f-455f-bea7-af54cba5da58" clustered="false" name="artists_id" physicalName="ARTISTS_ID" primaryKeyIndex="true" unique="false" >
-     <index-column id="IDC41" populated="true" UUID="61de86aa-92b3-4c0b-ae4a-d15b06c4770c" ascendingOrDescending="UNSPECIFIED" column-ref="COL34" name="artist_id" physicalName="artist_id" />
+    <folder id="FOLTAB324" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX38" populated="true" UUID="5bbee672-a97f-455f-bea7-af54cba5da58" clustered="false" name="artists_id" physicalName="ARTISTS_ID" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC39" populated="true" UUID="61de86aa-92b3-4c0b-ae4a-d15b06c4770c" ascendingOrDescending="UNSPECIFIED" column-ref="COL33" name="artist_id" physicalName="artist_id" />
     </index>
    </folder>
   </table>
-  <table id="TAB42" populated="true" UUID="463fe094-7b94-43f6-ab72-50373872c13d" name="Event" objectType="TABLE" physicalName="Event" >
+  <table id="TAB40" populated="true" UUID="463fe094-7b94-43f6-ab72-50373872c13d" name="Event" objectType="TABLE" physicalName="Event" >
    <remarks></remarks>
-   <folder id="FOLTAB421" populated="true" name="Columns" physicalName="Columns" type="1">
-    <column id="COL43" populated="true" UUID="cd3f2f39-f42a-417f-b4a5-9a3b0768076d" autoIncrement="true" autoIncrementSequenceName="events_event_id_seq" defaultValue="" name="event_id" nullable="0" physicalName="event_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+   <folder id="FOLTAB401" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL41" populated="true" UUID="cd3f2f39-f42a-417f-b4a5-9a3b0768076d" autoIncrement="true" autoIncrementSequenceName="events_event_id_seq" defaultValue="" name="event_id" nullable="0" physicalName="event_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
-    <column id="COL44" populated="true" UUID="22be6e9f-90f0-44b4-9dcb-1e21a48987ff" autoIncrement="false" autoIncrementSequenceName="events_names_seq" defaultValue="" name="Name" nullable="0" physicalName="names" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL42" populated="true" UUID="22be6e9f-90f0-44b4-9dcb-1e21a48987ff" autoIncrement="false" autoIncrementSequenceName="events_names_seq" defaultValue="" name="Name" nullable="0" physicalName="names" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
-    <column id="COL45" populated="true" UUID="3ed1954b-f3d8-47f6-9354-63e2c0b736ab" autoIncrement="false" autoIncrementSequenceName="events_startdates_seq" defaultValue="" name="StartDate" nullable="0" physicalName="startdates" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+    <column id="COL43" populated="true" UUID="3ed1954b-f3d8-47f6-9354-63e2c0b736ab" autoIncrement="false" autoIncrementSequenceName="events_startdates_seq" defaultValue="" name="StartDate" nullable="0" physicalName="startdates" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
      <remarks></remarks>
     </column>
-    <column id="COL46" populated="true" UUID="b3c8c2ea-e5d2-487a-bb6a-8b4d744c65ed" autoIncrement="false" autoIncrementSequenceName="events_enddates_seq" defaultValue="" name="EndDate" nullable="0" physicalName="enddates" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+    <column id="COL44" populated="true" UUID="b3c8c2ea-e5d2-487a-bb6a-8b4d744c65ed" autoIncrement="false" autoIncrementSequenceName="events_enddates_seq" defaultValue="" name="EndDate" nullable="0" physicalName="enddates" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
      <remarks></remarks>
     </column>
-    <column id="COL47" populated="true" UUID="ee429844-3262-463a-9b09-8d6fef249576" autoIncrement="false" autoIncrementSequenceName="events_locations_seq" defaultValue="" name="Location" nullable="0" physicalName="locations" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL45" populated="true" UUID="ee429844-3262-463a-9b09-8d6fef249576" autoIncrement="false" autoIncrementSequenceName="events_locations_seq" defaultValue="" name="Location" nullable="0" physicalName="locations" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
     </folder>
-    <folder id="FOLTAB423" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    <folder id="FOLTAB403" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
     </folder>
-    <folder id="FOLTAB422" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    <folder id="FOLTAB402" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
     </folder>
-    <folder id="FOLTAB424" populated="true" name="Indices" physicalName="Indices" type="4">
-    <index id="IDX48" populated="true" UUID="a69db22b-0a41-4cf3-ac0b-458c9226a5ba" clustered="false" name="event_id" physicalName="EVENT_ID" primaryKeyIndex="true" unique="false" >
-     <index-column id="IDC49" populated="true" UUID="a73114d4-13b4-45dc-9a83-889853a6f64a" ascendingOrDescending="UNSPECIFIED" column-ref="COL43" name="event_id" physicalName="event_id" />
+    <folder id="FOLTAB404" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX46" populated="true" UUID="a69db22b-0a41-4cf3-ac0b-458c9226a5ba" clustered="false" name="event_id" physicalName="EVENT_ID" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC47" populated="true" UUID="a73114d4-13b4-45dc-9a83-889853a6f64a" ascendingOrDescending="UNSPECIFIED" column-ref="COL41" name="event_id" physicalName="event_id" />
     </index>
    </folder>
   </table>
-  <table id="TAB50" populated="true" UUID="f4cfe883-caf7-4a75-bdb5-588b9ed8cd48" name="Performance" objectType="TABLE" physicalName="Performance" >
+  <table id="TAB48" populated="true" UUID="f4cfe883-caf7-4a75-bdb5-588b9ed8cd48" name="Performance" objectType="TABLE" physicalName="Performance" >
    <remarks></remarks>
-   <folder id="FOLTAB501" populated="true" name="Columns" physicalName="Columns" type="1">
-    <column id="COL51" populated="true" UUID="ae11aa6d-081f-4783-9dde-ed36b147f07f" autoIncrement="false" autoIncrementSequenceName="performances_artist_id_seq" defaultValue="" name="artist_id" nullable="0" physicalName="artist_id" precision="0" primaryKeySeq="0" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+   <folder id="FOLTAB481" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL49" populated="true" UUID="ae11aa6d-081f-4783-9dde-ed36b147f07f" autoIncrement="false" autoIncrementSequenceName="performances_artist_id_seq" defaultValue="" name="artist_id" nullable="0" physicalName="artist_id" precision="0" primaryKeySeq="0" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
-    <column id="COL52" populated="true" UUID="ebee86a9-d1cd-47d0-815c-5953925a3a87" autoIncrement="false" autoIncrementSequenceName="performances_song_id_seq" defaultValue="" name="song_id" nullable="0" physicalName="song_id" precision="0" primaryKeySeq="1" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+    <column id="COL50" populated="true" UUID="ebee86a9-d1cd-47d0-815c-5953925a3a87" autoIncrement="false" autoIncrementSequenceName="performances_song_id_seq" defaultValue="" name="song_id" nullable="0" physicalName="song_id" precision="0" primaryKeySeq="1" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
      <remarks></remarks>
     </column>
-    <column id="COL53" populated="true" UUID="4d08d241-fd75-435c-a0e9-abe59231acea" autoIncrement="false" autoIncrementSequenceName="performances_cover_id_seq" defaultValue="" name="event_id" nullable="0" physicalName="event_id" precision="0" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+    <column id="COL51" populated="true" UUID="4d08d241-fd75-435c-a0e9-abe59231acea" autoIncrement="false" autoIncrementSequenceName="performances_cover_id_seq" defaultValue="" name="event_id" nullable="0" physicalName="event_id" precision="0" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
-    <column id="COL54" populated="true" UUID="0884a446-c2c7-44eb-b541-b9210126b1ee" autoIncrement="false" autoIncrementSequenceName="performances_isLive_seq" defaultValue="" name="isLive" nullable="0" physicalName="isLive" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="16" userDefinedTypeUUID="a26374aa-3026-4bb8-b564-eb2e186dfa5d" >
+    <column id="COL52" populated="true" UUID="0884a446-c2c7-44eb-b541-b9210126b1ee" autoIncrement="false" autoIncrementSequenceName="performances_isLive_seq" defaultValue="" name="isLive" nullable="0" physicalName="isLive" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="16" userDefinedTypeUUID="a26374aa-3026-4bb8-b564-eb2e186dfa5d" >
      <remarks></remarks>
     </column>
-    <column id="COL55" populated="true" UUID="dc563621-762d-40f2-809e-0efd9ba0876c" autoIncrement="false" autoIncrementSequenceName="performances_performance_duration_seq" defaultValue="" name="performance_duration" nullable="0" physicalName="performance_duration" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="1111" userDefinedTypeUUID="Unknown_UserDefinedSQLType" >
+    <column id="COL53" populated="true" UUID="dc563621-762d-40f2-809e-0efd9ba0876c" autoIncrement="false" autoIncrementSequenceName="performances_performance_duration_seq" defaultValue="" name="performance_duration" nullable="0" physicalName="performance_duration" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="1111" userDefinedTypeUUID="Unknown_UserDefinedSQLType" >
      <remarks>specifieke keer da artist da liedje zingt</remarks>
     </column>
     </folder>
-    <folder id="FOLTAB503" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    <folder id="FOLTAB483" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
     </folder>
-    <folder id="FOLTAB502" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    <folder id="FOLTAB482" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
     </folder>
-    <folder id="FOLTAB504" populated="true" name="Indices" physicalName="Indices" type="4">
-    <index id="IDX56" populated="true" UUID="88122939-1552-4e7a-8b29-591b71671476" clustered="false" name="performance_id" physicalName="PERFORMANCE_ID" primaryKeyIndex="true" unique="false" >
-     <index-column id="IDC57" populated="true" UUID="8af4815c-7d0d-49da-ba3c-df6a88eefc62" ascendingOrDescending="UNSPECIFIED" column-ref="COL51" name="artist_id" physicalName="artist_id" />
-     <index-column id="IDC58" populated="true" UUID="ea4c90eb-a165-4be8-9a58-49c969f675dd" ascendingOrDescending="UNSPECIFIED" column-ref="COL52" name="song_id" physicalName="song_id" />
+    <folder id="FOLTAB484" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX54" populated="true" UUID="88122939-1552-4e7a-8b29-591b71671476" clustered="false" name="performance_id" physicalName="PERFORMANCE_ID" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC55" populated="true" UUID="8af4815c-7d0d-49da-ba3c-df6a88eefc62" ascendingOrDescending="UNSPECIFIED" column-ref="COL49" name="artist_id" physicalName="artist_id" />
+     <index-column id="IDC56" populated="true" UUID="ea4c90eb-a165-4be8-9a58-49c969f675dd" ascendingOrDescending="UNSPECIFIED" column-ref="COL50" name="song_id" physicalName="song_id" />
     </index>
    </folder>
   </table>
-  <table id="TAB59" populated="true" UUID="66d14539-fc93-4af6-a4b0-51ea28e5e796" name="Country" objectType="TABLE" physicalName="Country" >
+  <table id="TAB57" populated="true" UUID="66d14539-fc93-4af6-a4b0-51ea28e5e796" name="Country" objectType="TABLE" physicalName="Country" >
    <remarks></remarks>
-   <folder id="FOLTAB591" populated="true" name="Columns" physicalName="Columns" type="1">
-    <column id="COL60" populated="true" UUID="44cb8879-81ee-496d-af80-00ac056c73f0" autoIncrement="false" autoIncrementSequenceName="Country_country_id_seq" defaultValue="" name="country_id" nullable="0" physicalName="country_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+   <folder id="FOLTAB571" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL58" populated="true" UUID="44cb8879-81ee-496d-af80-00ac056c73f0" autoIncrement="false" autoIncrementSequenceName="Country_country_id_seq" defaultValue="" name="country_id" nullable="0" physicalName="country_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
-    <column id="COL61" populated="true" UUID="2e78518b-a9ec-49fe-a453-025bc7119222" autoIncrement="false" autoIncrementSequenceName="Country_country_name_seq" defaultValue="" name="country_name" nullable="0" physicalName="country_name" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL59" populated="true" UUID="2e78518b-a9ec-49fe-a453-025bc7119222" autoIncrement="false" autoIncrementSequenceName="Country_country_name_seq" defaultValue="" name="country_name" nullable="0" physicalName="country_name" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
-    <column id="COL62" populated="true" UUID="28f27a09-9397-44c3-8e31-e5b7b27dd62f" autoIncrement="false" autoIncrementSequenceName="Country_letter_codes_seq" defaultValue="" name="LetterCode" nullable="0" physicalName="letter_codes" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL60" populated="true" UUID="28f27a09-9397-44c3-8e31-e5b7b27dd62f" autoIncrement="false" autoIncrementSequenceName="Country_letter_codes_seq" defaultValue="" name="LetterCode" nullable="0" physicalName="letter_codes" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
     </folder>
-    <folder id="FOLTAB593" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    <folder id="FOLTAB573" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
     </folder>
-    <folder id="FOLTAB592" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    <folder id="FOLTAB572" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
     </folder>
-    <folder id="FOLTAB594" populated="true" name="Indices" physicalName="Indices" type="4">
-    <index id="IDX63" populated="true" UUID="3412d676-66d6-4953-b95d-0186505b790b" clustered="false" name="Country_id" physicalName="Country_id" primaryKeyIndex="true" unique="false" >
-     <index-column id="IDC64" populated="true" UUID="23c1b498-8efc-45fa-b04c-e38fc5d44267" ascendingOrDescending="UNSPECIFIED" column-ref="COL60" name="country_id" physicalName="country_id" />
+    <folder id="FOLTAB574" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX61" populated="true" UUID="3412d676-66d6-4953-b95d-0186505b790b" clustered="false" name="Country_id" physicalName="Country_id" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC62" populated="true" UUID="23c1b498-8efc-45fa-b04c-e38fc5d44267" ascendingOrDescending="UNSPECIFIED" column-ref="COL58" name="country_id" physicalName="country_id" />
     </index>
    </folder>
   </table>
   <relationships>
-   <relationship id="REL65" populated="true" UUID="1dca5289-11a4-4cbb-bfbe-98eb07dbf729" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="true" name="Song_review_fk" physicalName="Song_review_fk" pk-table-ref="TAB10" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP66" populated="true" UUID="5a857f06-6c47-432c-a717-1656bc362314" fk-column-ref="COL2" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL11" />
+   <relationship id="REL63" populated="true" UUID="1dca5289-11a4-4cbb-bfbe-98eb07dbf729" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="true" name="Song_review_fk" physicalName="Song_review_fk" pk-table-ref="TAB10" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP64" populated="true" UUID="5a857f06-6c47-432c-a717-1656bc362314" fk-column-ref="COL2" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL11" />
    </relationship>
-   <relationship id="REL67" populated="true" UUID="54473d2f-eccf-4d6f-ac93-80d42ef30cd6" deferrability="7" deleteRule="3" fk-table-ref="TAB50" fkCardinality="7" identifying="true" name="songs_albums_fk" physicalName="songs_albums_fk" pk-table-ref="TAB10" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP68" populated="true" UUID="db40039d-2cf6-47b9-8597-f0b2256bfe5d" fk-column-ref="COL52" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL11" />
+   <relationship id="REL65" populated="true" UUID="54473d2f-eccf-4d6f-ac93-80d42ef30cd6" deferrability="7" deleteRule="3" fk-table-ref="TAB48" fkCardinality="7" identifying="true" name="songs_albums_fk" physicalName="songs_albums_fk" pk-table-ref="TAB10" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP66" populated="true" UUID="db40039d-2cf6-47b9-8597-f0b2256bfe5d" fk-column-ref="COL50" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL11" />
    </relationship>
-   <relationship id="REL69" populated="true" UUID="8d4d1c46-318f-44f6-a685-e043015a4579" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="true" name="Person_review_fk" physicalName="Person_review_fk" pk-table-ref="TAB19" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP70" populated="true" UUID="68d8f67b-a22b-4738-ac10-f1df72bd277e" fk-column-ref="COL3" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL20" />
+   <relationship id="REL67" populated="true" UUID="8d4d1c46-318f-44f6-a685-e043015a4579" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="true" name="Person_review_fk" physicalName="Person_review_fk" pk-table-ref="TAB19" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP68" populated="true" UUID="68d8f67b-a22b-4738-ac10-f1df72bd277e" fk-column-ref="COL3" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL20" />
    </relationship>
-   <relationship id="REL71" populated="true" UUID="59596fe9-dd9a-4642-872a-09d4bb94bdb9" deferrability="7" deleteRule="3" fk-table-ref="TAB10" fkCardinality="7" identifying="false" name="Genre_Song_fk" physicalName="Genre_Song_fk" pk-table-ref="TAB28" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP72" populated="true" UUID="2881eb51-9db3-4781-8b54-fe0dce25958f" fk-column-ref="COL15" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL29" />
+   <relationship id="REL69" populated="true" UUID="59596fe9-dd9a-4642-872a-09d4bb94bdb9" deferrability="7" deleteRule="3" fk-table-ref="TAB10" fkCardinality="7" identifying="false" name="Genre_Song_fk" physicalName="Genre_Song_fk" pk-table-ref="TAB27" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP70" populated="true" UUID="2881eb51-9db3-4781-8b54-fe0dce25958f" fk-column-ref="COL15" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL28" />
    </relationship>
-   <relationship id="REL73" populated="true" UUID="091cf891-6996-4b19-a020-1b39f01656a2" deferrability="7" deleteRule="3" fk-table-ref="TAB50" fkCardinality="7" identifying="true" name="artists_albums_fk" physicalName="artists_albums_fk" pk-table-ref="TAB33" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP74" populated="true" UUID="da092591-7b25-40fd-a16c-b7ac8bbd026d" fk-column-ref="COL51" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL34" />
+   <relationship id="REL71" populated="true" UUID="091cf891-6996-4b19-a020-1b39f01656a2" deferrability="7" deleteRule="3" fk-table-ref="TAB48" fkCardinality="7" identifying="true" name="artists_albums_fk" physicalName="artists_albums_fk" pk-table-ref="TAB32" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP72" populated="true" UUID="da092591-7b25-40fd-a16c-b7ac8bbd026d" fk-column-ref="COL49" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL33" />
    </relationship>
-   <relationship id="REL75" populated="true" UUID="707c6419-375c-4617-ba86-ca6e81818313" deferrability="7" deleteRule="3" fk-table-ref="TAB50" fkCardinality="7" identifying="false" name="covers_albums_fk" physicalName="covers_albums_fk" pk-table-ref="TAB42" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP76" populated="true" UUID="42869dc7-1935-4e27-9002-7800bdd245c1" fk-column-ref="COL53" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL43" />
+   <relationship id="REL73" populated="true" UUID="707c6419-375c-4617-ba86-ca6e81818313" deferrability="7" deleteRule="3" fk-table-ref="TAB48" fkCardinality="7" identifying="false" name="covers_albums_fk" physicalName="covers_albums_fk" pk-table-ref="TAB40" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP74" populated="true" UUID="42869dc7-1935-4e27-9002-7800bdd245c1" fk-column-ref="COL51" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL41" />
    </relationship>
-   <relationship id="REL77" populated="true" UUID="62068e56-6a2f-4c5b-b775-40df333f95ae" deferrability="7" deleteRule="3" fk-table-ref="TAB19" fkCardinality="7" identifying="false" name="Country_Reviewer_fk" physicalName="Country_Reviewer_fk" pk-table-ref="TAB59" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP78" populated="true" UUID="9fc354da-87f2-47d3-b27c-82ec30dd372e" fk-column-ref="COL25" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL60" />
+   <relationship id="REL75" populated="true" UUID="62068e56-6a2f-4c5b-b775-40df333f95ae" deferrability="7" deleteRule="3" fk-table-ref="TAB19" fkCardinality="7" identifying="false" name="Country_Reviewer_fk" physicalName="Country_Reviewer_fk" pk-table-ref="TAB57" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP76" populated="true" UUID="9fc354da-87f2-47d3-b27c-82ec30dd372e" fk-column-ref="COL24" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL58" />
    </relationship>
-   <relationship id="REL79" populated="true" UUID="d4c729df-26bb-4951-8c42-fe50b5da261d" deferrability="7" deleteRule="3" fk-table-ref="TAB33" fkCardinality="7" identifying="false" name="Country_Artist_fk" physicalName="Country_Artist_fk" pk-table-ref="TAB59" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP80" populated="true" UUID="be004b52-4cfd-40fd-9627-8ec2a25d6a16" fk-column-ref="COL39" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL60" />
+   <relationship id="REL77" populated="true" UUID="d4c729df-26bb-4951-8c42-fe50b5da261d" deferrability="7" deleteRule="3" fk-table-ref="TAB32" fkCardinality="7" identifying="false" name="Country_Artist_fk" physicalName="Country_Artist_fk" pk-table-ref="TAB57" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP78" populated="true" UUID="be004b52-4cfd-40fd-9627-8ec2a25d6a16" fk-column-ref="COL37" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL58" />
    </relationship>
   </relationships>
  </target-database>
  <ddl-generator type="ca.sqlpower.architect.ddl.Oracle9PlusDDLGenerator" allow-connection="true"> </ddl-generator>
  <liquibase-settings useSeparateChangeSets="false" generateId="false" idStart="1"/>
  <create-kettle-job-settings filePath="" jobName="" schemaName="" kettleJoinType="0" savingToFile="true" />
- <play-pen zoom="1.0" viewportX="0" viewportY="0" relationship-style="rectilinear" names-displayLogicalNames="true" showPrimaryTag="true" showForeignTag="true" showAlternateTag="true" columnVisibility="ALL" relationshipLabelVisibility="true">
+ <play-pen zoom="1.0" viewportX="153" viewportY="0" relationship-style="rectilinear" names-displayLogicalNames="true" showPrimaryTag="true" showForeignTag="true" showAlternateTag="true" columnVisibility="ALL" relationshipLabelVisibility="true">
   <table-pane table-ref="TAB1" x="240" y="491" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
   <table-pane table-ref="TAB10" x="240" y="320" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
   <table-pane table-ref="TAB19" x="537" y="491" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB28" x="240" y="169" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB33" x="861" y="320" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB42" x="537" y="169" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB50" x="537" y="320" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB59" x="841" y="512" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-link relationship-ref="REL65" pkConnection="0.7405405405405405" fkConnection="0.6632653061224489" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
-  <table-link relationship-ref="REL69" pkConnection="0.494949494949495" fkConnection="0.494949494949495" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="18"/>
-  <table-link relationship-ref="REL71" pkConnection="0.2810810810810811" fkConnection="0.2810810810810811" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
-  <table-link relationship-ref="REL67" pkConnection="0.35398230088495575" fkConnection="0.40404040404040403" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="33"/>
-  <table-link relationship-ref="REL73" pkConnection="0.5555555555555556" fkConnection="0.5555555555555556" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="18"/>
-  <table-link relationship-ref="REL75" pkConnection="0.574468085106383" fkConnection="0.47577092511013214" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
-  <table-link relationship-ref="REL77" pkConnection="0.49295774647887325" fkConnection="0.49557522123893805" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="18"/>
-  <table-link relationship-ref="REL79" pkConnection="0.5329949238578681" fkConnection="0.43147208121827413" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="72"/>
+  <table-pane table-ref="TAB27" x="240" y="169" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB32" x="861" y="320" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB40" x="537" y="169" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB48" x="537" y="320" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB57" x="841" y="512" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-link relationship-ref="REL63" pkConnection="0.7405405405405405" fkConnection="0.6632653061224489" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
+  <table-link relationship-ref="REL67" pkConnection="0.494949494949495" fkConnection="0.494949494949495" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="18"/>
+  <table-link relationship-ref="REL69" pkConnection="0.2810810810810811" fkConnection="0.2810810810810811" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
+  <table-link relationship-ref="REL65" pkConnection="0.35398230088495575" fkConnection="0.40404040404040403" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="33"/>
+  <table-link relationship-ref="REL71" pkConnection="0.5555555555555556" fkConnection="0.5555555555555556" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="18"/>
+  <table-link relationship-ref="REL73" pkConnection="0.574468085106383" fkConnection="0.47577092511013214" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
+  <table-link relationship-ref="REL75" pkConnection="0.49295774647887325" fkConnection="0.49557522123893805" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="18"/>
+  <table-link relationship-ref="REL77" pkConnection="0.5329949238578681" fkConnection="0.43147208121827413" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="72"/>
  </play-pen>
  <critic-manager>
   <critic-grouping platformType="Generic" enabled="true">
