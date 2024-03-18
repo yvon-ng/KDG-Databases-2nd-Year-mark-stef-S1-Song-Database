@@ -23,7 +23,7 @@ select 'S2_  : Country' ,(select count(*) from COUNTRY ) from dual;
 ![table_overview.png](..%2F..%2FD5_QUERY%2FSAMEN%2Fscreenshots%2Ftable_overview.png)
 
 ## Queries 
-### S1 @query 1: ARTIST -  PERFORMANCE - SONG 
+### S1 @query 1: ARTIST (B) -  PERFORMANCE (D) - SONG (A/X)
 ```oraclesqlplus
 SELECT STAGE_NAMES as Artist, TITLES as Sang, TO_CHAR(EXTRACT(MINUTE FROM PERFORMANCE_DURATION)) || ':' || TO_CHAR(EXTRACT(SECOND FROM PERFORMANCE_DURATION)) as "For How long"
 FROM ARTIST a
@@ -31,7 +31,7 @@ JOIN PERFORMANCE p ON a.ARTIST_ID = p.ARTIST_ID
 JOIN SONG S on p.SONG_ID = S.SONG_ID;
 ```
 ![s1_q1.png](..%2F..%2FD5_QUERY%2FSAMEN%2Fscreenshots%2Fs1_q1.png)
-### S1 @query 2: SONG - GENRE - PERFORMANCE - ARTIST
+### S1 @query 2: SONG (A/X) - GENRE (W) - PERFORMANCE (D) - ARTIST (B)
 ```oraclesqlplus
 SELECT TITLES as Song, G.NAMES as Genre,A.STAGE_NAMES
 FROM SONG S
@@ -40,7 +40,7 @@ join PERFORMANCE P on S.SONG_ID = P.SONG_ID
 join ARTIST A on P.ARTIST_ID = A.ARTIST_ID;
 ```
 ![s1_q2.png](..%2F..%2FD5_QUERY%2FSAMEN%2Fscreenshots%2Fs1_q2.png)
-### S2 @query 1: GENRE - SONG - REVIEW - PERSON - COUNTRY
+### S2 @query 1: GENRE (W) - SONG (A/X) - REVIEW (Y) - PERSON (Z) - COUNTRY
 ```oraclesqlplus
 select G.NAMES, S.TITLES, S.RELEASEDATES,S.LENGTHS,S.BPMS,P.NAMES || ' (' ||p.EMAILS || ')' as id,P.BIRTHDAYS,CU.COUNTRY_NAME,R.SCORES,R.BODIES
 from GENRE G
@@ -50,7 +50,7 @@ join PERSON P on R.PERSON_ID = P.PERSON_ID
 join COUNTRY CU on P.COUNTRY_ID = CU.COUNTRY_ID;
 ```
 ![s2_q1.png](..%2F..%2FD5_QUERY%2FSAMEN%2Fscreenshots%2Fs2_q1.png)
-### S2 @query 2: REVIEW - PERSON - COUNTRY
+### S2 @query 2: REVIEW (Y) - PERSON (Z) - COUNTRY
 ```oraclesqlplus
 select P.NAMES || ' (' ||p.EMAILS || ')' as id,P.BIRTHDAYS,CU.LETTER_CODE,avg(SCORES)
 from REVIEW R
