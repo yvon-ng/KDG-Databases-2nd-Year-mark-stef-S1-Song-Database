@@ -1,7 +1,6 @@
 --Laat de usernaam zien
-SELECT username
-FROM dba_users
-WHERE username = 'S1_U1';
+SELECT USER
+FROM DUAL;
 
 --Geef de output van de correcte dictionary tables voor objecten en system privileges
 SELECT *
@@ -18,3 +17,4 @@ FROM USER_COL_PRIVS;
 
 --laat resultaat van synoniem zien
 SELECT * FROM TOP_3_HIGHEST_BPM;
+SELECT * FROM top_bpm_synonym;

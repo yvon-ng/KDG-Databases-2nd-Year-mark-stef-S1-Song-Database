@@ -63,16 +63,20 @@ group by P.NAMES || ' (' ||p.EMAILS || ')', P.BIRTHDAYS, CU.LETTER_CODE;
 ## Bewijs Domeinen - constraints M2
 ### S1
 - Song: bpm - moet onder 1000
+
 ![song_bpm_constraint.png](../../D5_QUERY/S1/constraints/song_bpm_constraint.png)
 
 - Event: end_date > start_date 
+
 ![event_endDate_startDate_constraint.png](../../D5_QUERY/S1/constraints/event_endDate_startDate_constraint.png)
 
 ### S2
 - email van persoon moet een echte email zijn
+
 ![email_format_check.png](..%2F..%2FD5_QUERY%2FS2%2Fconstraints%2Femail_format_check.png)
 
 - score van een review moet tussen 0 en 10 zijn
+
 ![score_in_range.png](..%2F..%2FD5_QUERY%2FS2%2Fconstraints%2Fscore_in_range.png)
 
 - 2 lettercode voor een land moet in hoofdletters zijn
@@ -81,8 +85,23 @@ group by P.NAMES || ' (' ||p.EMAILS || ')', P.BIRTHDAYS, CU.LETTER_CODE;
 ## Security
 ### S1: 
 - view 
-![1_view_top3.png](screenshots/S1_view_top3.png)
-
+```oraclesqlplus
+CREATE OR REPLACE VIEW top_3_highest_bpm AS
+SELECT s.SONG_ID,
+       s.TITLES,
+       s.BPMS,
+       EXTRACT(MINUTE FROM p.PERFORMANCE_DURATION) || ':' ||
+       EXTRACT(SECOND FROM p.PERFORMANCE_DURATION) as PERFORMANACE_DURATION,
+       a.STAGE_NAMES                               as "sang by",
+       e.LOCATIONS
+FROM SONG s
+         JOIN PERFORMANCE p on s.SONG_ID = P.SONG_ID
+         JOIN ARTIST a on p.ARTIST_ID = a.ARTIST_ID
+         JOIN EVENT e on p.EVENT_ID = e.EVENT_ID
+ORDER BY s.BPMS DESC
+    FETCH FIRST 3 ROWS ONLY
+```
+![top_3_high_bpm.png](..%2FS1%2Fimg%2Ftop_3_high_bpm.png)
 ### S2:
 - view
 ```oraclesqlplus
@@ -98,8 +117,11 @@ from SONG S
 ![dict_tab_privs.png](screenshots/dict_tab_privs.png)
 
 ### S1: 
-![S1_bewijs_syn_DML_DDL.png](screenshots/S1_bewijs_syn_DML_DDL.png)
-
+```oraclesqlplus
+SELECT * FROM TOP_3_HIGHEST_BPM;
+SELECT * FROM top_bpm_synonym;
+```
+![bewijs_public_syn.png](..%2FS1%2Fimg%2Fbewijs_public_syn.png)
 ### S2:
 ```oraclesqlplus
 insert into S2_VIEW(titles, releasedates, lengths, genre_id, bpms)
