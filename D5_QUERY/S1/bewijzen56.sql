@@ -3,8 +3,8 @@ SELECT username
 FROM dba_users
 WHERE username = 'S1_U1';
 
-select user
-from dual;
+SELECT USER
+FROM DUAL;
 
 --Geef de output van de correcte dictionary tables voor objecten en system privileges
 SELECT *
