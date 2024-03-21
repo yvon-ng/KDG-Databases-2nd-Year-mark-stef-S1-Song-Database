@@ -16,9 +16,9 @@ FROM USER_COL_PRIVS;
 
 select *
 from S2_VIEW;
-insert into S2_VIEW(titles, releasedates, lengths, genre_id, bpms)
+insert into S2_VIEW(title, releasedate, length, genre_id, bpm)
 values ('InsertFromView',
         TO_DATE('2004-02-16', 'YYYY-MM-DD'),
         INTERVAL '5:16' minute to second,
-        (select genre_id from GENRE where names = 'Pop'),
+        (select genre_id from GENRES where name = 'Pop'),
         160)
