@@ -1,6 +1,6 @@
 --country https://www.iban.com/country-codes
-INSERT INTO Country (COUNTRY_ID, LETTER_CODE, COUNTRY_NAME)
-WITH names AS (SELECT 004 AS code, 'AF' AS abbreviation, 'Afghanistan' AS name
+INSERT INTO COUNTRIES (COUNTRY_ID, LETTER_CODE, COUNTRY_NAME)
+WITH name AS (SELECT 004 AS code, 'AF' AS abbreviation, 'Afghanistan' AS name
                FROM dual
                UNION ALL
                SELECT 008, 'AL', 'Albania'
@@ -747,221 +747,221 @@ WITH names AS (SELECT 004 AS code, 'AF' AS abbreviation, 'Afghanistan' AS name
                SELECT 894, 'ZM', 'Zambia'
                from dual)
 SELECT *
-FROM names;
+FROM name;
 
---genre
-insert into GENRE(NAMES)
+--genres
+insert into genres(name)
 values ('Pop');
-insert into GENRE(NAMES)
+insert into genres(name)
 values ('Rock');
-insert into GENRE(NAMES)
+insert into genres(name)
 values ('Hip Hop');
-insert into GENRE(NAMES)
+insert into genres(name)
 values ('Jazz');
-insert into GENRE(NAMES)
+insert into genres(name)
 values ('Electronic');
 
 commit;
 --songs
--- Inserting sample data into Song table
-INSERT INTO Song (titles, releaseDates, lengths, genre_id, bpms)
+-- Inserting sample data into Songs table
+INSERT INTO Songs (Title, releaseDate, length, genre_ID, bpm)
 VALUES ('Shape of You', TO_DATE('2017-01-06', 'YYYY-MM-DD'),
         INTERVAL '3:54' MINUTE TO SECOND,
-        (select GENRE_ID from GENRE where GENRE.NAMES = 'Pop'),
+        (select genre_ID from genres where genres.name = 'Pop'),
         96);
 
-INSERT INTO Song (titles, releaseDates, lengths, genre_id, bpms)
+INSERT INTO Songs (Title, releaseDate, length, genre_ID, bpm)
 VALUES ('Umbrella', TO_DATE('2007-03-29', 'YYYY-MM-DD'),
         INTERVAL '4:35' MINUTE TO SECOND,
-        (select GENRE_ID from GENRE where GENRE.NAMES = 'Hip Hop'),
+        (select genre_ID from genres where genres.name = 'Hip Hop'),
         87);
 
-INSERT INTO Song (titles, releaseDates, lengths, genre_id, bpms)
+INSERT INTO Songs (Title, releaseDate, length, genre_ID, bpm)
 VALUES ('Hotline Bling', TO_DATE('2015-07-31', 'YYYY-MM-DD'),
         INTERVAL '4:27' MINUTE TO SECOND,
-        (select GENRE_ID from GENRE where GENRE.NAMES = 'Hip Hop'),
+        (select genre_ID from genres where genres.name = 'Hip Hop'),
         67);
 
-INSERT INTO Song (titles, releaseDates, lengths, genre_id, bpms)
+INSERT INTO Songs (Title, releaseDate, length, genre_ID, bpm)
 VALUES ('Shake It Off',
         TO_DATE('2014-08-18', 'YYYY-MM-DD'),
         INTERVAL '3:39' MINUTE TO SECOND,
-        (select GENRE_ID from GENRE where GENRE.NAMES = 'Pop'),
+        (select genre_ID from genres where genres.name = 'Pop'),
         160);
 
-INSERT INTO Song (titles, releaseDates, lengths, genre_id, bpms)
+INSERT INTO Songs (Title, releaseDate, length, genre_ID, bpm)
 VALUES ('Sicko Mode',
         TO_DATE('2018-08-21', 'YYYY-MM-DD'),
         INTERVAL '5:12' MINUTE TO SECOND,
-        (select GENRE_ID from GENRE where GENRE.NAMES = 'Hip Hop'),
+        (select genre_ID from genres where genres.name = 'Hip Hop'),
         155);
 
-insert into SONG(titles, releasedates, lengths, genre_id, bpms)
+insert into songs(Title, releaseDate, length, genre_ID, bpm)
 values ('Dance with me',
         TO_DATE(' 2022-01-01 ', ' YYYY-MM-DD '),
         INTERVAL '03:15' MINUTE TO SECOND,
-        (select GENRE_ID from GENRE where GENRE.NAMES = 'Pop'),
+        (select genre_ID from genres where genres.name = 'Pop'),
         150);
-insert into SONG(titles, releasedates, lengths, genre_id, bpms)
+insert into songs(Title, releaseDate, length, genre_ID, bpm)
 values ('Blackout',
         TO_DATE(' 2020-02-15 ', ' YYYY-MM-DD '),
         INTERVAL '04:15' MINUTE TO SECOND,
-        (select GENRE_ID from GENRE where GENRE.NAMES = 'Rock'),
+        (select genre_ID from genres where genres.name = 'Rock'),
         200);
-insert into SONG(titles, releasedates, lengths, genre_id, bpms)
+insert into songs(Title, releaseDate, length, genre_ID, bpm)
 values ('Cherry blossoms',
         TO_DATE(' 2000-03-20 ', ' YYYY-MM-DD '),
         INTERVAL '05:30' MINUTE TO SECOND,
-        (select GENRE_ID from GENRE where GENRE.NAMES = 'Hip Hop'),
+        (select genre_ID from genres where genres.name = 'Hip Hop'),
         300);
-insert into SONG(titles, releasedates, lengths, genre_id, bpms)
+insert into songs(Title, releaseDate, length, genre_ID, bpm)
 values ('as it was',
         TO_DATE(' 2023-09-15 ', ' YYYY-MM-DD '),
         INTERVAL '02:55' MINUTE TO SECOND,
-        (select GENRE_ID from GENRE where GENRE.NAMES = 'Rock'),
+        (select genre_ID from genres where genres.name = 'Rock'),
         20);
-insert into SONG(titles, releasedates, lengths, genre_id, bpms)
+insert into songs(Title, releaseDate, length, genre_ID, bpm)
 values ('Babydoll',
         TO_DATE(' 2015-04-05 ', ' YYYY-MM-DD '),
         INTERVAL '01:50' MINUTE TO SECOND,
-        (select GENRE_ID from GENRE where GENRE.NAMES = 'Rock'),
+        (select genre_ID from genres where genres.name = 'Rock'),
         600);
 commit;
---person / Person
-insert into person(names, birthdays, emails, country_id)
+--persons / Person
+insert into persons(name, birthday, email, country_id)
 VALUES ('jhon',
         TO_DATE(' 1985-08-10 ', ' YYYY-MM-DD '),
         'jhon@example.com',
-        (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'BE'));
-insert into person(names, birthdays, emails, country_id)
+        (select COUNTRY_ID from COUNTRIES where LETTER_CODE = 'BE'));
+insert into persons(name, birthday, email, country_id)
 VALUES ('Mike',
         TO_DATE(' 1980-04-10 ', ' YYYY-MM-DD '),
         'mike@example.com',
-        (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'DE'));
-insert into person(names, birthdays, emails, country_id)
+        (select COUNTRY_ID from COUNTRIES where LETTER_CODE = 'DE'));
+insert into persons(name, birthday, email, country_id)
 VALUES ('Amelie',
         TO_DATE(' 2022-03-20 ', ' YYYY-MM-DD '),
         'amelie@example.com',
-        (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'FR'));
+        (select COUNTRY_ID from COUNTRIES where LETTER_CODE = 'FR'));
 
-insert into person(names, birthdays, emails, country_id)
+insert into persons(name, birthday, email, country_id)
 VALUES ('bilal',
         TO_DATE(' 2001-08-10 ', ' YYYY-MM-DD '),
         'bilal@example.com',
-        (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'BE'));
+        (select COUNTRY_ID from COUNTRIES where LETTER_CODE = 'BE'));
 
-insert into person(names, birthdays, emails, country_id)
+insert into persons(name, birthday, email, country_id)
 VALUES ('Domenique',
         TO_DATE(' 1985-08-10 ', ' YYYY-MM-DD '),
         'Domenique@example.com',
-        (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'NL'));
+        (select COUNTRY_ID from COUNTRIES where LETTER_CODE = 'NL'));
 commit;
 --Reviews
-insert into REVIEW(song_id, person_id, scores, bodies, review_dates)
-VALUES ((select SONG_ID from SONG where TITLES = 'Shape of You'),
-        (select person_ID from person where EMAILS = 'jhon@example.com'),
+insert into reviews(song_id, person_id, score, body, review_date)
+VALUES ((select SONG_ID from songs where TITLE     = 'Shape of You'),
+        (select person_id from persons where email = 'jhon@example.com'),
         5.6,
         'pretty meh',
         TO_DATE(' 2023-02-02 ', ' YYYY-MM-DD '));
-insert into REVIEW(song_id, person_id, scores, bodies, review_dates)
-VALUES ((select SONG_ID from SONG where TITLES = 'Shape of You'),
-        (select person_ID from person where EMAILS = 'mike@example.com'),
+insert into reviews(song_id, person_id, score, body, review_date)
+VALUES ((select SONG_ID from songs where TITLE     = 'Shape of You'),
+        (select person_id from persons where email = 'mike@example.com'),
         9,
         'very good song',
         TO_DATE(' 2023-04-02 ', ' YYYY-MM-DD '));
 
-insert into REVIEW(song_id, person_id, scores, bodies, review_dates)
-VALUES ((select SONG_ID from SONG where TITLES = 'Umbrella'),
-        (select person_ID from person where EMAILS = 'jhon@example.com'),
+insert into reviews(song_id, person_id, score, body, review_date)
+VALUES ((select SONG_ID from songs where TITLE     = 'Umbrella'),
+        (select person_id from persons where email = 'jhon@example.com'),
         9,
         'pretty gud',
         TO_DATE(' 2022-04-02 ', ' YYYY-MM-DD '));
 
-insert into REVIEW(song_id, person_id, scores, bodies, review_dates)
-VALUES ((select SONG_ID from SONG where TITLES = 'Hotline Bling'),
-        (select person_ID from person where EMAILS = 'amelie@example.com'),
+insert into reviews(song_id, person_id, score, body, review_date)
+VALUES ((select SONG_ID from songs where TITLE     = 'Hotline Bling'),
+        (select person_id from persons where email = 'amelie@example.com'),
         10,
         'omg my fav',
         TO_DATE(' 2022-04-02 ', ' YYYY-MM-DD '));
-insert into REVIEW(song_id, person_id, scores, bodies, review_dates)
-VALUES ((select SONG_ID from SONG where TITLES = 'Shake It Off'),
-        (select person_ID from person where EMAILS = 'jhon@example.com'),
+insert into reviews(song_id, person_id, score, body, review_date)
+VALUES ((select SONG_ID from songs where TITLE     = 'Shake It Off'),
+        (select person_id from persons where email = 'jhon@example.com'),
         8,
         'its pretty fire but can be more catchy',
         TO_DATE(' 2022-09-02 ', ' YYYY-MM-DD '));
 commit;
 --Events
-INSERT INTO Event (names, start_dates, end_dates, locations)
+INSERT INTO Events (name, start_date, end_date, location)
 VALUES ('SXSW Music Festival', TO_DATE('2024-03-11', 'YYYY-MM-DD'), TO_DATE('2024-03-20', 'YYYY-MM-DD'),
         'Austin, Texas');
 
-INSERT INTO Event (names, start_dates, end_dates, locations)
+INSERT INTO Events (name, start_date, end_date, location)
 VALUES ('Reading Festival', TO_DATE('2024-08-26', 'YYYY-MM-DD'), TO_DATE('2024-08-28', 'YYYY-MM-DD'),
         'Reading, England');
 
-INSERT INTO Event (names, start_dates, end_dates, locations)
+INSERT INTO Events (name, start_date, end_date, location)
 VALUES ('Primavera Sound', TO_DATE('2024-06-02', 'YYYY-MM-DD'), TO_DATE('2024-06-05', 'YYYY-MM-DD'),
         'Barcelona, Spain');
 
-INSERT INTO Event (names, start_dates, end_dates, locations)
+INSERT INTO Events (name, start_date, end_date, location)
 VALUES ('Bonnaroo Music & Arts Festival', TO_DATE('2024-06-16', 'YYYY-MM-DD'), TO_DATE('2024-06-19', 'YYYY-MM-DD'),
         'Manchester, Tennessee');
 
-INSERT INTO Event (names, start_dates, end_dates, locations)
+INSERT INTO Events (name, start_date, end_date, location)
 VALUES ('Wireless Festival', TO_DATE('2024-07-01', 'YYYY-MM-DD'), TO_DATE('2024-07-03', 'YYYY-MM-DD'),
         'London, England');
 
 --Artists
-INSERT INTO Artist (names, surnames, stage_names, nationalities)
-VALUES ('Ed', 'Sheeran', 'Ed Sheeran', (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'GB'));
+INSERT INTO Artists (name, surname, stage_name, nationality)
+VALUES ('Ed', 'Sheeran', 'Ed Sheeran', (select COUNTRY_ID from COUNTRIES where LETTER_CODE = 'GB'));
 
-INSERT INTO Artist (names, surnames, stage_names, nationalities)
-VALUES ('Robyn', 'Rihanna', 'Rihanna', (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'BB'));
+INSERT INTO Artists (name, surname, stage_name, nationality)
+VALUES ('Robyn', 'Rihanna', 'Rihanna', (select COUNTRY_ID from COUNTRIES where LETTER_CODE = 'BB'));
 
-INSERT INTO Artist (names, surnames, stage_names, nationalities)
-VALUES ('Aubrey', 'Graham', 'Drake', (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'CA'));
+INSERT INTO Artists (name, surname, stage_name, nationality)
+VALUES ('Aubrey', 'Graham', 'Drake', (select COUNTRY_ID from COUNTRIES where LETTER_CODE = 'CA'));
 
-INSERT INTO Artist (names, surnames, stage_names, nationalities)
-VALUES ('Taylor', 'Swift', 'Taylor Swift', (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'US'));
+INSERT INTO Artists (name, surname, stage_name, nationality)
+VALUES ('Taylor', 'Swift', 'Taylor Swift', (select COUNTRY_ID from COUNTRIES where LETTER_CODE = 'US'));
 
-INSERT INTO Artist (names, surnames, stage_names, nationalities)
-VALUES ('Jacques', 'Webster II', 'Travis Scott', (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'US'));
+INSERT INTO Artists (name, surname, stage_name, nationality)
+VALUES ('Jacques', 'Webster II', 'Travis Scott', (select COUNTRY_ID from COUNTRIES where LETTER_CODE = 'US'));
 
 commit;
 
--- Performances
-INSERT INTO Performance (artist_id, song_id, event_id, isLive, performance_duration)
-VALUES ((select artist_id from ARTIST where STAGE_NAMES = 'Ed Sheeran'),
-        (select SONG_ID from SONG where TITLES = 'Shape of You'),
-        (select EVENT_ID from EVENT where NAMES = 'SXSW Music Festival'),
+-- Performancess
+INSERT INTO Performances (artist_id, song_id, event_id, isLive, performance_duration)
+VALUES ((select artist_id from ARTISTS where STAGE_name = 'Ed Sheeran'),
+        (select SONG_ID from songs where TITLE     = 'Shape of You'),
+        (select EVENT_ID from EVENTS where name = 'SXSW Music Festival'),
         1,
         INTERVAL '3:54' MINUTE TO SECOND);
 
-INSERT INTO Performance (artist_id, song_id, event_id, isLive, performance_duration)
-VALUES ((select artist_id from ARTIST where STAGE_NAMES = 'Rihanna'),
-        (select SONG_ID from SONG where TITLES = 'Umbrella'),
-        (select EVENT_ID from EVENT where NAMES = 'Reading Festival'),
+INSERT INTO Performances (artist_id, song_id, event_id, isLive, performance_duration)
+VALUES ((select artist_id from ARTISTS where STAGE_name = 'Rihanna'),
+        (select SONG_ID from songs where TITLE     = 'Umbrella'),
+        (select EVENT_ID from EVENTS where name = 'Reading Festival'),
         1,
         INTERVAL '4:35' MINUTE TO SECOND);
 
-INSERT INTO Performance (artist_id, song_id, event_id, isLive, performance_duration)
-VALUES ((select artist_id from ARTIST where STAGE_NAMES = 'Drake'),
-        (select SONG_ID from SONG where TITLES = 'Hotline Bling'),
-        (select EVENT_ID from EVENT where NAMES = 'Primavera Sound'),
+INSERT INTO Performances (artist_id, song_id, event_id, isLive, performance_duration)
+VALUES ((select artist_id from ARTISTS where STAGE_name = 'Drake'),
+        (select SONG_ID from songs where TITLE     = 'Hotline Bling'),
+        (select EVENT_ID from EVENTS where name = 'Primavera Sound'),
         0,
         INTERVAL '4:27' MINUTE TO SECOND);
 
-INSERT INTO Performance (artist_id, song_id, event_id, isLive, performance_duration)
-VALUES ((select artist_id from ARTIST where STAGE_NAMES = 'Taylor Swift'),
-        (select SONG_ID from SONG where TITLES = 'Shake It Off'),
-        (select EVENT_ID from EVENT where NAMES = 'Bonnaroo Music & Arts Festival'),
+INSERT INTO Performances (artist_id, song_id, event_id, isLive, performance_duration)
+VALUES ((select artist_id from ARTISTS where STAGE_name = 'Taylor Swift'),
+        (select SONG_ID from songs where TITLE     = 'Shake It Off'),
+        (select EVENT_ID from EVENTS where name = 'Bonnaroo Music & Arts Festival'),
         1,
         INTERVAL '3:39' MINUTE TO SECOND);
 
-INSERT INTO Performance (artist_id, song_id, event_id, isLive, performance_duration)
-VALUES ((select artist_id from ARTIST where STAGE_NAMES = 'Travis Scott'),
-        (select SONG_ID from SONG where TITLES = 'Sicko Mode'),
-        (select EVENT_ID from EVENT where NAMES = 'Wireless Festival'),
+INSERT INTO Performances (artist_id, song_id, event_id, isLive, performance_duration)
+VALUES ((select artist_id from ARTISTS where STAGE_name = 'Travis Scott'),
+        (select SONG_ID from songs where TITLE     = 'Sicko Mode'),
+        (select EVENT_ID from EVENTS where name = 'Wireless Festival'),
         0,
         INTERVAL '5:12' MINUTE TO SECOND);
 

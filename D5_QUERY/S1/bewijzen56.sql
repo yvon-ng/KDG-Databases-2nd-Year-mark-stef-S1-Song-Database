@@ -25,12 +25,12 @@ FROM TOP_3_HIGHEST_BPM;
 
 --laat mogelijkheid tot aanpassingen aan tabel A of B zien
 --Geef een DML voorbeeld voor 1 van deze mogelijkheden
-UPDATE SONG
-SET TITLES = 'What is love',
-    BPMS   = 456
+UPDATE SONGS
+SET TITLE = 'What is love',
+    BPM   = 456
 WHERE SONG_ID = 9;
 
 --voeg een attribuut toe aan de tabel
 --Laat zien dat je DDL kan uitvoeren.
-ALTER TABLE SONG
+ALTER TABLE SONGS
     ADD composer_name VARCHAR2(150);

@@ -1,13 +1,13 @@
 --drop
 BEGIN
-    execute immediate 'drop table Event cascade constraints purge';
-    execute immediate 'drop table Artist cascade constraints purge';
-    execute immediate 'drop table Genre cascade constraints purge';
-    execute immediate 'drop table person cascade constraints purge';
-    execute immediate 'drop table Song cascade constraints purge';
-    execute immediate 'drop table Performance cascade constraints purge';
-    execute immediate 'drop table review cascade constraints purge';
-    execute immediate 'drop table Country cascade constraints purge';
+    execute immediate 'drop table Events cascade constraints purge';
+    execute immediate 'drop table Artists cascade constraints purge';
+    execute immediate 'drop table Genres cascade constraints purge';
+    execute immediate 'drop table Persons cascade constraints purge';
+    execute immediate 'drop table Songs cascade constraints purge';
+    execute immediate 'drop table Performances cascade constraints purge';
+    execute immediate 'drop table reviews cascade constraints purge';
+    execute immediate 'drop table Countries cascade constraints purge';
 EXCEPTION
     WHEN OTHERS THEN
         IF SQLCODE = -942 THEN
@@ -16,89 +16,90 @@ EXCEPTION
             RAISE; -- Re-raise any exception (other than table not existing)
         END IF;
 END;
+commit;
 --Tables
 
-CREATE TABLE Event
+CREATE TABLE Events
 (
-    event_id    NUMBER generated always as identity,
-    names       VARCHAR2(150) NOT NULL,
-    start_dates DATE          NOT NULL,
-    end_dates   DATE          NOT NULL,
-    locations   VARCHAR2(150) NOT NULL,
+    event_id   NUMBER generated always as identity,
+    name       VARCHAR2(150) NOT NULL,
+    start_date DATE          NOT NULL,
+    end_date   DATE          NOT NULL,
+    location   VARCHAR2(150) NOT NULL,
     CONSTRAINT EVENT_ID PRIMARY KEY (event_id),
-    constraint endDate_after_startDate check ( end_dates > start_dates )
+    constraint endDate_after_startDate check ( end_date > start_date )
 );
 
 
-CREATE TABLE Artist
+CREATE TABLE Artists
 (
-    artist_id     NUMBER generated always as identity,
-    names         VARCHAR2(150),
-    surnames      VARCHAR2(150),
-    stage_names   VARCHAR2(150) NOT NULL,
-    nationalities number,
+    artist_id   NUMBER generated always as identity,
+    name        VARCHAR2(150),
+    surname     VARCHAR2(150),
+    stage_name  VARCHAR2(150) NOT NULL,
+    nationality number,
     CONSTRAINT ARTISTS_ID PRIMARY KEY (artist_id)
 );
 
 
 
-CREATE TABLE Genre
+CREATE TABLE Genres
 (
     genre_id NUMBER generated always as identity,
-    names    VARCHAR2(150) unique NOT NULL,
+    name     VARCHAR2(150) unique NOT NULL,
     CONSTRAINT GENRE_ID PRIMARY KEY (genre_id)
 );
 
 
 
-CREATE TABLE Person
+CREATE TABLE Persons
 (
     person_id  NUMBER generated always as identity,
-    names      VARCHAR2(150)        NOT NULL,
-    Birthdays  DATE                 NOT NULL,
-    emails     VARCHAR2(150) unique NOT NULL,
+    name       VARCHAR2(150)        NOT NULL,
+    Birthday   DATE                 NOT NULL,
+    email      VARCHAR2(150) unique NOT NULL,
     country_id number               not null,
     CONSTRAINT person_ID PRIMARY KEY (person_id),
-    CONSTRAINT email_format_check CHECK (REGEXP_LIKE(emails, '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'))
+    CONSTRAINT email_format_check CHECK (REGEXP_LIKE(email, '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'))
 );
 
 
-CREATE TABLE Song
+CREATE TABLE Songs
 (
-    song_id      NUMBER generated always as identity,
-    titles       VARCHAR2(150)          NOT NULL,
-    releaseDates DATE                   NOT NULL,
-    lengths      INTERVAL day TO SECOND NOT NULL,
-    genre_id     NUMBER                 NOT NULL,
-    bpms         NUMBER,
+    song_id     NUMBER generated always as identity,
+    title       VARCHAR2(150)          NOT NULL,
+    releaseDate DATE                   NOT NULL,
+    length      INTERVAL day TO SECOND NOT NULL,
+    genre_id    NUMBER                 NOT NULL,
+    bpm         NUMBER,
     CONSTRAINT SONG_ID PRIMARY KEY (song_id),
-    CONSTRAINT bmp_limit CHECK (bpms <= 1000)
+    CONSTRAINT bmp_limit CHECK (bpm <= 1000)
 );
 
 
-CREATE TABLE Performance
+CREATE TABLE Performances
 (
     artist_id            NUMBER                 NOT NULL,
     song_id              NUMBER                 NOT NULL,
     event_id             NUMBER                 NOT NULL,
     isLive               NUMBER                 NOT NULL,
     performance_duration interval day to second NOT NULL,
-    CONSTRAINT PERFORMANCE_ID PRIMARY KEY (artist_id, song_id) not deferrable,
+    CONSTRAINT PERFORMANCE_ID PRIMARY KEY (artist_id, song_id, event_id) not deferrable,
     CONSTRAINT isLive_bool check ((isLive = 0) or (isLive = 1))
 );
 
 
-CREATE TABLE review
+CREATE TABLE reviews
 (
-    song_id      NUMBER NOT NULL,
-    person_id    NUMBER NOT NULL,
-    scores       NUMBER NOT NULL,
-    Bodies       CLOB,
-    review_dates DATE   NOT NULL,
+    song_id     NUMBER NOT NULL,
+    person_id   NUMBER NOT NULL,
+    score       NUMBER NOT NULL,
+    Body        CLOB,
+    review_date DATE   NOT NULL,
     CONSTRAINT REVIEW_PK PRIMARY KEY (song_id, person_id),
-    CONSTRAINT score_in_range check (scores >= 0 AND scores <= 10)
+    CONSTRAINT score_in_range check (score >= 0 AND score <= 10)
 );
-create table Country
+create table Countries
 (
     country_id   number primary key,
     letter_code  char(2) unique not null,
@@ -107,50 +108,50 @@ create table Country
 );
 
 --FK
-alter table Person
+alter table Persons
     add constraint PERSON_COUNTRY_FK
         foreign key (country_id)
-            references Country (country_id)
+            references Countries (country_id)
                 not deferrable;
 
-ALTER TABLE Performance
+ALTER TABLE Performances
     ADD CONSTRAINT EVENT_FK
         FOREIGN KEY (event_id)
-            REFERENCES Event (event_id)
+            REFERENCES Events (event_id)
                 NOT DEFERRABLE;
 
-ALTER TABLE Performance
+ALTER TABLE Performances
     ADD CONSTRAINT ARTISTS_ALBUMS_FK
         FOREIGN KEY (artist_id)
-            REFERENCES Artist (artist_id)
+            REFERENCES Artists (artist_id)
                 NOT DEFERRABLE;
 
-ALTER TABLE Song
+ALTER TABLE Songs
     ADD CONSTRAINT GENRE_SONG_FK
         FOREIGN KEY (genre_id)
-            REFERENCES Genre (genre_id)
+            REFERENCES Genres (genre_id)
                 NOT DEFERRABLE;
 
-ALTER TABLE review
+ALTER TABLE reviews
     ADD CONSTRAINT PERSON_REVIEW_FK
         FOREIGN KEY (person_id)
-            REFERENCES person (person_id)
+            REFERENCES Persons (person_id)
                 NOT DEFERRABLE;
 
-ALTER TABLE review
+ALTER TABLE reviews
     ADD CONSTRAINT SONG_REVIEW_FK
         FOREIGN KEY (song_id)
-            REFERENCES Song (song_id)
+            REFERENCES Songs (song_id)
                 NOT DEFERRABLE;
 
-ALTER TABLE Performance
+ALTER TABLE Performances
     ADD CONSTRAINT SONGS_PERFORMANCE_FK
         FOREIGN KEY (song_id)
-            REFERENCES Song (song_id)
+            REFERENCES Songs (song_id)
                 NOT DEFERRABLE;
 
-ALTER TABLE ARTIST
+ALTER TABLE Artists
     ADD CONSTRAINT ARTIST_NAT_FK
-        foreign key (nationalities)
-            references Country (country_id)
+        foreign key (nationality)
+            references Countries (country_id)
                 not deferrable
