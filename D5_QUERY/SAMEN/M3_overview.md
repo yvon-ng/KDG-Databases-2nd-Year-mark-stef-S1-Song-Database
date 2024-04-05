@@ -101,7 +101,7 @@ CREATE OR REPLACE VIEW top_3_highest_bpm AS (
                                             ORDER BY s.BPM DESC
                                               FETCH FIRST 3 ROWS ONLY);
 ```
-![top_3_high_bpm.png](..%2FS1%2Fimg%2Ftop_3_high_bpm.png)
+![top_3_high_bpm.png](..%2F..%2FD3_DDL%2FS1%2Fimg%2Ftop_3_high_bpm.png)
 ### S2:
 - view
 ```oraclesqlplus
@@ -112,17 +112,35 @@ from SONGs S
        join GENRES G on S.GENRE_ID = G.GENRE_ID
   );
 ```
-![view_S2.png](..%2FS2%2Fimg%2Fview_S2.png)
+![view_S2.png](..%2F..%2FD3_DDL%2FS2%2Fimg%2Fview_S2.png)
 ## overzicht system privileges
-![dict_tab_privs.png](screenshots/dict_tab_privs.png)
+````oraclesqlplus
+SELECT USER
+FROM DUAL;
+SELECT *
+FROM USER_TAB_PRIVS;
+SELECT *
+FROM USER_COL_PRIVS;
+````
+### S1
+TODO
+### S2
+![user.png](..%2F..%2FD3_DDL%2FS2%2Fimg%2Fdict_tab_privs%2Fuser.png)
+![tab_privs.png](..%2F..%2FD3_DDL%2FS2%2Fimg%2Fdict_tab_privs%2Ftab_privs.png)
+![col_privs.png](..%2F..%2FD3_DDL%2FS2%2Fimg%2Fdict_tab_privs%2Fcol_privs.png)
 
 ### S1: 
 ```oraclesqlplus
 SELECT * FROM TOP_3_HIGHEST_BPM;
 SELECT * FROM top_bpm_synonym;
 ```
-![bewijs_public_syn.png](..%2FS1%2Fimg%2Fbewijs_public_syn.png)
+![bewijs_public_syn.png](..%2F..%2FD3_DDL%2FS1%2Fimg%2Fbewijs_public_syn.png)
 ### S2:
+````oraclesqlplus
+select *
+from S2_VIEW;
+````
+![insert_view_before.png](..%2F..%2FD3_DDL%2FS2%2Fimg%2Finsert_view_before.png)
 ```oraclesqlplus
 insert into S2_VIEW(title, releasedate, length, genre_id, bpm)
 values ('InsertFromView',
@@ -130,5 +148,9 @@ values ('InsertFromView',
         INTERVAL '5:16' minute to second,
         (select genre_id from GENRES where name = 'Pop'),
         160)
+
+
+select *
+from S2_VIEW;
 ````
-![bewijs_insert_view.png](..%2FS2%2Fimg%2Fbewijs_insert_view.png)
+![bewijs_insert_view.png](..%2F..%2FD3_DDL%2FS2%2Fimg%2Fbewijs_insert_view.png)

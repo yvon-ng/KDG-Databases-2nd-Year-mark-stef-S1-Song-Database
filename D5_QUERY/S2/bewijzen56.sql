@@ -1,13 +1,6 @@
 SELECT USER
 FROM DUAL;
 SELECT *
-FROM USER_SYS_PRIVS;
-select *
-from SESSION_PRIVS;
-select *
-from SYSTEM_PRIVILEGE_MAP;
-
-SELECT *
 FROM USER_TAB_PRIVS;
 SELECT *
 FROM USER_COL_PRIVS;
@@ -22,3 +15,5 @@ values ('InsertFromView',
         INTERVAL '5:16' minute to second,
         (select genre_id from GENRES where name = 'Pop'),
         160)
+
+
