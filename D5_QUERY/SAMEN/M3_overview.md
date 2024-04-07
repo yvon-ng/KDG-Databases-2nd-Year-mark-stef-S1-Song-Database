@@ -123,7 +123,9 @@ SELECT *
 FROM USER_COL_PRIVS;
 ````
 ### S1
-TODO
+![user.png](../../D3_DDL/S1/img/user.png)
+![tab_privs.png](../../D3_DDL/S1/img/tab_privs.png)
+![col_privs.png](../../D3_DDL/S1/img/col_privs.png)
 ### S2
 ![user.png](..%2F..%2FD3_DDL%2FS2%2Fimg%2Fdict_tab_privs%2Fuser.png)
 ![tab_privs.png](..%2F..%2FD3_DDL%2FS2%2Fimg%2Fdict_tab_privs%2Ftab_privs.png)

@@ -7,10 +7,10 @@ SELECT s.SONG_ID,
        EXTRACT(SECOND FROM p.PERFORMANCE_DURATION) as PERFORMANACE_DURATION,
        a.STAGE_NAME                               as "sang by",
        e.LOCATION
-FROM SONGs s
+FROM SONGS s
          JOIN PERFORMANCES p on s.SONG_ID = P.SONG_ID
-         JOIN ARTISTs a on p.ARTIST_ID = a.ARTIST_ID
-         JOIN EVENTs e on p.EVENT_ID = e.EVENT_ID
+         JOIN ARTISTS a on p.ARTIST_ID = a.ARTIST_ID
+         JOIN EVENTS e on p.EVENT_ID = e.EVENT_ID
 ORDER BY s.BPM DESC
     FETCH FIRST 3 ROWS ONLY);
 
