@@ -1,0 +1,52 @@
+CREATE OR REPLACE FUNCTION LOOKUP_SONG(p_title IN VARCHAR2) RETURN NUMBER IS
+    v_song_id NUMBER;
+BEGIN
+    SELECT SONG_ID INTO v_song_id
+    FROM SONGS
+    WHERE upper(TITLE) = upper(p_title);
+
+    RETURN v_song_id;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RETURN NULL;
+END;
+/
+CREATE OR REPLACE FUNCTION LOOKUP_COUNTRY(p_letter_code IN VARCHAR2) RETURN NUMBER IS
+    v_country_id NUMBER;
+BEGIN
+    SELECT COUNTRY_ID INTO v_country_id
+    FROM COUNTRIES
+    WHERE upper(LETTER_CODE) = upper(p_letter_code);
+
+    RETURN v_country_id;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RETURN NULL;
+END;
+/
+CREATE OR REPLACE FUNCTION LOOKUP_PERSON(p_email IN VARCHAR2) RETURN NUMBER IS
+    v_person_id NUMBER;
+BEGIN
+    SELECT PERSON_ID INTO v_person_id
+    FROM PERSONS
+    WHERE upper(EMAIL) = upper(p_email);
+
+    RETURN v_person_id;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RETURN NULL;
+END;
+/
+CREATE OR REPLACE FUNCTION LOOKUP_GENRE(p_genre_name IN VARCHAR2) RETURN NUMBER IS
+    v_genre_id NUMBER;
+BEGIN
+    SELECT GENRE_ID INTO v_genre_id
+    FROM GENRES
+    WHERE upper(NAME) = upper(p_genre_name);
+
+    RETURN v_genre_id;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RETURN NULL;
+END;
+/
