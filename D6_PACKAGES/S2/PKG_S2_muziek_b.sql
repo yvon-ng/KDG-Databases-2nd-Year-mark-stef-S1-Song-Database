@@ -49,12 +49,60 @@ AS
                  'Rock',
                  600);
         --fill persons
-
+        ADD_PERSON('jhon',
+                   TO_DATE(' 1985-08-10 ', ' YYYY-MM-DD '),
+                   'jhon@example.com',
+                   LOOKUP_COUNTRY('BE'));
+        ADD_PERSON('Mike',
+                   TO_DATE(' 1980-04-10 ', ' YYYY-MM-DD '),
+                   'mike@example.com',
+                   LOOKUP_COUNTRY('DE'));
+        ADD_PERSON('Amelie',
+                   TO_DATE(' 2022-03-20 ', ' YYYY-MM-DD '),
+                   'amelie@example.com',
+                   LOOKUP_COUNTRY('FR'));
+        ADD_PERSON('bilal',
+                   TO_DATE(' 2001-08-10 ', ' YYYY-MM-DD '),
+                   'bilal@example.com',
+                   LOOKUP_COUNTRY('BE'));
+        ADD_PERSON('Domenique',
+                   TO_DATE(' 1985-08-10 ', ' YYYY-MM-DD '),
+                   'Domenique@example.com',
+                   LOOKUP_COUNTRY('NL'));
         --fill review
-
-        COMMIT;
+        ADD_REVIEW(
+                LOOKUP_SONG('Babydoll'),
+                LOOKUP_PERSON('Domenique@example.com'),
+                5.6,
+                'pretty meh',
+                TO_DATE(' 2023-02-02 ', ' YYYY-MM-DD '));
+        ADD_REVIEW(
+                LOOKUP_SONG('Dance with me'),
+                LOOKUP_PERSON('amelie@example.com'),
+                9,
+                'very good song',
+                TO_DATE(' 2023-04-02 ', ' YYYY-MM-DD '));
+        ADD_REVIEW(
+                LOOKUP_SONG('Babydoll'),
+                LOOKUP_PERSON('Domenique@example.com'),
+                9,
+                'pretty gud',
+                TO_DATE(' 2022-04-02 ', ' YYYY-MM-DD '));
+        ADD_REVIEW(
+                LOOKUP_SONG('Dance with me'),
+                LOOKUP_PERSON('jhon@example.com'),
+                10,
+                'omg my fav',
+                TO_DATE(' 2022-04-02 ', ' YYYY-MM-DD '));
+        ADD_REVIEW(
+                LOOKUP_SONG('as it was'),
+                LOOKUP_PERSON('jhon@example.com'),
+                8,
+                'its pretty fire but can be more catchy',
+                TO_DATE(' 2022-09-02 ', ' YYYY-MM-DD '));
     EXCEPTION
-        WHEN OTHERS THEN
+        WHEN
+            OTHERS THEN
             RAISE;
     END;
 --helpers
@@ -360,8 +408,8 @@ AS
         values (LOOKUP_SONG(p_songTitle), LOOKUP_PERSON(p_personEmail), p_score, p_body, p_body);
         commit;
     end;
---lookups
 
+    --lookups
     FUNCTION "LOOKUP_SONG"(p_title IN VARCHAR2) RETURN NUMBER IS
         v_song_id NUMBER;
     BEGIN
