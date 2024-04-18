@@ -1,11 +1,12 @@
 -- CREATE view of top_3_highest_bpm
-CREATE OR REPLACE VIEW top_3_highest_bpm AS (
+CREATE OR REPLACE VIEW top_3_highest_bpm AS
+(
 SELECT s.SONG_ID,
        s.TITLE,
        s.BPM,
        EXTRACT(MINUTE FROM p.PERFORMANCE_DURATION) || ':' ||
        EXTRACT(SECOND FROM p.PERFORMANCE_DURATION) as PERFORMANACE_DURATION,
-       a.STAGE_NAME                               as "sang by",
+       a.STAGE_NAME                                as "sang by",
        e.LOCATION
 FROM SONGS s
          JOIN PERFORMANCES p on s.SONG_ID = P.SONG_ID

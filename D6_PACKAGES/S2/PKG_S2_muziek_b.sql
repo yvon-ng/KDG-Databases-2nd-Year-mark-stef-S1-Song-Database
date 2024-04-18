@@ -24,18 +24,85 @@ AS
         ADD_GENRE('Electronic');
         --fill songs
         ADD_SONG('Dance with me',
-                 TO_DATE(' 2022-01-01 ', ' YYYY-MM-DD '),
+                 TO_DATE('2022-01-01', 'YYYY-MM-DD'),
                  INTERVAL '03:15' MINUTE TO SECOND,
                  'Pop',
                  150);
-
+        ADD_SONG('Blackout',
+                 TO_DATE('2020-02-15', 'YYYY-MM-DD'),
+                 INTERVAL '43:15' MINUTE TO SECOND,
+                 'Rock',
+                 200);
+        ADD_SONG('Cherry blossoms',
+                 TO_DATE('2000-03-20', 'YYYY-MM-DD'),
+                 INTERVAL '05:30' MINUTE TO SECOND,
+                 'Hip Hop',
+                 300);
+        ADD_SONG('as it was',
+                 TO_DATE('2023-09-15', 'YYYY-MM-DD'),
+                 INTERVAL '02:55' MINUTE TO SECOND,
+                 'Rock',
+                 20);
+        ADD_SONG('Babydoll',
+                 TO_DATE('2015-04-05', 'YYYY-MM-DD'),
+                 INTERVAL '01:50' MINUTE TO SECOND,
+                 'Rock',
+                 600);
         --fill persons
-
+        ADD_PERSON('jhon',
+                   TO_DATE(' 1985-08-10 ', ' YYYY-MM-DD '),
+                   'jhon@example.com',
+                   LOOKUP_COUNTRY('BE'));
+        ADD_PERSON('Mike',
+                   TO_DATE(' 1980-04-10 ', ' YYYY-MM-DD '),
+                   'mike@example.com',
+                   LOOKUP_COUNTRY('DE'));
+        ADD_PERSON('Amelie',
+                   TO_DATE(' 2022-03-20 ', ' YYYY-MM-DD '),
+                   'amelie@example.com',
+                   LOOKUP_COUNTRY('FR'));
+        ADD_PERSON('bilal',
+                   TO_DATE(' 2001-08-10 ', ' YYYY-MM-DD '),
+                   'bilal@example.com',
+                   LOOKUP_COUNTRY('BE'));
+        ADD_PERSON('Domenique',
+                   TO_DATE(' 1985-08-10 ', ' YYYY-MM-DD '),
+                   'Domenique@example.com',
+                   LOOKUP_COUNTRY('NL'));
         --fill review
-
-        COMMIT;
+        ADD_REVIEW(
+                LOOKUP_SONG('Babydoll'),
+                LOOKUP_PERSON('Domenique@example.com'),
+                5.6,
+                'pretty meh',
+                TO_DATE(' 2023-02-02 ', ' YYYY-MM-DD '));
+        ADD_REVIEW(
+                LOOKUP_SONG('Dance with me'),
+                LOOKUP_PERSON('amelie@example.com'),
+                9,
+                'very good song',
+                TO_DATE(' 2023-04-02 ', ' YYYY-MM-DD '));
+        ADD_REVIEW(
+                LOOKUP_SONG('Babydoll'),
+                LOOKUP_PERSON('Domenique@example.com'),
+                9,
+                'pretty gud',
+                TO_DATE(' 2022-04-02 ', ' YYYY-MM-DD '));
+        ADD_REVIEW(
+                LOOKUP_SONG('Dance with me'),
+                LOOKUP_PERSON('jhon@example.com'),
+                10,
+                'omg my fav',
+                TO_DATE(' 2022-04-02 ', ' YYYY-MM-DD '));
+        ADD_REVIEW(
+                LOOKUP_SONG('as it was'),
+                LOOKUP_PERSON('jhon@example.com'),
+                8,
+                'its pretty fire but can be more catchy',
+                TO_DATE(' 2022-09-02 ', ' YYYY-MM-DD '));
     EXCEPTION
-        WHEN OTHERS THEN
+        WHEN
+            OTHERS THEN
             RAISE;
     END;
 --helpers
@@ -311,13 +378,13 @@ AS
     END;
 
     procedure "ADD_SONG"(p_title in varchar2,
-                         p_releasedate in date,
+                         p_releaseDate in date,
                          p_length in interval day to second,
                          p_genreName in varchar2,
                          p_bpm in number) IS
     BEGIN
         insert into songs(Title, releaseDate, length, genre_ID, bpm)
-        values (p_title, p_releasedate, p_length, LOOKUP_GENRE(p_genreName), p_bpm);
+        values (p_title, p_releaseDate, p_length, LOOKUP_GENRE(p_genreName), p_bpm);
         commit;
     END;
 
@@ -341,8 +408,8 @@ AS
         values (LOOKUP_SONG(p_songTitle), LOOKUP_PERSON(p_personEmail), p_score, p_body, p_body);
         commit;
     end;
---lookups
 
+    --lookups
     FUNCTION "LOOKUP_SONG"(p_title IN VARCHAR2) RETURN NUMBER IS
         v_song_id NUMBER;
     BEGIN

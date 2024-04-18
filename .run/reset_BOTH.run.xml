@@ -1,10 +1,10 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="reset_BOTH" type="DatabaseScript" editBeforeRun="true">
-    <script-file value="$PROJECT_DIR$/D3_DDL/SAMEN/SAMEN_CREATE_database_muziek.sql" />
-    <script-file value="$PROJECT_DIR$/D4_DML/SAMEN/SAMEN_FILL_database_muziek.sql" />
-    <script-mode>FILE</script-mode>
-    <data-source id="18144863-2cde-4a42-918b-0ae78ca9552b" namespace="schema/&quot;PROJECT&quot;" />
-    <data-source id="0f40da09-aa4f-4fe9-a359-07581a4264c7" namespace="schema/&quot;PROJECT&quot;" />
-    <method v="2" />
-  </configuration>
+    <configuration default="false" name="reset_BOTH" type="DatabaseScript" editBeforeRun="true">
+        <script-file value="$PROJECT_DIR$/D3_DDL/SAMEN/SAMEN_CREATE_database_muziek.sql"/>
+        <script-file value="$PROJECT_DIR$/D4_DML/SAMEN/SAMEN_FILL_database_muziek.sql"/>
+        <script-mode>FILE</script-mode>
+        <data-source id="18144863-2cde-4a42-918b-0ae78ca9552b" namespace="schema/&quot;PROJECT&quot;"/>
+        <data-source id="0f40da09-aa4f-4fe9-a359-07581a4264c7" namespace="schema/&quot;PROJECT&quot;"/>
+        <method v="2"/>
+    </configuration>
 </component>
