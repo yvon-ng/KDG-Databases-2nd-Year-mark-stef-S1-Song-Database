@@ -765,7 +765,8 @@ commit;
 --songs
 -- Inserting sample data into Songs table
 INSERT INTO Songs (Title, releaseDate, length, genre_ID, bpm)
-VALUES ('Shape of You', TO_DATE('2017-01-06', 'YYYY-MM-DD'),
+VALUES ('Shape of You',
+        TO_DATE('2017-01-06', 'YYYY-MM-DD'),
         INTERVAL '3:54' MINUTE TO SECOND,
         (select genre_ID from genres where genres.name = 'Pop'),
         96);
