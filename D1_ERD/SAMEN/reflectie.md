@@ -1,19 +1,20 @@
 **Team:** INF203_16_DB_mark_stef
 
- - **Name:** Mark Ng (S1)
- - **Studentnr:** 0162253-69
- - **Class:** INF203A
+- **Name:** Mark Ng (S1)
+- **Studentnr:** 0162253-69
+- **Class:** INF203A
 
 
- - **Name:** Stef Brouwers (S2)
- - **Studentnr:** 0160538-03
- - **Class:** INF203A
+- **Name:** Stef Brouwers (S2)
+- **Studentnr:** 0160538-03
+- **Class:** INF203A
 
 **Year:** 2023-2024
 
 
 S1: Onderwerp: (veel op veel)
 ------------------------------------
+
 - A: Songs
 - B: Artists
 - C: Events
@@ -21,18 +22,20 @@ S1: Onderwerp: (veel op veel)
 
 S1 Relatietypes:
 -------------
+
 - Song
     - belongs to
     - Performance
--  Artist
+- Artist
     - performs
     - Performance
--  Performance
+- Performance
     - is hosted on
     - Event
 
 S1 Attributen:
 -----------
+
 - A: Song
     - Song_id (PK)
     - song_title
@@ -56,9 +59,9 @@ S1 Attributen:
     - isLive
     - performance_duration
 
-
 S2: Onderwerp: (2 niveaus diep)
 -----------------------------
+
 - W: Genre
 - X: Song (table s1)
 - Y: Review
@@ -66,21 +69,23 @@ S2: Onderwerp: (2 niveaus diep)
 
 S2 Relatietypes:
 -------------
+
 - Genre
-  - Has many 
-  - songs
+    - Has many
+    - songs
 - song
-  - has many
-  - reviews
+    - has many
+    - reviews
 - review
-  - is about a
-  - song
+    - is about a
+    - song
 - person
-  - makes
-  - reviews
+    - makes
+    - reviews
 
 S2 Attributen:
 --------------
+
 - W: Genre
     - genre_id (PK)
     - name
@@ -91,11 +96,11 @@ S2 Attributen:
     - Lenght
     - genre_id (FK)
 - Y: Reviews
-  - song_id (PK)
-  - Person_id (PK)
-  - Score
-  - body
-  - review_date
+    - song_id (PK)
+    - Person_id (PK)
+    - Score
+    - body
+    - review_date
 - Z: Person
     - Person_id (PK)
     - name

@@ -809,19 +809,19 @@ insert into person(names, birthdays, emails, country_id)
 VALUES (' Amelie ',
         TO_DATE(' 2022-03-20 ', ' YYYY-MM-DD '),
         'amelie@example.com',
-        (select COUNTRY_ID from COUNTRY where LETTER_CODE ='FR'));
+        (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'FR'));
 
 insert into person(names, birthdays, emails, country_id)
 VALUES (' bilal ',
         TO_DATE(' 2001-08-10 ', ' YYYY-MM-DD '),
         'bilal@example.com',
-        (select COUNTRY_ID from COUNTRY where LETTER_CODE ='BE'));
+        (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'BE'));
 
 insert into person(names, birthdays, emails, country_id)
 VALUES (' Domenique ',
         TO_DATE(' 1985-08-10 ', ' YYYY-MM-DD '),
         'Domenique@example.com',
-        (select COUNTRY_ID from COUNTRY where LETTER_CODE ='NL'));
+        (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'NL'));
 commit;
 --Reviews
 insert into REVIEW(song_id, person_id, scores, bodys, reviewdates)

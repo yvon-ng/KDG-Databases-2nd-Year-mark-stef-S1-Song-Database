@@ -24,11 +24,30 @@ AS
         ADD_GENRE('Electronic');
         --fill songs
         ADD_SONG('Dance with me',
-                 TO_DATE(' 2022-01-01 ', ' YYYY-MM-DD '),
+                 TO_DATE('2022-01-01', 'YYYY-MM-DD'),
                  INTERVAL '03:15' MINUTE TO SECOND,
                  'Pop',
                  150);
-
+        ADD_SONG('Blackout',
+                 TO_DATE('2020-02-15', 'YYYY-MM-DD'),
+                 INTERVAL '43:15' MINUTE TO SECOND,
+                 'Rock',
+                 200);
+        ADD_SONG('Cherry blossoms',
+                 TO_DATE('2000-03-20', 'YYYY-MM-DD'),
+                 INTERVAL '05:30' MINUTE TO SECOND,
+                 'Hip Hop',
+                 300);
+        ADD_SONG('as it was',
+                 TO_DATE('2023-09-15', 'YYYY-MM-DD'),
+                 INTERVAL '02:55' MINUTE TO SECOND,
+                 'Rock',
+                 20);
+        ADD_SONG('Babydoll',
+                 TO_DATE('2015-04-05', 'YYYY-MM-DD'),
+                 INTERVAL '01:50' MINUTE TO SECOND,
+                 'Rock',
+                 600);
         --fill persons
 
         --fill review
@@ -311,13 +330,13 @@ AS
     END;
 
     procedure "ADD_SONG"(p_title in varchar2,
-                         p_releasedate in date,
+                         p_releaseDate in date,
                          p_length in interval day to second,
                          p_genreName in varchar2,
                          p_bpm in number) IS
     BEGIN
         insert into songs(Title, releaseDate, length, genre_ID, bpm)
-        values (p_title, p_releasedate, p_length, LOOKUP_GENRE(p_genreName), p_bpm);
+        values (p_title, p_releaseDate, p_length, LOOKUP_GENRE(p_genreName), p_bpm);
         commit;
     END;
 

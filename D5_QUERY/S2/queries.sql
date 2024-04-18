@@ -14,4 +14,4 @@ VALUES ((select SONG_ID from SONGs where TITLE = 'Shape of You'),
         TO_DATE(' 202-03-15 ', ' YYYY-MM-DD '));
 
 insert into COUNTRIES(country_id, letter_code, country_name)
-VALUES (6000, 'fk','Fake Country')
+VALUES (6000, 'fk', 'Fake Country')
