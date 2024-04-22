@@ -48,4 +48,3 @@ ALTER TABLE reviews
             REFERENCES Persons (person_id)
                 NOT DEFERRABLE;
 
---TODO check vorige commit

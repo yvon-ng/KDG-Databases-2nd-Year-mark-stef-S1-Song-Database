@@ -1,12 +1,3 @@
-BEGIN
-    --S1
-
-    --S2
-    PKG_S2_MUZIEK.EMPTY_TABLES_S2();
-    PKG_S2_MUZIEK.BEWIJS_MILESTONE_M4_S1();
-end;
-
-
 select 'S1-A : Songs' as table_name, (select count(*) from SONGS) as amount_rows
 from dual
 union
@@ -33,3 +24,18 @@ from dual
 union
 select 'S2_  : Country', (select count(*) from COUNTRIES)
 from dual;
+
+
+
+SELECT object_name, object_type
+FROM DBA_OBJECTS
+WHERE status = 'INVALID';
+
+
+ALTER PACKAGE PROJECT.PKG_S2_MUZIEK COMPILE BODY;
+ALTER PACKAGE PROJECT.PKG_S2_MUZIEK COMPILE;
+
+begin
+    PROJECT.PKG_S2_MUZIEK.EMPTY_TABLES_S2();
+    PROJECT.PKG_S2_MUZIEK.BEWIJS_MILESTONE_M4_S1();
+end;
