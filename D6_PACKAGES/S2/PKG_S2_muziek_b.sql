@@ -2,23 +2,10 @@ create or replace package body "PKG_S2_MUZIEK"
 AS
     PROCEDURE "EMPTY_TABLES_S2" IS
     BEGIN
-        Execute Immediate 'alter table Persons DISABLE constraint PERSON_COUNTRY_FK';
-        Execute Immediate 'alter table Performances DISABLE constraint EVENT_FK';
-        Execute Immediate 'alter table Performances DISABLE constraint ARTISTS_ALBUMS_FK';
-        Execute Immediate 'alter table Songs DISABLE constraint GENRE_SONG_FK';
-        Execute Immediate 'alter table reviews DISABLE constraint PERSON_REVIEW_FK';
-        Execute Immediate 'alter table reviews DISABLE constraint SONG_REVIEW_FK';
-        Execute Immediate 'alter table Performances DISABLE constraint SONGS_PERFORMANCE_FK';
-        Execute Immediate 'alter table Artists DISABLE constraint ARTIST_NAT_FK';
-
         EXECUTE IMMEDIATE 'truncate table PERSONS';
-        EXECUTE IMMEDIATE 'truncate table PERFORMANCES';
-        EXECUTE IMMEDIATE 'truncate table SONGS';
         EXECUTE IMMEDIATE 'truncate table GENRES';
         EXECUTE IMMEDIATE 'truncate table REVIEWS';
-        EXECUTE IMMEDIATE 'truncate table ARTISTS';
         EXECUTE IMMEDIATE 'truncate table COUNTRIES';
-        EXECUTE IMMEDIATE 'truncate table EVENTS';
 
         Execute Immediate 'alter table Persons ENABLE constraint PERSON_COUNTRY_FK';
         Execute Immediate 'alter table Performances ENABLE constraint EVENT_FK';
@@ -28,23 +15,11 @@ AS
         Execute Immediate 'alter table reviews ENABLE constraint SONG_REVIEW_FK';
         Execute Immediate 'alter table Performances ENABLE constraint SONGS_PERFORMANCE_FK';
         Execute Immediate 'alter table Artists ENABLE constraint ARTIST_NAT_FK';
+
+        commit;
     END;
 
     --Lookup
-    FUNCTION "LOOKUP_SONG"(p_title IN VARCHAR2) RETURN NUMBER IS
-        v_song_id NUMBER;
-    BEGIN
-        SELECT SONG_ID
-        INTO v_song_id
-        FROM SONGS
-        WHERE upper(TITLE) = upper(p_title);
-
-        RETURN v_song_id;
-    EXCEPTION
-        WHEN NO_DATA_FOUND THEN
-            RETURN NULL;
-    END;
-
     FUNCTION "LOOKUP_COUNTRY"(p_letter_code IN VARCHAR2) RETURN NUMBER IS
         v_country_id NUMBER;
     BEGIN
@@ -102,17 +77,6 @@ AS
         commit;
     END;
 
-    procedure "ADD_SONG"(p_title in varchar2,
-                         p_releaseDate in date,
-                         p_length in interval day to second,
-                         p_genreName in varchar2,
-                         p_bpm in number) IS
-    BEGIN
-        insert into SONGS(Title, releaseDate, length, genre_ID, bpm)
-        values (p_title, p_releaseDate, p_length, LOOKUP_GENRE(p_genreName), p_bpm);
-        commit;
-    END;
-
     procedure "ADD_PERSON"(p_name in varchar,
                            p_birthday in date,
                            p_email in varchar,
@@ -129,8 +93,8 @@ AS
                            p_body in clob,
                            p_review_date in date) is
     begin
-        insert into REVIEWS(song_id, person_id, score, body,REVIEW_DATE)
-        values (LOOKUP_SONG(p_songTitle), LOOKUP_PERSON(p_personEmail), p_score, p_body, p_review_date);
+        insert into REVIEWS(song_id, person_id, score, body, REVIEW_DATE)
+        values (PKG_S1_MUZIEK.LOOKUP_SONG(p_songTitle), LOOKUP_PERSON(p_personEmail), p_score, p_body, p_review_date);
         commit;
     end;
 
@@ -387,7 +351,7 @@ AS
         ADD_COUNTRY(894, 'ZM', 'Zambia');
     end;
 
-    PROCEDURE "BEWIJS_MILESTONE_M4_S1" IS
+    PROCEDURE "BEWIJS_MILESTONE_M4_S2" IS
     BEGIN
         --fill country
         FILL_COUNTRY();
@@ -398,31 +362,31 @@ AS
         ADD_GENRE('Jazz');
         ADD_GENRE('Electronic');
         --add song
-        ADD_SONG('Dance with me',
-                 TO_DATE('2022-01-01', 'YYYY-MM-DD'),
-                 interval '0 00:03:15' day to second,
-                 'Pop',
-                 150);
-        ADD_SONG('Blackout',
-                 TO_DATE('2020-02-15', 'YYYY-MM-DD'),
-                 interval '0 00:03:15' day to second,
-                 'Rock',
-                 200);
-        ADD_SONG('Cherry blossoms',
-                 TO_DATE('2000-03-20', 'YYYY-MM-DD'),
-                 interval '0 00:05:30' day to second,
-                 'Hip Hop',
-                 300);
-        ADD_SONG('as it was',
-                 TO_DATE('2023-09-15', 'YYYY-MM-DD'),
-                 interval '0 00:02:55' day to second,
-                 'Rock',
-                 20);
-        ADD_SONG('Babydoll',
-                 TO_DATE('2015-04-05', 'YYYY-MM-DD'),
-                 interval '0 00:01:50' day to second,
-                 'Rock',
-                 600);
+        PROJECT.PKG_S1_MUZIEK.ADD_SONG('Dance with me',
+                                       TO_DATE('2022-01-01', 'YYYY-MM-DD'),
+                                       interval '0 00:03:15' day to second,
+                                       'Pop',
+                                       150);
+        PROJECT.PKG_S1_MUZIEK.ADD_SONG('Blackout',
+                                       TO_DATE('2020-02-15', 'YYYY-MM-DD'),
+                                       interval '0 00:03:15' day to second,
+                                       'Rock',
+                                       200);
+        PROJECT.PKG_S1_MUZIEK.ADD_SONG('Cherry blossoms',
+                                       TO_DATE('2000-03-20', 'YYYY-MM-DD'),
+                                       interval '0 00:05:30' day to second,
+                                       'Hip Hop',
+                                       300);
+        PROJECT.PKG_S1_MUZIEK.ADD_SONG('as it was',
+                                       TO_DATE('2023-09-15', 'YYYY-MM-DD'),
+                                       interval '0 00:02:55' day to second,
+                                       'Rock',
+                                       20);
+        PROJECT.PKG_S1_MUZIEK.ADD_SONG('Babydoll',
+                                       TO_DATE('2015-04-05', 'YYYY-MM-DD'),
+                                       interval '0 00:01:50' day to second,
+                                       'Rock',
+                                       600);
 
         --add person
         ADD_PERSON('jhon',

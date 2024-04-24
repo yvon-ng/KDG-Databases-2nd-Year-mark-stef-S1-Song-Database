@@ -4,10 +4,21 @@ AS
     --public funcs
     PROCEDURE "EMPTY_TABLES_S1" IS
     BEGIN
-        EXECUTE IMMEDIATE'DELETE FROM ARTISTS';
-        EXECUTE IMMEDIATE'DELETE FROM SONGS';
-        EXECUTE IMMEDIATE'DELETE FROM EVENTS';
-        EXECUTE IMMEDIATE'DELETE FROM PERFORMANCES';
+        Execute Immediate 'alter table Persons DISABLE constraint PERSON_COUNTRY_FK';
+        Execute Immediate 'alter table Performances DISABLE constraint EVENT_FK';
+        Execute Immediate 'alter table Performances DISABLE constraint ARTISTS_ALBUMS_FK';
+        Execute Immediate 'alter table Songs DISABLE constraint GENRE_SONG_FK';
+        Execute Immediate 'alter table reviews DISABLE constraint PERSON_REVIEW_FK';
+        Execute Immediate 'alter table reviews DISABLE constraint SONG_REVIEW_FK';
+        Execute Immediate 'alter table Performances DISABLE constraint SONGS_PERFORMANCE_FK';
+        Execute Immediate 'alter table Artists DISABLE constraint ARTIST_NAT_FK';
+
+
+        EXECUTE IMMEDIATE 'truncate table SONGS';
+        EXECUTE IMMEDIATE 'truncate table ARTISTS';
+        EXECUTE IMMEDIATE 'truncate table EVENTS';
+        EXECUTE IMMEDIATE 'truncate table PERFORMANCES';
+
         COMMIT;
     END;
 
@@ -29,34 +40,34 @@ AS
         ADD_SONG('Shape of You',
                  TO_DATE('2017-01-06', 'YYYY-MM-DD'),
                  INTERVAL '0 00:03:54' DAY TO SECOND,
-                 PKG_S2_MUZIEK.LOOKUP_GENRE('Pop'),
+                 'Pop',
                  96);
         ADD_SONG('Umbrella',
                  TO_DATE('2007-03-29', 'YYYY-MM-DD'),
                  INTERVAL '0 00:04:35' DAY TO SECOND,
-                 PKG_S2_MUZIEK.LOOKUP_GENRE('Pop'),
+                 'Pop',
                  87);
         ADD_SONG('Hotline Bling',
                  TO_DATE('2015-07-31', 'YYYY-MM-DD'),
                  INTERVAL '0 00:04:27' DAY TO SECOND,
-                 PKG_S2_MUZIEK.LOOKUP_GENRE('Hip hop'),
+                 'Hip hop',
                  67);
         ADD_SONG('Shake It Off',
                  TO_DATE('2014-08-18', 'YYYY-MM-DD'),
                  INTERVAL '0 00:03:39' DAY TO SECOND,
-                 PKG_S2_MUZIEK.LOOKUP_GENRE('Pop'),
+                 'Pop',
                  160);
         ADD_SONG('Sicko Mode',
                  TO_DATE('2018-08-21', 'YYYY-MM-DD'),
                  INTERVAL '0 00:05:12' DAY TO SECOND,
-                 PKG_S2_MUZIEK.LOOKUP_GENRE('Hip Hop'),
+                 'Hip Hop',
                  155);
 
         --fill artist
         ADD_ARTIST('Ed',
                    'Sheeran',
                    'Ed Sheeran',
-                   PKG_S2_MUZIEK.LOOKUP_COUNTRY('GB'));
+                   'GB');
         ADD_ARTIST('Robyn',
                    'Rihanna',
                    'Rihanna',
@@ -64,27 +75,33 @@ AS
         ADD_ARTIST('Aubrey',
                    'Graham',
                    'Drake',
-                   PKG_S2_MUZIEK.LOOKUP_COUNTRY('CA'));
+                   'CA');
         ADD_ARTIST('Taylor',
                    'Swift',
                    'Taylor Swift',
-                   PKG_S2_MUZIEK.LOOKUP_COUNTRY('US'));
+                   'US');
         ADD_ARTIST('Jacques',
                    'Webster II',
                    'Travis Scott',
-                   PKG_S2_MUZIEK.LOOKUP_COUNTRY('US'));
+                   'US');
 
         --fill performance
-        ADD_PERFORMANCE(LOOKUP_ARTIST('Ed', 'Sheeran'), LOOKUP_SONG('Shape of You'),
-                        LOOKUP_EVENT('SXSW Music Festival', 'Austin, Texas'), 1, INTERVAL '0 3:54:00' DAY TO SECOND);
+        ADD_PERFORMANCE(
+                LOOKUP_ARTIST('Ed', 'Sheeran'),
+                LOOKUP_SONG('Shape of You'),
+                LOOKUP_EVENT('SXSW Music Festival', 'Austin, Texas'),
+                1,
+                INTERVAL '0 3:54:00' DAY TO SECOND
+        );
         ADD_PERFORMANCE(LOOKUP_ARTIST('Robyn', 'Rihanna'), LOOKUP_SONG('Umbrella'),
-                        LOOKUP_EVENT('Reading Festival','Reading, England'), 1, INTERVAL '0 4:35:00' DAY TO SECOND);
+                        LOOKUP_EVENT('Reading Festival', 'Reading, England'), 1, INTERVAL '0 4:35:00' DAY TO SECOND);
         ADD_PERFORMANCE(LOOKUP_ARTIST('Aubrey', 'Graham'), LOOKUP_SONG('Hotline Bling'),
-                        LOOKUP_EVENT('Primavera Sound','Barcelona, Spain'), 0, INTERVAL '0 4:27:00' DAY TO SECOND);
+                        LOOKUP_EVENT('Primavera Sound', 'Barcelona, Spain'), 0, INTERVAL '0 4:27:00' DAY TO SECOND);
         ADD_PERFORMANCE(LOOKUP_ARTIST('Taylor', 'Swift'), LOOKUP_SONG('Shake It Off'),
-                        LOOKUP_EVENT('Bonnaroo Music & Arts Festival','Manchester, Tennessee'), 1, INTERVAL '0 3:39:00' DAY TO SECOND);
+                        LOOKUP_EVENT('Bonnaroo Music & Arts Festival', 'Manchester, Tennessee'), 1,
+                        INTERVAL '0 3:39:00' DAY TO SECOND);
         ADD_PERFORMANCE(LOOKUP_ARTIST('Jacques', 'Webster II'), LOOKUP_SONG('Sicko Mode'),
-                        LOOKUP_EVENT('Wireless Festival','London, England'), 0, INTERVAL '0 5:12:00' DAY TO SECOND);
+                        LOOKUP_EVENT('Wireless Festival', 'London, England'), 0, INTERVAL '0 5:12:00' DAY TO SECOND);
     EXCEPTION
         WHEN
             OTHERS THEN
@@ -175,7 +192,3 @@ AS
     END;
 
 END PKG_S1_MUZIEK;
--- end
-
-alter package PKG_S1_MUZIEK compile package;
-alter package PKG_S1_MUZIEK compile body;
