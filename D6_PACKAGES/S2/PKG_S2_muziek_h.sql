@@ -7,7 +7,4 @@ CREATE OR REPLACE PACKAGE PKG_S2_MUZIEK AS
     --req publics
     procedure EMPTY_TABLES_S2;
     PROCEDURE BEWIJS_MILESTONE_M4_S2;
-
-    --TODO need public ?
-
 END PKG_S2_MUZIEK;
