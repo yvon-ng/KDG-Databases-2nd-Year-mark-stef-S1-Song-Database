@@ -112,46 +112,46 @@ alter table Persons
     add constraint PERSON_COUNTRY_FK
         foreign key (country_id)
             references Countries (country_id)
-                on delete cascade ;
+                not deferrable;
 
 ALTER TABLE Performances
     ADD CONSTRAINT EVENT_FK
         FOREIGN KEY (event_id)
             REFERENCES Events (event_id)
-                on delete cascade ;
+                not deferrable;
 
 ALTER TABLE Performances
     ADD CONSTRAINT ARTISTS_ALBUMS_FK
         FOREIGN KEY (artist_id)
             REFERENCES Artists (artist_id)
-                on delete cascade ;
+                not deferrable;
 
 ALTER TABLE Songs
     ADD CONSTRAINT GENRE_SONG_FK
         FOREIGN KEY (genre_id)
             REFERENCES Genres (genre_id)
-                on delete cascade ;
+                not deferrable;
 
 ALTER TABLE reviews
     ADD CONSTRAINT PERSON_REVIEW_FK
         FOREIGN KEY (person_id)
             REFERENCES Persons (person_id)
-                on delete cascade ;
+                not deferrable;
 
 ALTER TABLE reviews
     ADD CONSTRAINT SONG_REVIEW_FK
         FOREIGN KEY (song_id)
             REFERENCES Songs (song_id)
-                on delete cascade ;
+                not deferrable;
 
 ALTER TABLE Performances
     ADD CONSTRAINT SONGS_PERFORMANCE_FK
         FOREIGN KEY (song_id)
             REFERENCES Songs (song_id)
-                on delete cascade ;
+                not deferrable;
 
 ALTER TABLE Artists
     ADD CONSTRAINT ARTIST_NAT_FK
         foreign key (nationality)
             references Countries (country_id)
-                on delete cascade ;
+                not deferrable;

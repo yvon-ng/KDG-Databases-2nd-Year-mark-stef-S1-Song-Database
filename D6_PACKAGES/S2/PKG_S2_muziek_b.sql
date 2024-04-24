@@ -2,23 +2,32 @@ create or replace package body "PKG_S2_MUZIEK"
 AS
     PROCEDURE "EMPTY_TABLES_S2" IS
     BEGIN
---         Execute Immediate 'alter table REVIEWS DISABLE constraint PERSON_REVIEW_FK';
---         Execute Immediate 'alter table REVIEWS DISABLE constraint SONG_REVIEW_FK';
---         Execute Immediate 'alter table PERSONS DISABLE constraint PERSON_COUNTRY_FK';
---         Execute Immediate 'alter table SONGS DISABLE constraint GENRE_SONG_FK';
---
---         EXECUTE IMMEDIATE 'truncate table REVIEWS';
---         EXECUTE IMMEDIATE 'truncate table PERSONS';
---         EXECUTE IMMEDIATE 'truncate table COUNTRIES';
---         EXECUTE IMMEDIATE 'truncate table SONGS';
---         EXECUTE IMMEDIATE 'truncate table GENRES';
-        EXECUTE IMMEDIATE 'delete from REVIEWS';
-        EXECUTE IMMEDIATE 'delete from  PERSONS';
-        EXECUTE IMMEDIATE 'delete from  COUNTRIES';
-        EXECUTE IMMEDIATE 'delete from  SONGS';
-        EXECUTE IMMEDIATE 'delete from  GENRES';
+        Execute Immediate 'alter table Persons DISABLE constraint PERSON_COUNTRY_FK';
+        Execute Immediate 'alter table Performances DISABLE constraint EVENT_FK';
+        Execute Immediate 'alter table Performances DISABLE constraint ARTISTS_ALBUMS_FK';
+        Execute Immediate 'alter table Songs DISABLE constraint GENRE_SONG_FK';
+        Execute Immediate 'alter table reviews DISABLE constraint PERSON_REVIEW_FK';
+        Execute Immediate 'alter table reviews DISABLE constraint SONG_REVIEW_FK';
+        Execute Immediate 'alter table Performances DISABLE constraint SONGS_PERFORMANCE_FK';
+        Execute Immediate 'alter table Artists DISABLE constraint ARTIST_NAT_FK';
 
-        --TODO enable constraints or set null / cascade
+        EXECUTE IMMEDIATE 'truncate table PERSONS';
+        EXECUTE IMMEDIATE 'truncate table PERFORMANCES';
+        EXECUTE IMMEDIATE 'truncate table SONGS';
+        EXECUTE IMMEDIATE 'truncate table GENRES';
+        EXECUTE IMMEDIATE 'truncate table REVIEWS';
+        EXECUTE IMMEDIATE 'truncate table ARTISTS';
+        EXECUTE IMMEDIATE 'truncate table COUNTRIES';
+        EXECUTE IMMEDIATE 'truncate table EVENTS';
+
+        Execute Immediate 'alter table Persons ENABLE constraint PERSON_COUNTRY_FK';
+        Execute Immediate 'alter table Performances ENABLE constraint EVENT_FK';
+        Execute Immediate 'alter table Performances ENABLE constraint ARTISTS_ALBUMS_FK';
+        Execute Immediate 'alter table Songs ENABLE constraint GENRE_SONG_FK';
+        Execute Immediate 'alter table reviews ENABLE constraint PERSON_REVIEW_FK';
+        Execute Immediate 'alter table reviews ENABLE constraint SONG_REVIEW_FK';
+        Execute Immediate 'alter table Performances ENABLE constraint SONGS_PERFORMANCE_FK';
+        Execute Immediate 'alter table Artists ENABLE constraint ARTIST_NAT_FK';
     END;
 
     --Lookup
@@ -470,7 +479,3 @@ AS
     END;
 
 END PKG_S2_MUZIEK;
--- end
-
--- alter package PKG_S2_MUZIEK compile package;
--- alter package PKG_S2_MUZIEK compile body;

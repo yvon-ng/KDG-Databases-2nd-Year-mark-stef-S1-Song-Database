@@ -13,9 +13,6 @@ union
 select 'S2-W : Genre', (select count(*) from GENREs)
 from dual
 union
-select 'S2-X : Song', (select count(*) from SONGs)
-from dual
-union
 select 'S2-Y : Review', (select count(*) from REVIEWs)
 from dual
 union
@@ -32,10 +29,16 @@ FROM DBA_OBJECTS
 WHERE status = 'INVALID';
 
 
+begin
+--     PROJECT.PKG_S1_MUZIEK.EMPTY_TABLES_S2();
+    PROJECT.PKG_S2_MUZIEK.EMPTY_TABLES_S2();
+end;
+
+-- ALTER PACKAGE PROJECT.PKG_S1_MUZIEK COMPILE BODY;
 ALTER PACKAGE PROJECT.PKG_S2_MUZIEK COMPILE BODY;
-ALTER PACKAGE PROJECT.PKG_S2_MUZIEK COMPILE;
 
 begin
-    PROJECT.PKG_S2_MUZIEK.EMPTY_TABLES_S2();
+--     PROJECT.PKG_S1_MUZIEK.BEWIJS_MILESTONE_M4_S1();
     PROJECT.PKG_S2_MUZIEK.BEWIJS_MILESTONE_M4_S1();
+
 end;
