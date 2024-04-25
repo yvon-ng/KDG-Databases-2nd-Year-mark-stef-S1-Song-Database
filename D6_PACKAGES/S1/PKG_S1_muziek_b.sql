@@ -4,20 +4,20 @@ AS
     --public funcs
     PROCEDURE "EMPTY_TABLES_S1" IS
     BEGIN
-        Execute Immediate 'alter table Persons DISABLE constraint PERSON_COUNTRY_FK';
-        Execute Immediate 'alter table Performances DISABLE constraint EVENT_FK';
-        Execute Immediate 'alter table Performances DISABLE constraint ARTISTS_ALBUMS_FK';
-        Execute Immediate 'alter table Songs DISABLE constraint GENRE_SONG_FK';
-        Execute Immediate 'alter table reviews DISABLE constraint PERSON_REVIEW_FK';
-        Execute Immediate 'alter table reviews DISABLE constraint SONG_REVIEW_FK';
-        Execute Immediate 'alter table Performances DISABLE constraint SONGS_PERFORMANCE_FK';
-        Execute Immediate 'alter table Artists DISABLE constraint ARTIST_NAT_FK';
+        EXECUTE IMMEDIATE 'ALTER TABLE Persons DISABLE CONSTRAINT PERSON_COUNTRY_FK';
+        EXECUTE IMMEDIATE 'ALTER TABLE Performances DISABLE CONSTRAINT EVENT_FK';
+        EXECUTE IMMEDIATE 'ALTER TABLE Performances DISABLE CONSTRAINT ARTISTS_ALBUMS_FK';
+        EXECUTE IMMEDIATE 'ALTER TABLE Songs DISABLE CONSTRAINT GENRE_SONG_FK';
+        EXECUTE IMMEDIATE 'ALTER TABLE reviews DISABLE CONSTRAINT PERSON_REVIEW_FK';
+        EXECUTE IMMEDIATE 'ALTER TABLE reviews DISABLE CONSTRAINT SONG_REVIEW_FK';
+        EXECUTE IMMEDIATE 'ALTER TABLE Performances DISABLE CONSTRAINT SONGS_PERFORMANCE_FK';
+        EXECUTE IMMEDIATE 'ALTER TABLE Artists DISABLE CONSTRAINT ARTIST_NAT_FK';
 
 
-        EXECUTE IMMEDIATE 'truncate table SONGS';
-        EXECUTE IMMEDIATE 'truncate table ARTISTS';
-        EXECUTE IMMEDIATE 'truncate table EVENTS';
-        EXECUTE IMMEDIATE 'truncate table PERFORMANCES';
+        EXECUTE IMMEDIATE 'TRUNCATE TABLE SONGS';
+        EXECUTE IMMEDIATE 'TRUNCATE TABLE ARTISTS';
+        EXECUTE IMMEDIATE 'TRUNCATE TABLE EVENTS';
+        EXECUTE IMMEDIATE 'TRUNCATE TABLE PERFORMANCES';
 
         COMMIT;
     END;
@@ -26,11 +26,11 @@ AS
     BEGIN
         --fill events
         ADD_EVENT('SXSW Music Festival', TO_DATE('2024-03-11', 'YYYY-MM-DD'), TO_DATE('2024-03-20', 'YYYY-MM-DD'),
-                  'Austin, Texas');
-        ADD_EVENT('Reading Festival', TO_DATE('2024-08-26', 'YYYY-MM-DD'), TO_DATE('2024-08-28', 'YYYY-MM-DD'),
-                  'Reading, England');
+                  'AustIN, Texas');
+        ADD_EVENT('ReadINg Festival', TO_DATE('2024-08-26', 'YYYY-MM-DD'), TO_DATE('2024-08-28', 'YYYY-MM-DD'),
+                  'ReadINg, England');
         ADD_EVENT('Primavera Sound', TO_DATE('2024-06-02', 'YYYY-MM-DD'), TO_DATE('2024-06-05', 'YYYY-MM-DD'),
-                  'Barcelona, Spain');
+                  'Barcelona, SpaIN');
         ADD_EVENT('Bonnaroo Music & Arts Festival', TO_DATE('2024-06-16', 'YYYY-MM-DD'),
                   TO_DATE('2024-06-19', 'YYYY-MM-DD'), 'Manchester, Tennessee');
         ADD_EVENT('Wireless Festival', TO_DATE('2024-07-01', 'YYYY-MM-DD'), TO_DATE('2024-07-03', 'YYYY-MM-DD'),
@@ -47,7 +47,7 @@ AS
                  INTERVAL '0 00:04:35' DAY TO SECOND,
                  'Pop',
                  87);
-        ADD_SONG('Hotline Bling',
+        ADD_SONG('HotlINe BlINg',
                  TO_DATE('2015-07-31', 'YYYY-MM-DD'),
                  INTERVAL '0 00:04:27' DAY TO SECOND,
                  'Hip hop',
@@ -89,14 +89,14 @@ AS
         ADD_PERFORMANCE(
                 LOOKUP_ARTIST('Ed', 'Sheeran'),
                 LOOKUP_SONG('Shape of You'),
-                LOOKUP_EVENT('SXSW Music Festival', 'Austin, Texas'),
+                LOOKUP_EVENT('SXSW Music Festival', 'AustIN, Texas'),
                 1,
                 INTERVAL '0 3:54:00' DAY TO SECOND
         );
         ADD_PERFORMANCE(LOOKUP_ARTIST('Robyn', 'Rihanna'), LOOKUP_SONG('Umbrella'),
-                        LOOKUP_EVENT('Reading Festival', 'Reading, England'), 1, INTERVAL '0 4:35:00' DAY TO SECOND);
-        ADD_PERFORMANCE(LOOKUP_ARTIST('Aubrey', 'Graham'), LOOKUP_SONG('Hotline Bling'),
-                        LOOKUP_EVENT('Primavera Sound', 'Barcelona, Spain'), 0, INTERVAL '0 4:27:00' DAY TO SECOND);
+                        LOOKUP_EVENT('ReadINg Festival', 'ReadINg, England'), 1, INTERVAL '0 4:35:00' DAY TO SECOND);
+        ADD_PERFORMANCE(LOOKUP_ARTIST('Aubrey', 'Graham'), LOOKUP_SONG('HotlINe BlINg'),
+                        LOOKUP_EVENT('Primavera Sound', 'Barcelona, SpaIN'), 0, INTERVAL '0 4:27:00' DAY TO SECOND);
         ADD_PERFORMANCE(LOOKUP_ARTIST('Taylor', 'Swift'), LOOKUP_SONG('Shake It Off'),
                         LOOKUP_EVENT('Bonnaroo Music & Arts Festival', 'Manchester, Tennessee'), 1,
                         INTERVAL '0 3:39:00' DAY TO SECOND);
@@ -108,41 +108,41 @@ AS
             RAISE;
     END;
 --helpers
-    --add single item
-    procedure "ADD_SONG"(p_title in varchar2,
-                         p_releaseDate in date,
-                         p_length in interval day to second,
-                         p_genreName in varchar2,
-                         p_bpm in number) IS
+    --add sINgle item
+    PROCEDURE "ADD_SONG"(p_title IN VARCHAR2,
+                         p_releaseDate IN DATE,
+                         p_length IN INTERVAL DAY TO SECOND,
+                         p_genreName IN VARCHAR2,
+                         p_bpm IN number) IS
     BEGIN
-        insert into SONGS(Title, releaseDate, length, genre_ID, bpm)
-        values (p_title, p_releaseDate, p_length, PKG_S2_MUZIEK.LOOKUP_GENRE(p_genreName), p_bpm);
-        commit;
+        INSERT INTO SONGS(Title, releaseDate, length, genre_ID, bpm)
+        VALUES (p_title, p_releaseDate, p_length, PKG_S2_MUZIEK.LOOKUP_GENRE(p_genreName), p_bpm);
+        COMMIT;
     END;
 
-    procedure ADD_ARTIST(p_name in varchar,
-                         p_surname in varchar,
-                         p_stage_name in varchar,
-                         p_countryAbv in CHAR) is
+    PROCEDURE ADD_ARTIST(p_name IN VARCHAR,
+                         p_surname IN VARCHAR,
+                         p_stage_name IN VARCHAR,
+                         p_countryAbv IN CHAR) IS
     BEGIN
         INSERT INTO ARTISTS(NAME, SURNAME, STAGE_NAME, NATIONALITY)
         VALUES (p_name, p_surname, p_stage_name, PKG_S2_MUZIEK.LOOKUP_COUNTRY(p_countryAbv));
-        commit;
+        COMMIT;
     END;
 
-    procedure ADD_EVENT(p_name IN VARCHAR2, p_start_date IN DATE, p_end_date IN DATE, p_location IN VARCHAR2) IS
+    PROCEDURE ADD_EVENT(p_name IN VARCHAR2, p_start_date IN DATE, p_end_date IN DATE, p_location IN VARCHAR2) IS
     BEGIN
-        insert into EVENTS (NAME, START_DATE, END_DATE, LOCATION)
-        values (p_name, p_start_date, p_end_date, p_location);
-        commit;
+        INSERT INTO EVENTS (NAME, START_DATE, END_DATE, LOCATION)
+        VALUES (p_name, p_start_date, p_end_date, p_location);
+        COMMIT;
     END;
 
-    procedure ADD_PERFORMANCE(p_artist_id IN NUMBER, p_song_id IN NUMBER, p_event_id IN NUMBER, p_is_ive IN NUMBER,
+    PROCEDURE ADD_PERFORMANCE(p_artist_id IN NUMBER, p_song_id IN NUMBER, p_event_id IN NUMBER, p_is_ive IN NUMBER,
                               p_performance_duration IN INTERVAL DAY TO SECOND) IS
     BEGIN
-        insert into PERFORMANCES (ARTIST_ID, SONG_ID, EVENT_ID, ISLIVE, PERFORMANCE_DURATION)
-        values (p_artist_id, p_song_id, p_event_id, p_is_ive, p_performance_duration);
-        commit;
+        INSERT INTO PERFORMANCES (ARTIST_ID, SONG_ID, EVENT_ID, ISLIVE, PERFORMANCE_DURATION)
+        VALUES (p_artist_id, p_song_id, p_event_id, p_is_ive, p_performance_duration);
+        COMMIT;
     END;
 
     --lookups
