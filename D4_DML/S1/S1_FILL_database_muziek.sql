@@ -745,7 +745,7 @@ WITH names AS (SELECT 004 AS code, 'AF' AS abbreviation, 'Afghanistan' AS name
                FROM dual
                UNION ALL
                SELECT 894, 'ZM', 'Zambia'
-               from dual)
+               FROM dual)
 SELECT *
 FROM names;
 
@@ -754,33 +754,33 @@ FROM names;
 INSERT INTO Song (titles, releaseDates, lengths, genre_id, bpms)
 VALUES ('Shape of You', TO_DATE('2017-01-06', 'YYYY-MM-DD'),
         INTERVAL '3:54' MINUTE TO SECOND,
-        (select GENRE_ID from GENRE where GENRE.NAMES = 'Pop'),
+        (SELECT GENRE_ID FROM GENRE WHERE GENRE.NAMES = 'Pop'),
         96);
 
 INSERT INTO Song (titles, releaseDates, lengths, genre_id, bpms)
 VALUES ('Umbrella', TO_DATE('2007-03-29', 'YYYY-MM-DD'),
         INTERVAL '4:35' MINUTE TO SECOND,
-        (select GENRE_ID from GENRE where GENRE.NAMES = 'Hip Hop'),
+        (SELECT GENRE_ID FROM GENRE WHERE GENRE.NAMES = 'Hip Hop'),
         87);
 
 INSERT INTO Song (titles, releaseDates, lengths, genre_id, bpms)
 VALUES ('Hotline Bling', TO_DATE('2015-07-31', 'YYYY-MM-DD'),
         INTERVAL '4:27' MINUTE TO SECOND,
-        (select GENRE_ID from GENRE where GENRE.NAMES = 'Hip Hop'),
+        (SELECT GENRE_ID FROM GENRE WHERE GENRE.NAMES = 'Hip Hop'),
         67);
 
 INSERT INTO Song (titles, releaseDates, lengths, genre_id, bpms)
 VALUES ('Shake It Off',
         TO_DATE('2014-08-18', 'YYYY-MM-DD'),
         INTERVAL '3:39' MINUTE TO SECOND,
-        (select GENRE_ID from GENRE where GENRE.NAMES = 'Pop'),
+        (SELECT GENRE_ID FROM GENRE WHERE GENRE.NAMES = 'Pop'),
         160);
 
 INSERT INTO Song (titles, releaseDates, lengths, genre_id, bpms)
 VALUES ('Sicko Mode',
         TO_DATE('2018-08-21', 'YYYY-MM-DD'),
         INTERVAL '5:12' MINUTE TO SECOND,
-        (select GENRE_ID from GENRE where GENRE.NAMES = 'Hip Hop'),
+        (SELECT GENRE_ID FROM GENRE WHERE GENRE.NAMES = 'Hip Hop'),
         155);
 
 --Events
@@ -806,56 +806,56 @@ VALUES ('Wireless Festival', TO_DATE('2024-07-01', 'YYYY-MM-DD'), TO_DATE('2024-
 
 --Artists
 INSERT INTO Artist (names, surnames, stage_names, nationalities)
-VALUES ('Ed', 'Sheeran', 'Ed Sheeran', (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'GB'));
+VALUES ('Ed', 'Sheeran', 'Ed Sheeran', (SELECT COUNTRY_ID FROM COUNTRY WHERE LETTER_CODE = 'GB'));
 
 INSERT INTO Artist (names, surnames, stage_names, nationalities)
-VALUES ('Robyn', 'Rihanna', 'Rihanna', (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'BB'));
+VALUES ('Robyn', 'Rihanna', 'Rihanna', (SELECT COUNTRY_ID FROM COUNTRY WHERE LETTER_CODE = 'BB'));
 
 INSERT INTO Artist (names, surnames, stage_names, nationalities)
-VALUES ('Aubrey', 'Graham', 'Drake', (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'CA'));
+VALUES ('Aubrey', 'Graham', 'Drake', (SELECT COUNTRY_ID FROM COUNTRY WHERE LETTER_CODE = 'CA'));
 
 INSERT INTO Artist (names, surnames, stage_names, nationalities)
-VALUES ('Taylor', 'Swift', 'Taylor Swift', (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'US'));
+VALUES ('Taylor', 'Swift', 'Taylor Swift', (SELECT COUNTRY_ID FROM COUNTRY WHERE LETTER_CODE = 'US'));
 
 INSERT INTO Artist (names, surnames, stage_names, nationalities)
-VALUES ('Jacques', 'Webster II', 'Travis Scott', (select COUNTRY_ID from COUNTRY where LETTER_CODE = 'US'));
+VALUES ('Jacques', 'Webster II', 'Travis Scott', (SELECT COUNTRY_ID FROM COUNTRY WHERE LETTER_CODE = 'US'));
 
-commit;
+COMMIT;
 
 -- Performances
 INSERT INTO Performance (artist_id, song_id, event_id, isLive, performance_duration)
-VALUES ((select artist_id from ARTIST where STAGE_NAMES = 'Ed Sheeran'),
-        (select SONG_ID from SONG where TITLES = 'Shape of You'),
-        (select EVENT_ID from EVENT where NAMES = 'SXSW Music Festival'),
+VALUES ((SELECT artist_id FROM ARTIST WHERE STAGE_NAMES = 'Ed Sheeran'),
+        (SELECT SONG_ID FROM SONG WHERE TITLES = 'Shape of You'),
+        (SELECT EVENT_ID FROM EVENT WHERE NAMES = 'SXSW Music Festival'),
         1,
         INTERVAL '3:54' MINUTE TO SECOND);
 
 INSERT INTO Performance (artist_id, song_id, event_id, isLive, performance_duration)
-VALUES ((select artist_id from ARTIST where STAGE_NAMES = 'Rihanna'),
-        (select SONG_ID from SONG where TITLES = 'Umbrella'),
-        (select EVENT_ID from EVENT where NAMES = 'Reading Festival'),
+VALUES ((SELECT artist_id FROM ARTIST WHERE STAGE_NAMES = 'Rihanna'),
+        (SELECT SONG_ID FROM SONG WHERE TITLES = 'Umbrella'),
+        (SELECT EVENT_ID FROM EVENT WHERE NAMES = 'Reading Festival'),
         1,
         INTERVAL '4:35' MINUTE TO SECOND);
 
 INSERT INTO Performance (artist_id, song_id, event_id, isLive, performance_duration)
-VALUES ((select artist_id from ARTIST where STAGE_NAMES = 'Drake'),
-        (select SONG_ID from SONG where TITLES = 'Hotline Bling'),
-        (select EVENT_ID from EVENT where NAMES = 'Primavera Sound'),
+VALUES ((SELECT artist_id FROM ARTIST WHERE STAGE_NAMES = 'Drake'),
+        (SELECT SONG_ID FROM SONG WHERE TITLES = 'Hotline Bling'),
+        (SELECT EVENT_ID FROM EVENT WHERE NAMES = 'Primavera Sound'),
         0,
         INTERVAL '4:27' MINUTE TO SECOND);
 
 INSERT INTO Performance (artist_id, song_id, event_id, isLive, performance_duration)
-VALUES ((select artist_id from ARTIST where STAGE_NAMES = 'Taylor Swift'),
-        (select SONG_ID from SONG where TITLES = 'Shake It Off'),
-        (select EVENT_ID from EVENT where NAMES = 'Bonnaroo Music & Arts Festival'),
+VALUES ((SELECT artist_id FROM ARTIST WHERE STAGE_NAMES = 'Taylor Swift'),
+        (SELECT SONG_ID FROM SONG WHERE TITLES = 'Shake It Off'),
+        (SELECT EVENT_ID FROM EVENT WHERE NAMES = 'Bonnaroo Music & Arts Festival'),
         1,
         INTERVAL '3:39' MINUTE TO SECOND);
 
 INSERT INTO Performance (artist_id, song_id, event_id, isLive, performance_duration)
-VALUES ((select artist_id from ARTIST where STAGE_NAMES = 'Travis Scott'),
-        (select SONG_ID from SONG where TITLES = 'Sicko Mode'),
-        (select EVENT_ID from EVENT where NAMES = 'Wireless Festival'),
+VALUES ((SELECT artist_id FROM ARTIST WHERE STAGE_NAMES = 'Travis Scott'),
+        (SELECT SONG_ID FROM SONG WHERE TITLES = 'Sicko Mode'),
+        (SELECT EVENT_ID FROM EVENT WHERE NAMES = 'Wireless Festival'),
         0,
         INTERVAL '5:12' MINUTE TO SECOND);
 
-commit;
+COMMIT;

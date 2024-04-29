@@ -1,9 +1,9 @@
---drops for reusing
+--DROPs for reusing
 BEGIN
-    execute immediate 'drop table Events cascade constraints purge';
-    execute immediate 'drop table Artists cascade constraints purge';
-    execute immediate 'drop table Songs cascade constraints purge';
-    execute immediate 'drop table Performances cascade constraints purge';
+    EXECUTE IMMEDIATE 'DROP TABLE Events CASCADE CONSTRAINTS PURGE';
+    EXECUTE IMMEDIATE 'DROP TABLE Artists CASCADE CONSTRAINTS PURGE';
+    EXECUTE IMMEDIATE 'DROP TABLE Songs CASCADE CONSTRAINTS PURGE';
+    EXECUTE IMMEDIATE 'DROP TABLE Performances CASCADE CONSTRAINTS PURGE';
 EXCEPTION
     WHEN OTHERS THEN
         IF SQLCODE = -942 THEN
@@ -12,7 +12,7 @@ EXCEPTION
             RAISE; -- Re-raise any exception (other than table not existing)
         END IF;
 END;
-commit;
+COMMIT;
 
 --create statements
 CREATE SEQUENCE EVENTS_EVENT_ID_SEQ;

@@ -9,10 +9,10 @@ FROM DUAL;
 --Geef de output van de correcte dictionary tables voor objecten en system privileges
 SELECT *
 FROM USER_SYS_PRIVS;
-select *
-from SESSION_PRIVS;
-select *
-from SYSTEM_PRIVILEGE_MAP;
+SELECT *
+FROM SESSION_PRIVS;
+SELECT *
+FROM SYSTEM_PRIVILEGE_MAP;
 
 SELECT *
 FROM USER_TAB_PRIVS;
