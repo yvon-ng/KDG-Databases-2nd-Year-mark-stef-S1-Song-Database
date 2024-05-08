@@ -45,7 +45,7 @@ AS
         RETURN random_date;
     END;
 
-    FUNCTION get_random_song(songs IN string_array)
+    FUNCTION get_random_song(songs IN string_array) --TODO wordt nergens gebruikt?, vanwege get_random_combinatie. Maar staat in de Milestone beschrijving
         RETURN VARCHAR2
         IS
         random_index NUMBER;
@@ -65,19 +65,20 @@ AS
         RETURN random_song;
     END;
 
-    FUNCTION get_random_genre(p_table_name IN VARCHAR, p_identity_column IN VARCHAR)
-        RETURN NUMBER --TODO kijkna juist of integer omdat id
+    FUNCTION get_random_id_from_table(p_table_name IN VARCHAR, p_identity_column IN VARCHAR)
+        RETURN NUMBER
         IS
         v_first_primary_key NUMBER;
         v_last_primary_key  NUMBER;
     BEGIN
-        EXECUTE IMMEDIATE 'MIN(' || p_identity_column || '), MAX(' || p_identity_column || ') INTO ' || v_first_primary_key || ', ' || v_last_primary_key|| ' FROM ' || p_table_name || ';';
-        SELECT MIN(GENRE_ID), MAX(GENRE_ID) INTO v_first_primary_key, v_last_primary_key FROM GENRES;
+        EXECUTE IMMEDIATE 'MIN(' || p_identity_column || '), MAX(' || p_identity_column || ') INTO ' ||
+                          v_first_primary_key || ', ' || v_last_primary_key || ' FROM ' || p_table_name || ';'; --TODO kijk na of het werkt
+--         SELECT MIN(GENRE_ID), MAX(GENRE_ID) INTO v_first_primary_key, v_last_primary_key FROM GENRES;
         RETURN generate_random_number(v_first_primary_key, v_last_primary_key);
     END;
 
     FUNCTION get_random_nationality
-        RETURN COUNTRIES%rowtype --TODO kijkna juist of integer omdat id
+        RETURN NUMBER
         IS
         v_first_primary_key NUMBER;
         v_last_primary_key  NUMBER;
@@ -92,9 +93,8 @@ AS
         random_minutes NUMBER;
         random_seconds NUMBER;
     BEGIN
-        -- Generate random values for minutes and seconds
-        random_minutes := DBMS_RANDOM.VALUE(0, max_minutes);
-        random_seconds := DBMS_RANDOM.VALUE(0, max_seconds);
+        random_minutes := generate_random_number(0, max_minutes);
+        random_seconds := generate_random_number(0, max_seconds);
 
         -- Construct the interval using the random values
         RETURN NUMTODSINTERVAL(random_minutes, 'MINUTE') + NUMTODSINTERVAL(random_seconds, 'SECOND');
@@ -125,7 +125,7 @@ AS
                                                               TO_DATE(CURRENT_DATE, 'DD-MM-YYYY'));
                 v_random_length :=
                         generate_random_interval(generate_random_number(0, 60), generate_random_number(0, 60));
-                v_random_genre := get_random_genre();
+                v_random_genre := get_random_id_from_table('GENRES', 'GENRE_ID');
                 v_random_bpm := generate_random_number(0, 999);
 
                 INSERT INTO SONGS (TITLE, RELEASEDATE, LENGTH, GENRE_ID, BPM)
@@ -185,15 +185,25 @@ AS
     PROCEDURE
         generateRandomPerformances(p_amount IN NUMBER)
         IS
-        v_artist               ARTISTS%rowtype;
-        v_song                 SONGS%rowtype;
-        v_event                EVENTS%rowtype;
+        v_counter              NUMBER := 0;
+        v_artist               NUMBER;
+        v_song                 NUMBER;
+        v_event                NUMBER;
         v_isLive               NUMBER;
         v_performance_duration INTERVAL DAY TO SECOND;
     BEGIN
-        --TODO v_artist :=
+        WHILE v_counter < p_amount
+            LOOP
+                v_artist := get_random_id_from_table('ARTISTS', 'ARTIST_ID');
+                v_song := get_random_id_from_table('SONGS', 'SONG_ID');
+                v_event := get_random_id_from_table('EVENTS', 'EVENT_ID');
+                v_isLive := generate_random_number(0, 1);
+                v_performance_duration := generate_random_interval(60,60);
 
-        INSERT INTO PERFORMANCES (ARTIST_ID, SONG_ID, EVENT_ID, ISLIVE, PERFORMANCE_DURATION)
-        --TODO VALUES ()
+                INSERT INTO PERFORMANCES (ARTIST_ID, SONG_ID, EVENT_ID, ISLIVE, PERFORMANCE_DURATION)
+                VALUES (v_artist, v_song, v_event, v_isLive, v_performance_duration);
+
+                v_counter := v_counter + 1;
+            END LOOP;
     END;
 END "PKG_SAMEN_MUZIEK";
