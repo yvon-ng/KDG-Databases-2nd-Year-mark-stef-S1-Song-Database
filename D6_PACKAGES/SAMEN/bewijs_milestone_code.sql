@@ -46,4 +46,9 @@ BEGIN
     PROJECT.PKG_S1_MUZIEK.BEWIJS_MILESTONE_M4_S1();
 END;
 
-purge recyclebin
+purge recyclebin;
+
+
+BEGIN
+    dbms_output.put_line(PROJECT.PKG_SAMEN_MUZIEK.GENERATE_COMBINATION(PKG_SAMEN_MUZIEK.generate_random_genre(),8));
+end;
