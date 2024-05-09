@@ -8,9 +8,6 @@ AS
     FUNCTION generate_random_date(start_date IN DATE, end_date IN DATE)
         RETURN DATE;
 
-    FUNCTION get_random_song
-        RETURN VARCHAR2;
-
     FUNCTION get_random_combination(string_list IN VARCHAR2)
         RETURN VARCHAR2;
 
