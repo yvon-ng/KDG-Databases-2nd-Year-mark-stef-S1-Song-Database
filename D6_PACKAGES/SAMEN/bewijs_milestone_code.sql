@@ -34,7 +34,7 @@ WHERE status = 'INVALID';
 
 
 BEGIN
---     PROJECT.PKG_S1_MUZIEK.EMPTY_TABLES_S1();
+    PROJECT.PKG_S1_MUZIEK.EMPTY_TABLES_S1();
     PROJECT.PKG_S2_MUZIEK.EMPTY_TABLES_S2();
 END;
 
@@ -51,4 +51,9 @@ BEGIN
 --     PROJECT.PKG_S2_MUZIEK.BEWIJS_MILESTONE_M5_S2();
 END;
 
-purge recyclebin
+purge recyclebin;
+
+
+BEGIN
+    dbms_output.put_line(PROJECT.PKG_SAMEN_MUZIEK.GENERATE_COMBINATION(PKG_SAMEN_MUZIEK.generate_random_genre(),8));
+end;
