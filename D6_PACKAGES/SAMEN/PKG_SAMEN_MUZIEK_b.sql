@@ -1,53 +1,26 @@
-create or replace package body "PKG_SAMEN_MUZIEK"
-as
-
-    FUNCTION timestamp_diff(a timestamp, b timestamp)
-        RETURN NUMBER IS
-    BEGIN
-        RETURN EXTRACT(day from (a - b)) * 24 * 60 * 60 +
-               EXTRACT(hour from (a - b)) * 60 * 60 +
-               EXTRACT(minute from (a - b)) * 60 +
-               EXTRACT(second from (a - b));
-    END;
-
-    -- Function to generate a random element from a list
-    FUNCTION generate_from_list(p_list SYS.ODCIVARCHAR2LIST) RETURN VARCHAR2 IS
-        v_index PLS_INTEGER;
-    BEGIN
-        v_index := generate_random_number(1, p_list.COUNT);
-        RETURN p_list(v_index);
-    END generate_from_list;
-
-    -- Function to generate a random genre
-    FUNCTION generate_random_genre RETURN VARCHAR2 IS
-        v_genres SYS.ODCIVARCHAR2LIST := SYS.ODCIVARCHAR2LIST('Rock', 'Pop', 'Jazz', 'Classical', 'Hip-Hop', 'Country',
-                                                              'Blues', 'Electronic', 'Reggae', 'Folk');
-    BEGIN
-        RETURN generate_from_list(v_genres);
-    END generate_random_genre;
-
-    -- Function to generate a random number within a range
-    FUNCTION generate_random_number(p_min IN NUMBER, p_max IN NUMBER) RETURN NUMBER IS
-    BEGIN
-        RETURN TRUNC(DBMS_RANDOM.VALUE(p_min, p_max));
-    END generate_random_number;
-
-    -- Function to generate a random date between a start and end date
-    FUNCTION generate_random_date(p_start_date IN DATE, p_end_date IN DATE) RETURN DATE IS
-        v_days_between PLS_INTEGER;
-    BEGIN
-        v_days_between := p_end_date - p_start_date;
-        RETURN p_start_date + generate_random_number(0, v_days_between);
-    END generate_random_date;
-
-
-    -- Function to generate a random combination of a list and a counter
-    FUNCTION generate_combination(p_list SYS.ODCIVARCHAR2LIST, p_counter IN NUMBER) RETURN VARCHAR2 IS
-        v_random_element VARCHAR2(100);
-    BEGIN
-        v_random_element := generate_from_list(p_list);
-        RETURN v_random_element || TO_CHAR(p_counter);
-    END generate_combination;
+CREATE OR REPLACE PACKAGE BODY "PKG_SAMEN_MUZIEK"
+AS
+    songs string_array := string_array('Shape of You', 'Umbrella', 'Hotline Bling', 'Shake It Off',
+                                       'Sicko Mode', 'Dance with me', 'Blackout', 'Cherry blossoms',
+                                       'as it was', 'Babydoll');
+    first_names string_array := string_array('Ed', 'Robyn ', 'Aubrey', 'Taylor',
+                                             'Jacques ', 'Will', 'Bruno', 'Mac',
+                                             'Katheryn ', 'Amethyst');
+    surnames string_array := string_array('Sheeran', 'Fenty', 'Graham', 'Swift',
+                                          'Webster II', 'Smith', 'Mars', 'Miller',
+                                          'Hudson', 'Kelly');
+    stage_names string_array := string_array('Ed Sheeran', 'Rihanna', 'Drake', 'Taylor Swift',
+                                             'Travis Scott', 'Will Smith', 'Bruno Mars', 'Mac Miller',
+                                             'Katy Perry', 'Iggy Azalea');
+    event_names string_array := string_array('SXSW Music Festival', 'Reading Festival', 'Primavera Sound',
+                                             'Bonnaroo Music & Arts Festival',
+                                             'Wireless Festival', 'Coachella', 'Tomorrowland', 'Burning Man',
+                                             'Primavera Sound', 'Ultra Music Festival');
+    event_locations string_array := string_array('Austin, Texas', 'Reading, England', 'Barcelona, Spain',
+                                                 'Manchester, Tennessee',
+                                                 'London, England', 'Indio, California', 'Boom',
+                                                 'Black Rock City, Nevada',
+                                                 'Barcelona', 'Miami, Florida');
 
     --S1
     FUNCTION generate_random_number(min_value IN NUMBER, max_value IN NUMBER)
@@ -72,33 +45,60 @@ as
         RETURN random_date;
     END;
 
-    FUNCTION get_random_song
+    FUNCTION get_random_song(songs IN string_array) --TODO wordt nergens gebruikt?, vanwege get_random_combinatie. Maar staat in de Milestone beschrijving
         RETURN VARCHAR2
         IS
-        TYPE string_list IS TABLE OF VARCHAR2; -- Definieer een lijsttype van strings
-        songs        string_list := string_list('Song A', 'Song B', 'Song C', 'Song D',
-                                                'Song E'); -- Lijst
         random_index NUMBER;
     BEGIN
         random_index := TRUNC(generate_random_number(1, songs.COUNT + 1));
         RETURN songs(random_index);
     END;
 
-    FUNCTION get_random_combination(string_list IN VARCHAR2, counter IN NUMBER)
+    FUNCTION get_random_combination(stringArray IN string_array)
         RETURN VARCHAR2
         IS
-        songs         VARCHAR2             := string_list;
-        songs_array   SYS.ODCIVARCHAR2LIST := SYS.ODCIVARCHAR2LIST(songs); -- Convert the input string to an array
-        random_index  NUMBER;
-        random_studio VARCHAR2;
+        random_index NUMBER;
+        random_song  VARCHAR2;
     BEGIN
-        -- willekeurig indexnummer binnen de grenzen van de lijst
-        random_index := TRUNC(generate_random_number(1, songs_array.COUNT + 1));
-
-        random_studio := random_studio || '_' || TO_CHAR(counter);
-
-        RETURN random_studio;
+        random_index := TRUNC(generate_random_number(1, stringArray.COUNT + 1));
+        random_song := stringArray(random_index) || generate_random_number(0, 10000);
+        RETURN random_song;
     END;
+
+    FUNCTION get_random_id_from_table(p_table_name IN VARCHAR, p_identity_column IN VARCHAR)
+        RETURN NUMBER
+        IS
+        v_first_primary_key NUMBER;
+        v_last_primary_key  NUMBER;
+    BEGIN
+        EXECUTE IMMEDIATE 'MIN(' || p_identity_column || '), MAX(' || p_identity_column || ') INTO ' ||
+                          v_first_primary_key || ', ' || v_last_primary_key || ' FROM ' || p_table_name || ';'; --TODO kijk na of het werkt
+--         SELECT MIN(GENRE_ID), MAX(GENRE_ID) INTO v_first_primary_key, v_last_primary_key FROM GENRES;
+        RETURN generate_random_number(v_first_primary_key, v_last_primary_key);
+    END;
+
+    FUNCTION get_random_nationality
+        RETURN NUMBER
+        IS
+        v_first_primary_key NUMBER;
+        v_last_primary_key  NUMBER;
+    BEGIN
+        SELECT MIN(COUNTRY_ID), MAX(COUNTRY_ID) INTO v_first_primary_key, v_last_primary_key FROM COUNTRIES;
+        RETURN generate_random_number(v_first_primary_key, v_last_primary_key);
+    END;
+
+    FUNCTION generate_random_interval(max_minutes IN NUMBER, max_seconds IN NUMBER)
+        RETURN INTERVAL DAY TO SECOND
+        IS
+        random_minutes NUMBER;
+        random_seconds NUMBER;
+    BEGIN
+        random_minutes := generate_random_number(0, max_minutes);
+        random_seconds := generate_random_number(0, max_seconds);
+
+        -- Construct the interval using the random values
+        RETURN NUMTODSINTERVAL(random_minutes, 'MINUTE') + NUMTODSINTERVAL(random_seconds, 'SECOND');
+    END generate_random_interval;
 
     FUNCTION timestamp_diff(a TIMESTAMP, b TIMESTAMP)
         RETURN NUMBER IS
@@ -109,40 +109,101 @@ as
                EXTRACT(SECOND FROM (a - b));
     END;
 
-    PROCEDURE generateRandomSongs(s_amount IN NUMBER)
+    PROCEDURE generateRandomSongs(p_amount IN NUMBER)
         IS
+        v_counter             NUMBER := 0;
+        v_random_title        VARCHAR2;
+        v_random_release_date DATE;
+        v_random_length       INTERVAL DAY TO SECOND;
+        v_random_genre        NUMBER;
+        v_random_bpm          NUMBER;
     BEGIN
+        WHILE v_counter < p_amount
+            LOOP
+                v_random_title := get_random_combination(songs);
+                v_random_release_date := generate_random_date(TO_DATE('01-01-1980', 'DD-MM-YYYY'),
+                                                              TO_DATE(CURRENT_DATE, 'DD-MM-YYYY'));
+                v_random_length :=
+                        generate_random_interval(generate_random_number(0, 60), generate_random_number(0, 60));
+                v_random_genre := get_random_id_from_table('GENRES', 'GENRE_ID');
+                v_random_bpm := generate_random_number(0, 999);
 
+                INSERT INTO SONGS (TITLE, RELEASEDATE, LENGTH, GENRE_ID, BPM)
+                VALUES (v_random_title, v_random_release_date, v_random_length,
+                        v_random_genre, v_random_bpm);
+
+                v_counter := v_counter + 1;
+            END LOOP;
     END;
 
-    PROCEDURE generateRandomArtists(a_amount IN NUMBER)
+    PROCEDURE
+        generateRandomArtists(p_amount IN NUMBER)
         IS
+        v_counter            NUMBER := 0;
+        v_random_name        VARCHAR2;
+        v_random_surname     VARCHAR2;
+        v_random_stage_name  VARCHAR2;
+        v_random_nationality VARCHAR2;
     BEGIN
+        WHILE v_counter < p_amount
+            LOOP
+                v_random_name := get_random_combination(first_names); --TODO CHECK NA
+                v_random_surname := get_random_combination(surnames);
+                v_random_stage_name := get_random_combination(stage_names);
+                v_random_nationality := get_random_nationality();
 
+                INSERT INTO ARTISTS (NAME, SURNAME, STAGE_NAME, NATIONALITY)
+                VALUES (v_random_name, v_random_surname, v_random_stage_name, v_random_nationality);
+                v_counter := v_counter + 1;
+            END LOOP;
     END;
 
-    PROCEDURE generateRandomEvents(e_amount IN NUMBER)
+    PROCEDURE
+        generateRandomEvents(p_amount IN NUMBER)
         IS
-    BEGIN
+        v_counter           NUMBER := 0;
+        v_random_name       VARCHAR2;
+        v_random_start_date DATE;
+        v_random_end_date   DATE;
+        v_random_location   VARCHAR2;
 
+    BEGIN
+        WHILE v_counter < p_amount
+            LOOP
+                v_random_name := get_random_combination(event_names); --TODO CHECK NA
+                v_random_start_date := generate_random_date(TO_DATE('01-01-1980', 'DD-MM-YYYY'),
+                                                            TO_DATE(CURRENT_DATE, 'DD-MM-YYYY'));
+                v_random_end_date := v_random_start_date + generate_random_number(1, 5);
+                v_random_location := get_random_combination(event_locations);
+
+                INSERT INTO EVENTS (NAME, START_DATE, END_DATE, LOCATION)
+                VALUES (v_random_name, v_random_start_date, v_random_start_date, v_random_location);
+                v_counter := v_counter + 1;
+            END LOOP;
     END;
 
-    PROCEDURE generateRandomPerformances(p_amount IN NUMBER)
+    PROCEDURE
+        generateRandomPerformances(p_amount IN NUMBER)
         IS
+        v_counter              NUMBER := 0;
+        v_artist               NUMBER;
+        v_song                 NUMBER;
+        v_event                NUMBER;
+        v_isLive               NUMBER;
+        v_performance_duration INTERVAL DAY TO SECOND;
     BEGIN
+        WHILE v_counter < p_amount
+            LOOP
+                v_artist := get_random_id_from_table('ARTISTS', 'ARTIST_ID');
+                v_song := get_random_id_from_table('SONGS', 'SONG_ID');
+                v_event := get_random_id_from_table('EVENTS', 'EVENT_ID');
+                v_isLive := generate_random_number(0, 1);
+                v_performance_duration := generate_random_interval(60,60);
 
-    END;
-    END;
+                INSERT INTO PERFORMANCES (ARTIST_ID, SONG_ID, EVENT_ID, ISLIVE, PERFORMANCE_DURATION)
+                VALUES (v_artist, v_song, v_event, v_isLive, v_performance_duration);
 
-    PROCEDURE generateRandomEvents(e_amount IN NUMBER)
-        IS
-    BEGIN
-
-    END;
-
-    PROCEDURE generateRandomPerformances(p_amount IN NUMBER)
-        IS
-    BEGIN
-
+                v_counter := v_counter + 1;
+            END LOOP;
     END;
 END "PKG_SAMEN_MUZIEK";

@@ -1,20 +1,14 @@
-CREATE OR REPLACE PACKAGE PKG_SAMEN_MUZIEK AS
-    FUNCTION timestamp_diff(a TIMESTAMP, b TIMESTAMP) RETURN NUMBER;
-    FUNCTION generate_from_list(p_list SYS.ODCIVARCHAR2LIST) RETURN VARCHAR2;
-    FUNCTION generate_random_genre RETURN VARCHAR2;
-    FUNCTION generate_random_number(p_min IN NUMBER, p_max IN NUMBER) RETURN NUMBER;
-    FUNCTION generate_random_date(p_start_date IN DATE, p_end_date IN DATE) RETURN DATE;
-    FUNCTION generate_combination(p_list SYS.ODCIVARCHAR2LIST, p_counter IN NUMBER) RETURN VARCHAR2;
+CREATE OR REPLACE PACKAGE "PKG_SAMEN_MUZIEK"
+AS
+    TYPE string_array IS TABLE OF VARCHAR2(200) INDEX BY PLS_INTEGER;
+
     FUNCTION generate_random_number(min_value IN NUMBER, max_value IN NUMBER)
         RETURN NUMBER;
 
     FUNCTION generate_random_date(start_date IN DATE, end_date IN DATE)
         RETURN DATE;
 
-    FUNCTION get_random_song
-        RETURN VARCHAR2;
-
-    FUNCTION get_random_combination(string_list IN VARCHAR2, counter IN NUMBER)
+    FUNCTION get_random_combination(string_list IN VARCHAR2)
         RETURN VARCHAR2;
 
     PROCEDURE generateRandomSongs(s_amount IN NUMBER);
@@ -25,4 +19,4 @@ CREATE OR REPLACE PACKAGE PKG_SAMEN_MUZIEK AS
 
     PROCEDURE generateRandomPerformances(p_amount IN NUMBER);
 
-END PKG_SAMEN_MUZIEK;
+END "PKG_SAMEN_MUZIEK";
