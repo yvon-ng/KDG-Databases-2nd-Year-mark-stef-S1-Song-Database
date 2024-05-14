@@ -11,12 +11,14 @@ AS
     FUNCTION get_random_combination(string_list IN VARCHAR2)
         RETURN VARCHAR2;
 
-    PROCEDURE generateRandomSongs(s_amount IN NUMBER);
+    PROCEDURE generateRandomSongs(p_amount IN NUMBER);
 
-    PROCEDURE generateRandomArtists(a_amount IN NUMBER);
+    PROCEDURE generateRandomArtists(p_amount IN NUMBER);
 
-    PROCEDURE generateRandomEvents(e_amount IN NUMBER);
+    PROCEDURE generateRandomEvents(p_amount IN NUMBER);
 
     PROCEDURE generateRandomPerformances(p_amount IN NUMBER);
 
+    PROCEDURE bewijs_milestone_5_S1(p_amount_songs IN NUMBER, p_amount_artists IN NUMBER, p_amount_events IN NUMBER,
+                                    p_amount_performances IN NUMBER);
 END "PKG_SAMEN_MUZIEK";
