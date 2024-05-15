@@ -73,6 +73,7 @@ AS
 
         RETURN SYSTIMESTAMP - INTERVAL '1' SECOND * v_random_seconds;
     END generate_random_timestamp;
+
     FUNCTION generate_random_interval(max_minutes IN NUMBER, max_seconds IN NUMBER)
         RETURN INTERVAL DAY TO SECOND
         IS
@@ -95,18 +96,6 @@ AS
                EXTRACT(SECOND FROM (a - b));
     END;
 
-    FUNCTION generate_random_date(start_date IN DATE, end_date IN DATE)
-        RETURN DATE
-        IS
-        random_days NUMBER;
-        random_date DATE;
-    BEGIN
-        random_days := random_number(0, end_date - start_date); --TODO kijk na of het werkt
-        random_date := start_date + random_days;
-
-        RETURN random_date;
-    END;
-
 
     --S1
     FUNCTION get_random_song(songs IN string_array) --TODO wordt nergens gebruikt?, vanwege get_random_combinatie. Maar staat in de Milestone beschrijving
@@ -122,7 +111,7 @@ AS
         RETURN VARCHAR2
         IS
         random_index NUMBER;
-        random_song  VARCHAR2;
+        random_song  VARCHAR2(255);
     BEGIN
         random_index := TRUNC(random_number(1, stringArray.COUNT + 1));
         random_song := stringArray(random_index) || random_number(0, 10000);
@@ -156,7 +145,7 @@ AS
     PROCEDURE generateRandomSongs(p_amount IN NUMBER)
         IS
         v_counter             NUMBER := 0;
-        v_random_title        VARCHAR2;
+        v_random_title        VARCHAR2(255);
         v_random_release_date DATE;
         v_random_length       INTERVAL DAY TO SECOND;
         v_random_genre        NUMBER;
@@ -165,8 +154,8 @@ AS
         WHILE v_counter < p_amount
             LOOP
                 v_random_title := get_random_combination(songs);
-                v_random_release_date := generate_random_date(TO_DATE('01-01-1980', 'DD-MM-YYYY'),
-                                                              TO_DATE(CURRENT_DATE, 'DD-MM-YYYY'));
+                v_random_release_date := random_date(TO_DATE('01-01-1980', 'DD-MM-YYYY'),
+                                                     TO_DATE(CURRENT_DATE, 'DD-MM-YYYY'));
                 v_random_length :=
                         generate_random_interval(random_number(0, 60), random_number(0, 60));
                 v_random_genre := get_random_id_from_table('GENRES', 'GENRE_ID');
@@ -184,10 +173,10 @@ AS
         generateRandomArtists(p_amount IN NUMBER)
         IS
         v_counter            NUMBER := 0;
-        v_random_name        VARCHAR2;
-        v_random_surname     VARCHAR2;
-        v_random_stage_name  VARCHAR2;
-        v_random_nationality VARCHAR2;
+        v_random_name        VARCHAR2(255);
+        v_random_surname     VARCHAR2(255);
+        v_random_stage_name  VARCHAR2(255);
+        v_random_nationality VARCHAR2(255);
     BEGIN
         WHILE v_counter < p_amount
             LOOP
@@ -206,17 +195,17 @@ AS
         generateRandomEvents(p_amount IN NUMBER)
         IS
         v_counter           NUMBER := 0;
-        v_random_name       VARCHAR2;
+        v_random_name       VARCHAR2(255);
         v_random_start_date DATE;
         v_random_end_date   DATE;
-        v_random_location   VARCHAR2;
+        v_random_location   VARCHAR2(255);
 
     BEGIN
         WHILE v_counter < p_amount
             LOOP
                 v_random_name := get_random_combination(event_names); --TODO CHECK NA
-                v_random_start_date := generate_random_date(TO_DATE('01-01-1980', 'DD-MM-YYYY'),
-                                                            TO_DATE(CURRENT_DATE, 'DD-MM-YYYY'));
+                v_random_start_date := random_date(TO_DATE('01-01-1980', 'DD-MM-YYYY'),
+                                                   TO_DATE(CURRENT_DATE, 'DD-MM-YYYY'));
                 v_random_end_date := v_random_start_date + random_number(1, 5);
                 v_random_location := get_random_combination(event_locations);
 
@@ -261,7 +250,7 @@ AS
                     VALUES (v_artist, v_song, v_event, v_isLive, v_performance_duration);
                 ELSE
                     -- if it does, take a random part (one of the id's) of the composite key and regenerate it
-                    v_random_id_part := generate_random_number(1, 3);
+                    v_random_id_part := random_number(1, 3);
                     IF v_random_id_part = 1 THEN
                         v_artist := get_random_id_from_table('ARTISTS', 'ARTIST_ID');
                     ELSIF v_random_id_part = 2 THEN
@@ -290,143 +279,162 @@ AS
         generateRandomPerformances(p_amount_performances);
     END;
 
-    -- S2
-    FUNCTION random_genre_name return VARCHAR2
-        is
-        v_rand_i NUMBER;
-        v_temp   varchar2;
-    begin
-        v_rand_i := random_number(1, genrses.COUNT);
-        v_temp := genrses(v_rand_i) || TRUNC(dbms_random.value(100000000, 1000000000));
-        return v_temp;
-    end;
-
-
-    PROCEDURE generate_random_Genres(p_amount NUMBER) AS
-    BEGIN
-        FOR i IN 1 .. p_amount
-            LOOP
-                Insert Into GENRES (NAME)
-                values (random_genre_name);
-            END LOOP;
-        COMMIT;
-    END;
-
-
-    FUNCTION generate_random_email(p_first_name VARCHAR2, p_sur_name VARCHAR2)
-        RETURN VARCHAR2 IS
-        v_email_domains string_array;
-        v_email_domain  VARCHAR2(255);
-        v_random_index  NUMBER;
-    BEGIN
-        v_email_domains(1) := 'google.com';
-        v_email_domains(2) := 'outlook.com';
-        v_email_domains(3) := 'telenet.be';
-        v_email_domains(4) := 'yahoo.com';
-        v_email_domains(5) := 'hotmail.com';
-        v_email_domains(6) := 'aol.com';
-        v_email_domains(7) := 'icloud.com';
-        v_random_index := random_number(1, v_email_domains.COUNT);
-        v_email_domain := v_email_domains(TRUNC(v_random_index));
-
-        RETURN p_first_name || '.' || p_sur_name || '@' || v_email_domain;
-    END generate_random_email;
-    --generate reviewer
-    procedure generate_random_reviewer(p_amount number) as
-        V_fname   varchar2;
-        v_surname varchar2;
-    begin
-        FOR i IN 1 .. p_amount
-            LOOP
-                --name
-                V_fname := first_names(TRUNC(dbms_random.value(1, first_names.COUNT)));
-                v_surname := surnames(TRUNC(dbms_random.value(1, surnames.COUNT)));
-
-                Insert Into PERSONS (NAME, BIRTHDAY, EMAIL, COUNTRY_ID)
-                values (V_fname || ' ' || v_surname,
-                        random_date(TO_DATE('2004-02-16', 'YYYY-MM-DD'), SYSDATE),
-                        generate_random_email(V_fname, v_surname),
-                        get_random_nationality);
-                insert into COUNTRIEs (COUNTRY_ID, LETTER_CODE, COUNTRY_NAME)
-            END LOOP;
-    end;
-    --NATIONALITY
-    PROCEDURE generate_random_countries(p_amount NUMBER) AS
-        v_country_id   NUMBER;
-        v_letter_code  VARCHAR2(2);
-        v_country_name VARCHAR2(100);
-    BEGIN
-        FOR i IN 1 .. p_amount
-            LOOP
-                -- Generate random values for each field
-                v_country_id := random_number(1, 1000); -- Assuming country_id is a number between 1 and 1000
-                v_letter_code := DBMS_RANDOM.string('U', 2); -- Generate a random uppercase string of length 2
-                v_country_name := DBMS_RANDOM.string('A', 100);
-                -- Generate a random string of length 100
-
-                -- Insert the random values into the COUNTRIES table
-                INSERT INTO COUNTRIES (COUNTRY_ID, LETTER_CODE, COUNTRY_NAME)
-                VALUES (v_country_id, v_letter_code, v_country_name);
-            END LOOP;
-        COMMIT;
-    END generate_random_countries;
-    -- songs
-    PROCEDURE generate_songs_for_each_genre AS
-        v_genre_id            GENRES.GENRE_ID%TYPE;
-        CURSOR v_genres IS SELECT GENRE_ID
-                           FROM GENRES;
-        v_random_title        varchar2;
-        v_random_release_date DATE;
-        v_random_length       Interval day to second;
-        v_random_bpm          number;
-    BEGIN
-        FOR genre_rec IN v_genres
-            LOOP
-                v_genre_id := genre_rec.GENRE_ID;
-                FOR i IN 1..30
-                    LOOP
-                        -- Generate random values for each field
-                        v_random_title := get_random_combination(songs);
-                        v_random_release_date := generate_random_date(TO_DATE('01-01-1980', 'DD-MM-YYYY'),
-                                                                      TO_DATE(CURRENT_DATE, 'DD-MM-YYYY'));
-                        v_random_length := generate_random_interval(random_number(0, 60), random_number(0, 60));
-                        v_random_bpm := random_number(0, 999);
-
-                        -- Insert the random values into the SONGS table
-                        INSERT INTO SONGS (TITLE, RELEASEDATE, LENGTH, GENRE_ID, BPM)
-                        VALUES (v_random_title, v_random_release_date, v_random_length,
-                                v_genre_id, v_random_bpm);
-                    END LOOP;
-            END LOOP;
-        COMMIT;
-    END generate_songs_for_each_genre;
-    --generate review
-    PROCEDURE generate_reviews_for_each_song AS
-        v_song_id         SONGS.SONG_ID%TYPE;
-        CURSOR v_songs IS SELECT SONG_ID
-                          FROM SONGS;
-        v_random_reviewer PERSONS.PERSON_ID%TYPE;
-        v_random_rating   NUMBER;
-        v_random_comment  VARCHAR2(255);
-        v_random_date     DATE;
-    BEGIN
-        FOR song_rec IN v_songs
-            LOOP
-                v_song_id := song_rec.SONG_ID;
-                FOR i IN 1..60
-                    LOOP
-                        -- Generate random values for each field
-                        v_random_reviewer := get_random_id_from_table('PERSONS', 'PERSON_ID');
-                        v_random_rating := random_number(1, 10);
-                        v_random_comment := DBMS_RANDOM.string('A', 255);
-                        v_random_date := generate_random_date(TO_DATE('01-01-1980', 'DD-MM-YYYY'), SYSDATE);
-
-                        -- Insert the random values into the REVIEWS table
-                        INSERT INTO REVIEWS (SONG_ID, PERSON_ID, SCORE, BODY, REVIEW_DATE)
-                        VALUES (v_song_id, v_random_reviewer, v_random_rating, v_random_comment, v_random_date);
-                    END LOOP;
-            END LOOP;
-        COMMIT;
-    END generate_reviews_for_each_song;
-
+--     -- S2
+--     FUNCTION random_genre_name return VARCHAR2
+--         is
+--         v_rand_i NUMBER;
+--         v_temp   VARCHAR2(255);
+--     begin
+--         v_rand_i := random_number(1, genrses.COUNT);
+--         v_temp := genrses(v_rand_i) || TRUNC(dbms_random.value(100000000, 1000000000));
+--
+--         return v_temp;
+--     end;
+--
+--
+--     PROCEDURE generate_random_Genres(p_amount NUMBER) AS
+--         V_genre_name varchar2(255);
+--     BEGIN
+--         FOR i IN 1 .. p_amount
+--             LOOP
+--                 V_genre_name := random_genre_name();
+--                 Insert Into GENRES (NAME)
+--                 values (V_genre_name);
+--             END LOOP;
+--         COMMIT;
+--     END;
+--
+--
+--     FUNCTION generate_random_email(p_first_name VARCHAR2, p_sur_name VARCHAR2)
+--         RETURN VARCHAR2 IS
+--         v_email_domains string_array;
+--         v_email_domain  VARCHAR2(255);
+--         v_random_index  NUMBER;
+--     BEGIN
+--         v_email_domains(1) := 'google.com';
+--         v_email_domains(2) := 'outlook.com';
+--         v_email_domains(3) := 'telenet.be';
+--         v_email_domains(4) := 'yahoo.com';
+--         v_email_domains(5) := 'hotmail.com';
+--         v_email_domains(6) := 'aol.com';
+--         v_email_domains(7) := 'icloud.com';
+--         v_random_index := random_number(1, v_email_domains.COUNT);
+--         v_email_domain := v_email_domains(TRUNC(v_random_index));
+--
+--         RETURN p_first_name || '.' || p_sur_name || '@' || v_email_domain;
+--     END generate_random_email;
+--     --generate reviewer
+--     procedure generate_random_reviewer(p_amount number) as
+--         V_fname     VARCHAR2(255);
+--         v_surname   VARCHAR2(255);
+--         v_rand_date date;
+--         v_email     varchar2(255);
+--         V_nat       number;
+--
+--     begin
+--         FOR i IN 1 .. p_amount
+--             LOOP
+--                 --name
+--                 V_fname := first_names(TRUNC(dbms_random.value(1, first_names.COUNT)));
+--                 v_surname := surnames(TRUNC(dbms_random.value(1, surnames.COUNT)));
+--                 v_email := generate_random_email(V_fname, v_surname);
+--                 v_rand_date := random_date(TO_DATE('2004-02-16', 'YYYY-MM-DD'), SYSDATE);
+--                 V_nat := get_random_nationality;
+--
+--                 Insert Into PERSONS (NAME, BIRTHDAY, EMAIL, COUNTRY_ID)
+--                 values (V_fname || ' ' || v_surname, v_rand_date, v_email, V_nat);
+--             END LOOP;
+--     end;
+--     --NATIONALITY
+--     PROCEDURE generate_random_countries(p_amount NUMBER) AS
+--         v_country_id   NUMBER;
+--         v_letter_code  VARCHAR2(2);
+--         v_country_name VARCHAR2(100);
+--     BEGIN
+--         FOR i IN 1 .. p_amount
+--             LOOP
+--                 -- Generate random values for each field
+--                 v_country_id := random_number(1, 1000); -- Assuming country_id is a number between 1 and 1000
+--                 v_letter_code := DBMS_RANDOM.string('U', 2); -- Generate a random uppercase string of length 2
+--                 v_country_name := DBMS_RANDOM.string('A', 100);
+--                 -- Generate a random string of length 100
+--
+--                 -- Insert the random values into the COUNTRIES table
+--                 INSERT INTO COUNTRIES (COUNTRY_ID, LETTER_CODE, COUNTRY_NAME)
+--                 VALUES (v_country_id, v_letter_code, v_country_name);
+--             END LOOP;
+--         COMMIT;
+--     END generate_random_countries;
+--     -- songs
+--     PROCEDURE generate_songs_for_each_genre(p_amount number) AS
+--         v_genre_id            GENRES.GENRE_ID%TYPE;
+--         CURSOR v_genres IS SELECT GENRE_ID
+--                            FROM GENRES;
+--         v_random_title        VARCHAR2(255);
+--         v_random_release_date DATE;
+--         v_random_length       Interval day to second;
+--         v_random_bpm          number;
+--     BEGIN
+--         FOR genre_rec IN v_genres
+--             LOOP
+--                 v_genre_id := genre_rec.GENRE_ID;
+--                 FOR i IN 1..p_amount
+--                     LOOP
+--                         -- Generate random values for each field
+--                         v_random_title := get_random_combination(songs);
+--                         v_random_release_date := random_date(TO_DATE('01-01-1980', 'DD-MM-YYYY'),
+--                                                              TO_DATE(CURRENT_DATE, 'DD-MM-YYYY'));
+--                         v_random_length := generate_random_interval(random_number(0, 60), random_number(0, 60));
+--                         v_random_bpm := random_number(0, 999);
+--
+--                         -- Insert the random values into the SONGS table
+--                         INSERT INTO SONGS (TITLE, RELEASEDATE, LENGTH, GENRE_ID, BPM)
+--                         VALUES (v_random_title, v_random_release_date, v_random_length,
+--                                 v_genre_id, v_random_bpm);
+--                     END LOOP;
+--             END LOOP;
+--         COMMIT;
+--     END generate_songs_for_each_genre;
+--     --generate review
+--     PROCEDURE generate_reviews_for_each_song(p_amount number) AS
+--         CURSOR v_songs IS SELECT SONG_ID FROM SONGS;
+--         v_song_id         SONGS.SONG_ID%TYPE;
+--         v_random_reviewer PERSONS.PERSON_ID%TYPE;
+--         v_random_rating   NUMBER;
+--         v_random_comment  VARCHAR2(255);
+--         v_random_date     DATE;
+--
+--     BEGIN
+--         FOR song_rec IN v_songs
+--             LOOP
+--                 v_song_id := song_rec.SONG_ID;
+--                 FOR i IN 1..p_amount
+--                     LOOP
+--                         -- Generate random values for each field
+--                         v_random_reviewer := get_random_id_from_table('PERSONS', 'PERSON_ID');
+--                         v_random_rating := random_number(1, 10);
+--                         v_random_comment := DBMS_RANDOM.string('A', 255);
+--                         v_random_date := random_date(TO_DATE('01-01-1980', 'DD-MM-YYYY'), SYSDATE);
+--
+--                         -- Insert the random values into the REVIEWS table
+--                         INSERT INTO REVIEWS (SONG_ID, PERSON_ID, SCORE, BODY, REVIEW_DATE)
+--                         VALUES (v_song_id, v_random_reviewer, v_random_rating, v_random_comment, v_random_date);
+--                     END LOOP;
+--             END LOOP;
+--         COMMIT;
+--     END generate_reviews_for_each_song;
+--
+--
+--
+--
+--
+--     procedure bewijs_milestone_5_S2(p_amount_genre number, p_amount_songs number, p_amount_nationalitys number,
+--                                     p_amount_persons number, p_amount_reviews number) as
+--     begin
+--         generate_random_Genres(p_amount_genre);
+--         generate_songs_for_each_genre(p_amount_songs);
+--         generate_random_countries(p_amount_nationalitys);
+--         generate_random_reviewer(p_amount_persons);
+--         generate_reviews_for_each_song(p_amount_reviews);
+--     end;
 END "PKG_SAMEN_MUZIEK";
