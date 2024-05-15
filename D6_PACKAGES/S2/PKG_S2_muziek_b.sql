@@ -84,9 +84,11 @@ AS
                            p_birthday in date,
                            p_email in varchar,
                            p_countryAbv in varchar) is
+        v_countryId number;
     BEGIN
+        v_countryId := LOOKUP_COUNTRY(p_countryAbv);
         insert into PERSONS(name, birthday, email, country_id)
-        VALUES (p_name, p_birthday, p_email, LOOKUP_COUNTRY(p_countryAbv));
+        VALUES (p_name, p_birthday, p_email, v_countryId);
         commit;
     END;
 
@@ -95,9 +97,13 @@ AS
                            p_score in number,
                            p_body in clob,
                            p_review_date in date) is
+        v_song   number;
+        v_person number;
     begin
+        v_song := PKG_S1_MUZIEK.LOOKUP_SONG(p_songTitle);
+        v_person := LOOKUP_PERSON(p_personEmail);
         insert into REVIEWS(song_id, person_id, score, body, REVIEW_DATE)
-        values (PKG_S1_MUZIEK.LOOKUP_SONG(p_songTitle), LOOKUP_PERSON(p_personEmail), p_score, p_body, p_review_date);
+        values (v_song, v_person, p_score, p_body, p_review_date);
         commit;
     end;
 
