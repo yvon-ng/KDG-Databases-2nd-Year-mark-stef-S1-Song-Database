@@ -308,10 +308,86 @@ AS
                         random_date(TO_DATE('2004-02-16', 'YYYY-MM-DD'), SYSDATE),
                         generate_random_email(V_fname, v_surname),
                         get_random_nationality);
+                insert into COUNTRIEs (COUNTRY_ID, LETTER_CODE, COUNTRY_NAME)
             END LOOP;
     end;
+    --NATIONALITY
+    PROCEDURE generate_random_countries(p_amount NUMBER) AS
+        v_country_id   NUMBER;
+        v_letter_code  VARCHAR2(2);
+        v_country_name VARCHAR2(100);
+    BEGIN
+        FOR i IN 1 .. p_amount
+            LOOP
+                -- Generate random values for each field
+                v_country_id := random_number(1, 1000); -- Assuming country_id is a number between 1 and 1000
+                v_letter_code := DBMS_RANDOM.string('U', 2); -- Generate a random uppercase string of length 2
+                v_country_name := DBMS_RANDOM.string('A', 100);
+                -- Generate a random string of length 100
+
+                -- Insert the random values into the COUNTRIES table
+                INSERT INTO COUNTRIES (COUNTRY_ID, LETTER_CODE, COUNTRY_NAME)
+                VALUES (v_country_id, v_letter_code, v_country_name);
+            END LOOP;
+        COMMIT;
+    END generate_random_countries;
+    -- songs
+    PROCEDURE generate_songs_for_each_genre AS
+        v_genre_id            GENRES.GENRE_ID%TYPE;
+        CURSOR v_genres IS SELECT GENRE_ID
+                           FROM GENRES;
+        v_random_title        varchar2;
+        v_random_release_date DATE;
+        v_random_length       Interval day to second;
+        v_random_bpm          number;
+    BEGIN
+        FOR genre_rec IN v_genres
+            LOOP
+                v_genre_id := genre_rec.GENRE_ID;
+                FOR i IN 1..30
+                    LOOP
+                        -- Generate random values for each field
+                        v_random_title := get_random_combination(songs);
+                        v_random_release_date := generate_random_date(TO_DATE('01-01-1980', 'DD-MM-YYYY'),
+                                                                      TO_DATE(CURRENT_DATE, 'DD-MM-YYYY'));
+                        v_random_length := generate_random_interval(random_number(0, 60), random_number(0, 60));
+                        v_random_bpm := random_number(0, 999);
+
+                        -- Insert the random values into the SONGS table
+                        INSERT INTO SONGS (TITLE, RELEASEDATE, LENGTH, GENRE_ID, BPM)
+                        VALUES (v_random_title, v_random_release_date, v_random_length,
+                                v_genre_id, v_random_bpm);
+                    END LOOP;
+            END LOOP;
+        COMMIT;
+    END generate_songs_for_each_genre;
     --generate review
+    PROCEDURE generate_reviews_for_each_song AS
+        v_song_id         SONGS.SONG_ID%TYPE;
+        CURSOR v_songs IS SELECT SONG_ID
+                          FROM SONGS;
+        v_random_reviewer PERSONS.PERSON_ID%TYPE;
+        v_random_rating   NUMBER;
+        v_random_comment  VARCHAR2(255);
+        v_random_date     DATE;
+    BEGIN
+        FOR song_rec IN v_songs
+            LOOP
+                v_song_id := song_rec.SONG_ID;
+                FOR i IN 1..60
+                    LOOP
+                        -- Generate random values for each field
+                        v_random_reviewer := get_random_id_from_table('PERSONS', 'PERSON_ID');
+                        v_random_rating := random_number(1, 10);
+                        v_random_comment := DBMS_RANDOM.string('A', 255);
+                        v_random_date := generate_random_date(TO_DATE('01-01-1980', 'DD-MM-YYYY'), SYSDATE);
 
-
+                        -- Insert the random values into the REVIEWS table
+                        INSERT INTO REVIEWS (SONG_ID, PERSON_ID, SCORE, BODY, REVIEW_DATE)
+                        VALUES (v_song_id, v_random_reviewer, v_random_rating, v_random_comment, v_random_date);
+                    END LOOP;
+            END LOOP;
+        COMMIT;
+    END generate_reviews_for_each_song;
 
 END "PKG_SAMEN_MUZIEK";
