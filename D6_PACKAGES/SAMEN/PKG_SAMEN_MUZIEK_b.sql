@@ -135,7 +135,7 @@ AS
         v_first_primary_key NUMBER;
         v_last_primary_key  NUMBER;
     BEGIN
-        EXECUTE IMMEDIATE 'MIN(' || p_identity_column || '), MAX(' || p_identity_column || ') INTO ' ||
+        EXECUTE IMMEDIATE 'SELECT MIN(' || p_identity_column || '), MAX(' || p_identity_column || ') INTO ' ||
                           v_first_primary_key || ', ' || v_last_primary_key || ' FROM ' || p_table_name || ';';
         --TODO kijk na of het werkt
 --         SELECT MIN(GENRE_ID), MAX(GENRE_ID) INTO v_first_primary_key, v_last_primary_key FROM GENRES;
@@ -235,6 +235,9 @@ AS
         v_event                NUMBER;
         v_isLive               NUMBER;
         v_performance_duration INTERVAL DAY TO SECOND;
+        v_existing_performance NUMBER;
+        v_random_id_part       NUMBER;
+
     BEGIN
         WHILE v_counter < p_amount
             LOOP
@@ -244,11 +247,47 @@ AS
                 v_isLive := random_number(0, 1);
                 v_performance_duration := generate_random_interval(60, 60);
 
-                INSERT INTO PERFORMANCES (ARTIST_ID, SONG_ID, EVENT_ID, ISLIVE, PERFORMANCE_DURATION)
-                VALUES (v_artist, v_song, v_event, v_isLive, v_performance_duration);
+                -- Check if performance already exists
+                SELECT COUNT(*)
+                INTO v_existing_performance
+                FROM PERFORMANCES
+                WHERE ARTIST_ID = v_artist
+                  AND SONG_ID = v_song
+                  AND EVENT_ID = v_event;
 
+                -- if not insert performance
+                IF v_existing_performance = 0 THEN
+                    INSERT INTO PERFORMANCES (ARTIST_ID, SONG_ID, EVENT_ID, ISLIVE, PERFORMANCE_DURATION)
+                    VALUES (v_artist, v_song, v_event, v_isLive, v_performance_duration);
+                ELSE
+                    -- if it does, take a random part (one of the id's) of the composite key and regenerate it
+                    v_random_id_part := generate_random_number(1, 3);
+                    IF v_random_id_part = 1 THEN
+                        v_artist := get_random_id_from_table('ARTISTS', 'ARTIST_ID');
+                    ELSIF v_random_id_part = 2 THEN
+                        v_song := get_random_id_from_table('SONGS', 'SONG_ID');
+                    ELSE
+                        v_event := get_random_id_from_table('EVENTS', 'EVENT_ID');
+                    END IF;
+
+                    -- insert regenerated performance
+                    INSERT INTO PERFORMANCES (ARTIST_ID, SONG_ID, EVENT_ID, ISLIVE, PERFORMANCE_DURATION)
+                    VALUES (v_artist, v_song, v_event, v_isLive, v_performance_duration);
+                END IF;
                 v_counter := v_counter + 1;
             END LOOP;
+
+    END;
+
+    PROCEDURE
+        bewijs_milestone_5_S1(p_amount_songs IN NUMBER, p_amount_artists IN NUMBER, p_amount_events IN NUMBER,
+                              p_amount_performances IN NUMBER)
+        IS
+    BEGIN
+        generateRandomSongs(p_amount_songs);
+        generateRandomArtists(p_amount_artists);
+        generateRandomEvents(p_amount_events);
+        generateRandomPerformances(p_amount_performances);
     END;
 
     -- S2
