@@ -24,13 +24,6 @@ AS
                                                  'London, England', 'Indio, California', 'Boom',
                                                  'Black Rock City, Nevada',
                                                  'Barcelona', 'Miami, Florida');
-    genrses string_array := string_array('Pop', 'Rock', 'Hip Hop', 'Electronic', 'R&B', 'Country', 'Jazz', 'Blues',
-                                         'Reggae', 'Classical', 'Folk', 'Metal', 'Punk', 'Funk', 'Soul', 'Indie',
-                                         'Alternative', 'EDM', 'Rap', 'Gospel', 'Techno', 'Dubstep', 'Ska', 'Disco',
-                                         'House', 'Ambient', 'Trap', 'Grime', 'K-pop', 'Latin', 'Reggaeton', 'Salsa',
-                                         'Bollywood', 'J-Pop', 'Fusion', 'Acoustic', 'Chill', 'Instrumental', 'Opera',
-                                         'Ragtime', 'Swing', 'Bluegrass', 'Motown', 'Grunge', 'Psychedelic', 'Trip Hop',
-                                         'New Wave');
 
     --GLOBAL HELPER FUNC
     --RANDOM NUMBER
@@ -44,9 +37,15 @@ AS
     FUNCTION random_date(p_start_date IN DATE, p_end_date IN DATE)
         RETURN DATE AS
         v_random_days NUMBER;
+        v_random_date DATE;
     BEGIN
-        v_random_days := TRUNC(dbms_random.value(0, p_end_date - p_start_date));
-        RETURN p_start_date + v_random_days;
+        v_random_days := TRUNC(dbms_random.value(0, 20));
+        v_random_date := p_start_date + v_random_days;
+        WHILE v_random_date > p_end_date LOOP
+                v_random_days := TRUNC(dbms_random.value(0, 20));
+                v_random_date := p_start_date + v_random_days;
+            END LOOP;
+        RETURN v_random_date;
     END;
 
     --RANDOM TIMESTAMP
@@ -98,15 +97,6 @@ AS
 
 
     --S1
-    FUNCTION get_random_song(songs IN string_array) --TODO wordt nergens gebruikt?, vanwege get_random_combinatie. Maar staat in de Milestone beschrijving
-        RETURN VARCHAR2
-        IS
-        random_index NUMBER;
-    BEGIN
-        random_index := TRUNC(random_number(1, songs.COUNT + 1));
-        RETURN songs(random_index);
-    END;
-
     FUNCTION get_random_combination(stringArray IN string_array)
         RETURN VARCHAR2
         IS
@@ -169,8 +159,7 @@ AS
             END LOOP;
     END;
 
-    PROCEDURE
-        generateRandomArtists(p_amount IN NUMBER)
+    PROCEDURE generateRandomArtists(p_amount IN NUMBER)
         IS
         v_counter            NUMBER := 0;
         v_random_name        VARCHAR2(255);
@@ -191,8 +180,7 @@ AS
             END LOOP;
     END;
 
-    PROCEDURE
-        generateRandomEvents(p_amount IN NUMBER)
+    PROCEDURE generateRandomEvents(p_amount IN NUMBER)
         IS
         v_counter           NUMBER := 0;
         v_random_name       VARCHAR2(255);
@@ -215,8 +203,7 @@ AS
             END LOOP;
     END;
 
-    PROCEDURE
-        generateRandomPerformances(p_amount IN NUMBER)
+    PROCEDURE generateRandomPerformances(p_amount IN NUMBER)
         IS
         v_counter              NUMBER := 0;
         v_artist               NUMBER;
@@ -268,14 +255,17 @@ AS
 
     END;
 
-    PROCEDURE
-        bewijs_milestone_5_S1(p_amount_songs IN NUMBER, p_amount_artists IN NUMBER, p_amount_events IN NUMBER,
+    PROCEDURE bewijs_m5_S1(p_amount_songs IN NUMBER, p_amount_artists IN NUMBER, p_amount_events IN NUMBER,
                               p_amount_performances IN NUMBER)
         IS
     BEGIN
+        DBMS_OUTPUT.PUT_LINE('generating Songs');
         generateRandomSongs(p_amount_songs);
+        DBMS_OUTPUT.PUT_LINE('generating Artists');
         generateRandomArtists(p_amount_artists);
+        DBMS_OUTPUT.PUT_LINE('generating Events');
         generateRandomEvents(p_amount_events);
+        DBMS_OUTPUT.PUT_LINE('generating Performances');
         generateRandomPerformances(p_amount_performances);
     END;
 
