@@ -95,7 +95,7 @@ AS
     procedure "ADD_REVIEW"(p_songTitle in VARCHAR,
                            p_personEmail in VARCHAR,
                            p_score in number,
-                           p_body in clob,
+                           p_body in varchar2,
                            p_review_date in date) is
         v_song   number;
         v_person number;

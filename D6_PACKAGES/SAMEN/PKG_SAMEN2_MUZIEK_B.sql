@@ -196,7 +196,7 @@ AS
     FUNCTION randBody(p_amount_words NUMBER) RETURN VARCHAR2 IS
         v_random_word  VARCHAR2(255);
         v_random_index NUMBER;
-        v_result       clob := '';
+        v_result       varchar2(255) := '';
     BEGIN
         FOR i IN 1..p_amount_words
             LOOP
@@ -347,7 +347,7 @@ AS
         v_song_ids   song_id_array;
         v_person_ids person_id_array;
         v_score      number;
-        v_body       clob;
+        v_body       varchar2(255);
         v_rand_date  date;
         B_startDate  timestamp;
         B_endDate    timestamp;
