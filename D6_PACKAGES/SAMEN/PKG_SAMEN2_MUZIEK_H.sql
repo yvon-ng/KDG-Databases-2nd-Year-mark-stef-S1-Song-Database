@@ -12,4 +12,11 @@ CREATE OR REPLACE PACKAGE "PKG_SAMEN2_MUZIEK" AS
     procedure generate_random_reviews(p_amount number);
     PROCEDURE BEWIJS_M5_S2;
     PROCEDURE BEWIJS_RANDOM_M5;
+
+    PROCEDURE generate_random_Genres_bulk(p_amount NUMBER);
+    PROCEDURE generate_random_countries_bulk(p_amount NUMBER);
+    procedure generate_random_persons_bulk(p_amount number);
+    procedure generate_random_songs_bulk(p_amount number);
+    procedure generate_random_reviews_bulk(p_amount number);
+    PROCEDURE BEWIJS_M5_S2_BULK;
 END "PKG_SAMEN2_MUZIEK";
