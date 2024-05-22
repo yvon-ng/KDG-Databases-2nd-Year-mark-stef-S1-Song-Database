@@ -560,7 +560,7 @@ AS
                 for p in 1 ..v_person_ids.COUNT --p_amount
                     loop
                         v_table_review(v_counter).SCORE := random_number(1, 10);
-                        v_table_review(v_counter).BODY := randBody(random_number(1, 10));
+                        v_table_review(v_counter).BODY := randBody(random_number(5, 20));
                         v_table_review(v_counter).REVIEW_DATE :=
                                 random_date(TO_DATE('2004-02-16', 'YYYY-MM-DD'), SYSDATE);
                         v_table_review(v_counter).SONG_ID := s;
