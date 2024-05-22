@@ -94,7 +94,7 @@ CREATE TABLE reviews
     song_id     NUMBER NOT NULL,
     person_id   NUMBER NOT NULL,
     score       NUMBER NOT NULL,
-    Body        CLOB,
+    Body        VARCHAR2(255),
     review_date DATE   NOT NULL,
     CONSTRAINT REVIEW_PK PRIMARY KEY (song_id, person_id),
     CONSTRAINT score_in_range check (score >= 0 AND score <= 10)

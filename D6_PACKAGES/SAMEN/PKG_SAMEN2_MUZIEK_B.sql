@@ -1,35 +1,67 @@
 CREATE OR REPLACE PACKAGE BODY "PKG_SAMEN2_MUZIEK"
 AS
-    TYPE string_array IS VARRAY(100) OF VARCHAR2(100);
+    TYPE string_array IS VARRAY(200) OF VARCHAR2(100);
 
     genres_strings string_array := string_array('Pop', 'Rock', 'Hip Hop', 'Electronic', 'R&B', 'Country', 'Jazz',
-                                                'Blues',
-                                                'Reggae', 'Classical', 'Folk', 'Metal', 'Punk', 'Funk', 'Soul', 'Indie',
-                                                'Alternative', 'EDM', 'Rap', 'Gospel', 'Techno', 'Dubstep', 'Ska',
-                                                'Disco',
-                                                'House', 'Ambient', 'Trap', 'Grime', 'K-pop', 'Latin', 'Reggaeton',
-                                                'Salsa',
-                                                'Bollywood', 'J-Pop', 'Fusion', 'Acoustic', 'Chill', 'Instrumental',
-                                                'Opera',
-                                                'Ragtime', 'Swing', 'Bluegrass', 'Motown', 'Grunge', 'Psychedelic',
-                                                'Trip Hop',
-                                                'New Wave');
+                                                'Blues', 'Reggae', 'Classical', 'Folk', 'Metal', 'Punk', 'Funk', 'Soul',
+                                                'Indie', 'Alternative', 'EDM', 'Rap', 'Gospel', 'Techno', 'Dubstep',
+                                                'Ska', 'Disco', 'House', 'Ambient', 'Trap', 'Grime', 'K-pop', 'Latin',
+                                                'Reggaeton', 'Salsa', 'Bollywood', 'J-Pop', 'Fusion', 'Acoustic',
+                                                'Chill', 'Instrumental', 'Opera', 'Ragtime', 'Swing', 'Bluegrass',
+                                                'Motown', 'Grunge', 'Psychedelic', 'Trip Hop', 'New Wave');
     songs_strings string_array := string_array('Shape of You', 'Umbrella', 'Hotline Bling', 'Shake It Off',
                                                'Sicko Mode', 'Dance with me', 'Blackout', 'Cherry blossoms',
                                                'as it was', 'Babydoll');
-    first_names string_array := string_array('Ed', 'Robyn', 'Aubrey', 'Taylor',
-                                             'Jacques', 'Will', 'Bruno', 'Mac',
-                                             'Katheryn', 'Amethyst');
+    first_names string_array := string_array('Richard', 'Susan', 'Joseph', 'Jessica', 'Thomas', 'Sarah', 'Charles',
+                                             'Karen', 'Christopher', 'Nancy', 'Daniel', 'Lisa', 'Matthew', 'Betty',
+                                             'Anthony', 'Margaret', 'Mark', 'Sandra', 'Donald', 'Ashley', 'Steven',
+                                             'Kimberly', 'Paul', 'Emily', 'Andrew', 'Donna', 'Joshua', 'Michelle',
+                                             'Kenneth', 'Dorothy', 'Kevin', 'Carol', 'Brian', 'Amanda', 'George',
+                                             'Melissa', 'Edward', 'Deborah', 'Ronald', 'Stephanie', 'Timothy',
+                                             'Rebecca', 'Jason', 'Laura', 'Jeffrey', 'Sharon', 'Ryan', 'Cynthia',
+                                             'Jacob', 'Kathleen', 'Gary', 'Amy', 'Nicholas', 'Shirley', 'Eric',
+                                             'Angela', 'Stephen', 'Helen', 'Jonathan', 'Anna', 'Larry', 'Brenda',
+                                             'Justin', 'Pamela', 'Scott', 'Nicole', 'Brandon', 'Ruth', 'Frank',
+                                             'Katherine', 'Benjamin', 'Samantha', 'Gregory', 'Christine', 'Samuel',
+                                             'Emma', 'Raymond', 'Catherine', 'Patrick', 'Debra', 'Alexander',
+                                             'Virginia', 'Jack', 'Rachel', 'Dennis', 'Carolyn', 'Jerry', 'Janet',
+                                             'Tyler', 'Maria');
     surnames string_array := string_array('Sheeran', 'Fenty', 'Graham', 'Swift',
                                           'Webster', 'Smith', 'Mars', 'Miller',
-                                          'Hudson', 'Kelly');
-    emailDomains string_array := string_array('google.com', 'outlook.com', 'telenet.be', 'yahoo.com', 'hotmail.com',
-                                              'aol.com', 'icloud.com');
+                                          'Hudson', 'Kelly', 'Smith', 'Johnson', 'Williams', 'Jones', 'Brown', 'Davis',
+                                          'Clark', 'Rodriguez', 'Lewis', 'Lee', 'Walker', 'Hall', 'Allen', 'Young',
+                                          'Hernandez', 'King', 'Wright', 'Lopez', 'Hill', 'Scott', 'Green', 'Adams',
+                                          'Baker', 'Gonzalez', 'Nelson', 'Carter', 'Mitchell', 'Perez', 'Roberts',
+                                          'Turner', 'Phillips', 'Campbell', 'Parker', 'Evans', 'Edwards', 'Collins',
+                                          'Stewart', 'Sanchez', 'Morris', 'Rogers', 'Reed', 'Cook', 'Morgan', 'Bell',
+                                          'Murphy', 'Bailey', 'Rivera', 'Cooper', 'Richardson', 'Cox', 'Howard', 'Ward',
+                                          'Torres', 'Peterson', 'Gray', 'Ramirez', 'James', 'Watson', 'Brooks', 'Kelly',
+                                          'Sanders', 'Price', 'Bennett', 'Wood', 'Barnes', 'Ross', 'Henderson',
+                                          'Coleman', 'Jenkins', 'Perry', 'Powell', 'Long', 'Patterson', 'Hughes',
+                                          'Flores', 'Washington', 'Butler', 'Simmons', 'Foster', 'Gonzales', 'Bryant',
+                                          'Alexander', 'Russell', 'Griffin', 'Diaz', 'Hayes');
+    emailDomains string_array := string_array('gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'aol.com',
+                                              'yahoo.co.uk', 'btinternet.com', 'att.net', 'comcast.net', 'charter.net',
+                                              'mail.ru', 'rambler.ru', 'seznam.cz', 'wp.pl', 'o2.pl', 'libero.it',
+                                              'virgilio.it', 'email.it', 'tin.it', 'web.de', 't-online.de',
+                                              'freenet.de', 'posteo.de', 'zoznam.sk', 'centrum.cz', 'abv.bg',
+                                              'eircom.net', 'netzero.net', 'juno.com', 'btopenworld.com',
+                                              'btconnect.com', 'blueyonder.co.uk', 'talktalk.net', 'virginmedia.com',
+                                              'sky.com', 'orange.fr', 'wanadoo.fr', 'laposte.net', 'sfr.fr', 'free.fr',
+                                              'tele2.nl', 'planet.nl', 'telfort.nl', 'ziggo.nl', 'kpnmail.nl',
+                                              'xs4all.nl', 'hotmail.co.uk', 'live.co.uk', 'outlook.co.uk',
+                                              'ntlworld.com', 'tiscali.co.uk', 'virgin.net', 'supanet.com',
+                                              'talk21.com', 'lineone.net', 'doctors.org.uk', 'nhs.net',
+                                              'student.framingham.edu', 'alumni.harvard.edu', 'stu.cu.edu.ng',
+                                              'edu.esu.edu', 'edu.usf.edu', 'mymail.unisa.edu.au', 'uts.edu.au',
+                                              'student.adelaide.edu.au', 'griffithuni.edu.au', 'uqconnect.edu.au',
+                                              'alumni.unimelb.edu.au', 'unine.ch', 'alumni.ethz.ch', 'mail.utoronto.ca',
+                                              'alumni.ubc.ca', 'alumni.mcgill.ca', 'ualberta.ca', 'alumni.uwo.ca',
+                                              'uwo.ca', 'uottawa.ca');
     reviewBodyInhoud string_array := string_array('apple', 'bicycle', 'computer', 'dragon', 'elephant',
                                                   'forest', 'giraffe', 'harmony', 'island', 'jungle',
                                                   'kite', 'lemon', 'mountain', 'notebook', 'ocean',
                                                   'piano', 'quilt', 'rainbow', 'sunflower', 'tiger',
-                                                  'umbrella', 'violin', 'whale', 'xylophone', 'yacht',
                                                   'zebra', 'accordion', 'balloon', 'candle', 'dolphin',
                                                   'eagle', 'fountain', 'garden', 'honey', 'igloo',
                                                   'jellyfish', 'kettle', 'lighthouse', 'moon', 'nest',
@@ -44,7 +76,6 @@ AS
                                                   'cactus', 'desert', 'echo', 'feather', 'glacier',
                                                   'helicopter', 'internet', 'jungle', 'key', 'lantern',
                                                   'mountaineer', 'night', 'orchestra', 'pyramid', 'quasar');
-
     countryNames string_array := string_array('Canada', 'Brazil', 'Australia', 'Japan', 'Germany', 'France', 'Italy',
                                               'Mexico', 'Russia', 'India', 'China', 'South Africa', 'Egypt',
                                               'Argentina', 'Chile', 'Nigeria', 'Kenya', 'Spain', 'Portugal', 'Greece',
@@ -54,6 +85,7 @@ AS
                                               'Croatia', 'Serbia', 'Israel', 'United Arab Emirates', 'Qatar',
                                               'New Zealand', 'Indonesia', 'Malaysia', 'Singapore', 'Philippines',
                                               'Pakistan', 'Bangladesh');
+
     -- HELPERS
     FUNCTION random_number(p_min IN NUMBER, p_max IN NUMBER)
         RETURN NUMBER AS
@@ -69,7 +101,6 @@ AS
         RETURN p_start_date + v_random_days;
     END;
 
-    --NO USAGE
     FUNCTION generate_random_timestamp(
         p_min_timestamp TIMESTAMP DEFAULT NULL
     ) RETURN TIMESTAMP IS
@@ -92,7 +123,7 @@ AS
                                                              EXTRACT(SECOND FROM v_max_timestamp));
 
         RETURN SYSTIMESTAMP - INTERVAL '1' SECOND * v_random_seconds;
-    END generate_random_timestamp;
+    END;
 
     FUNCTION generate_random_interval(max_minutes IN NUMBER, max_seconds IN NUMBER)
         RETURN INTERVAL DAY TO SECOND
@@ -105,7 +136,7 @@ AS
 
         -- Construct the interval using the random values
         RETURN NUMTODSINTERVAL(random_minutes, 'MINUTE') + NUMTODSINTERVAL(random_seconds, 'SECOND');
-    END generate_random_interval;
+    END;
 
     FUNCTION timestamp_diff(a TIMESTAMP, b TIMESTAMP)
         RETURN NUMBER IS
@@ -147,7 +178,7 @@ AS
         v_email_domain := emailDomains(TRUNC(v_random_index));
 
         RETURN p_first_name || '.' || p_sur_name || random_number(0, 900) || '@' || v_email_domain;
-    END generate_random_email;
+    END;
 
     FUNCTION get_random_country_id RETURN NUMBER IS
         v_random_country_id NUMBER;
@@ -160,12 +191,12 @@ AS
         WHERE ROWNUM = 1;
 
         RETURN v_random_country_id;
-    END get_random_country_id;
+    END;
 
     FUNCTION randBody(p_amount_words NUMBER) RETURN VARCHAR2 IS
         v_random_word  VARCHAR2(255);
         v_random_index NUMBER;
-        v_result       clob := '';
+        v_result       varchar2(255) := '';
     BEGIN
         FOR i IN 1..p_amount_words
             LOOP
@@ -175,7 +206,7 @@ AS
             END LOOP;
 
         RETURN LTRIM(v_result);
-    END randBody;
+    END;
 
     FUNCTION randCountry RETURN VARCHAR2 IS
         v_random_word  VARCHAR2(70);
@@ -190,7 +221,7 @@ AS
             END LOOP;
 
         RETURN LTRIM(v_result || ' ' || random_number(0, 99));
-    END randCountry;
+    END;
 
     --S2_ nat
     PROCEDURE generate_random_countries(p_amount NUMBER) AS
@@ -223,11 +254,9 @@ AS
         COMMIT;
         B_endDate := CURRENT_TIMESTAMP;
         dbms_output.put_line('generated ' || p_amount || ' of countries in ' || timestamp_diff(B_endDate, B_startDate));
-    END generate_random_countries;
+    END;
 
     --S2_W genre
-
-
     PROCEDURE generate_random_Genres(p_amount NUMBER) AS
         V_genre_name varchar2(255);
         B_startDate  timestamp;
@@ -318,7 +347,7 @@ AS
         v_song_ids   song_id_array;
         v_person_ids person_id_array;
         v_score      number;
-        v_body       clob;
+        v_body       varchar2(255);
         v_rand_date  date;
         B_startDate  timestamp;
         B_endDate    timestamp;
@@ -372,4 +401,192 @@ AS
         dbms_output.put_line('random country name');
         dbms_output.put_line(randCountry());
     end;
+
+    --BULK
+    PROCEDURE generate_random_Genres_bulk(p_amount NUMBER) AS
+        TYPE t_genre_name IS TABLE OF VARCHAR2(255) index by PLS_INTEGER;
+        v_genre_names t_genre_name;
+        B_startDate   TIMESTAMP;
+        B_endDate     TIMESTAMP;
+    BEGIN
+        B_startDate := CURRENT_TIMESTAMP;
+
+        -- Generate random genre names
+        FOR i IN 1..p_amount
+            LOOP
+                v_genre_names(i) := random_genre_name();
+            END LOOP;
+
+        -- Insert all genre names into GENRES table
+        FORALL i IN 1..v_genre_names.COUNT
+            INSERT INTO GENRES (NAME) VALUES (v_genre_names(i));
+        COMMIT;
+
+        B_endDate := CURRENT_TIMESTAMP;
+        dbms_output.put_line('generated ' || p_amount || ' of genres in ' || timestamp_diff(B_endDate, B_startDate));
+    END;
+
+    PROCEDURE generate_random_countries_bulk(p_amount NUMBER) AS
+        TYPE t_c_ids IS TABLE OF varchar2(2) index by PLS_INTEGER;
+        TYPE t_letter_code IS TABLE OF varchar2(2) index by PLS_INTEGER;
+        TYPE t_country_name IS TABLE OF varchar2(100) index by PLS_INTEGER;
+        v_country_id   t_c_ids;
+        v_letter_code  t_letter_code;
+        v_country_name t_country_name;
+        v_1            number := 0;
+        v_2            number := 0;
+        B_startDate    timestamp;
+        B_endDate      timestamp;
+    begin
+        B_startDate := CURRENT_TIMESTAMP;
+
+        FOR i IN 1 .. p_amount
+            LOOP
+                v_1 := (TRUNC(MOD(i, 26)));
+                IF v_1 = 0 then
+                    v_2 := v_2 + 1;
+                end if;
+                v_country_id(i) := i + 1;
+                v_letter_code(i) := chr(65 + v_2) || chr(65 + v_1);
+                v_country_name(i) := randCountry;
+            END LOOP;
+
+        FORALL i in 1..p_amount
+            INSERT INTO COUNTRIES(country_id, letter_code, country_name)
+            values (v_country_id(i), v_letter_code(i), v_country_name(i));
+        COMMIT;
+        B_endDate := CURRENT_TIMESTAMP;
+        dbms_output.put_line('generated ' || p_amount || ' of countries in ' || timestamp_diff(B_endDate, B_startDate));
+    END;
+
+    procedure generate_random_persons_bulk(p_amount number) as
+        TYPE t_fname IS TABLE OF VARCHAR2(255) index by PLS_INTEGER;
+        TYPE t_surname IS TABLE OF VARCHAR2(255) index by PLS_INTEGER;
+        TYPE t_rand_date IS TABLE OF DATE index by PLS_INTEGER;
+        TYPE t_email IS TABLE OF VARCHAR2(255) index by PLS_INTEGER;
+        TYPE t_nat IS TABLE OF number index by PLS_INTEGER;
+        V_fname     t_fname;
+        v_surname   t_surname;
+        v_rand_date t_rand_date;
+        v_email     t_email;
+        V_nat       t_nat;
+        B_startDate timestamp;
+        B_endDate   timestamp;
+    begin
+        B_startDate := CURRENT_TIMESTAMP;
+
+        FOR i IN 1 .. p_amount
+            LOOP
+                V_fname(i) := first_names(TRUNC(dbms_random.value(1, first_names.COUNT)));
+                v_surname(i) := surnames(TRUNC(dbms_random.value(1, surnames.COUNT)));
+                v_email(i) := generate_random_email(V_fname(i), v_surname(i));
+                v_rand_date(i) := random_date(TO_DATE('2004-02-16', 'YYYY-MM-DD'), SYSDATE);
+                V_nat(i) := get_random_country_id;
+
+            END LOOP;
+
+        FORALL i in 1..p_amount
+            INSERT INTO PERSONS(NAME, BIRTHDAY, EMAIL, COUNTRY_ID)
+            values (V_fname(i), v_rand_date(i), v_email(i), V_nat(i));
+        commit;
+        B_endDate := CURRENT_TIMESTAMP;
+        dbms_output.put_line('generated ' || p_amount || ' of persons in ' || timestamp_diff(B_endDate, B_startDate));
+    end;
+
+    procedure generate_random_songs_bulk(p_amount number) as
+        TYPE genre_id_array IS TABLE OF GENRES.GENRE_ID%TYPE index by pls_integer;
+        v_genre_ids  genre_id_array;
+        --
+        TYPE table_son is table of SONGS%ROWTYPE index by PLS_INTEGER;
+        --
+        v_song_table table_son := table_son();
+        V_counter    number    := 0;
+        B_startDate  timestamp;
+        B_endDate    timestamp;
+    begin
+        B_startDate := CURRENT_TIMESTAMP;
+
+        SELECT GENRE_ID BULK COLLECT INTO v_genre_ids FROM GENRES;
+
+        FOR i IN 1..v_genre_ids.COUNT
+            LOOP
+                for j in 1..p_amount
+                    loop
+                        v_song_table(V_counter).TITLE := random_song_name;
+                        v_song_table(V_counter).RELEASEDATE :=
+                                random_date(TO_DATE('2004-02-16', 'YYYY-MM-DD'), CURRENT_DATE);
+                        v_song_table(V_counter).LENGTH := generate_random_interval(20, 10);
+                        v_song_table(V_counter).GENRE_ID := v_genre_ids(i);
+                        v_song_table(V_counter).BPM := random_number(1, 900);
+                        V_counter := V_counter + 1;
+
+                    END LOOP;
+            END LOOP;
+        commit;
+
+        FORALL i IN INDICES OF V_song_table
+            INSERT into SONGS(TITLE, RELEASEDATE, LENGTH, GENRE_ID, BPM)
+            VALUES (V_song_table(i).TITLE, V_song_table(i).RELEASEDATE, V_song_table(i).LENGTH,
+                    V_song_table(i).GENRE_ID, V_song_table(i).BPM);
+
+        B_endDate := CURRENT_TIMESTAMP;
+        dbms_output.put_line('generated ' || v_song_table.COUNT || ' of songs in ' ||
+                             timestamp_diff(B_endDate, B_startDate));
+    end;
+
+    procedure generate_random_reviews_bulk(p_amount number) as
+        TYPE song_id_array IS TABLE OF SONGS.SONG_ID%TYPE;
+        TYPE person_id_array IS TABLE OF PERSONS.PERSON_ID%TYPE;
+        v_song_ids     song_id_array;
+        v_person_ids   person_id_array;
+
+        --
+        Type table_review is table of REVIEWS%ROWTYPE index by PLS_INTEGER;
+        --
+        v_table_review table_review := table_review();
+        v_counter      number       := 0;
+        B_startDate    timestamp;
+        B_endDate      timestamp;
+    begin
+        B_startDate := CURRENT_TIMESTAMP;
+
+        SELECT SONG_ID BULK COLLECT INTO v_song_ids FROM SONGS;
+        SELECT PERSON_ID BULK COLLECT INTO v_person_ids FROM PERSONS order by dbms_random.value();
+
+
+        --for each song generate a review from everybody
+        for s in 1.. v_song_ids.COUNT
+            loop
+                for p in 1 ..v_person_ids.COUNT --p_amount
+                    loop
+                        v_table_review(v_counter).SCORE := random_number(1, 10);
+                        v_table_review(v_counter).BODY := randBody(random_number(5, 20));
+                        v_table_review(v_counter).REVIEW_DATE :=
+                                random_date(TO_DATE('2004-02-16', 'YYYY-MM-DD'), SYSDATE);
+                        v_table_review(v_counter).SONG_ID := s;
+                        v_table_review(v_counter).PERSON_ID := p;
+                        V_counter := V_counter + 1;
+                    end loop;
+            end loop;
+
+        --FORALL
+        FORALL i IN INDICES OF v_table_review
+            insert into REVIEWS(song_id, person_id, score, body, review_date)
+            VALUES (v_table_review(i).SONG_ID, v_table_review(i).PERSON_ID, v_table_review(i).SCORE,
+                    v_table_review(i).BODY, v_table_review(i).REVIEW_DATE);
+        commit;
+        B_endDate := CURRENT_TIMESTAMP;
+        dbms_output.put_line('generated ' || v_counter || ' of reviews in ' || timestamp_diff(B_endDate, B_startDate));
+    end;
+
+
+    PROCEDURE BEWIJS_M5_S2_BULK as
+    begin
+        PROJECT.PKG_SAMEN2_MUZIEK.generate_random_Genres_bulk(30);
+        PROJECT.PKG_SAMEN2_MUZIEK.GENERATE_RANDOM_COUNTRIES_BULK(30);
+        PROJECT.PKG_SAMEN2_MUZIEK.GENERATE_RANDOM_PERSONS_BULK(600);
+        PROJECT.PKG_SAMEN2_MUZIEK.GENERATE_RANDOM_SONGS_BULK(30);
+        PROJECT.PKG_SAMEN2_MUZIEK.generate_random_reviews_bulk(-1);
+    end;
+
 END "PKG_SAMEN2_MUZIEK";
