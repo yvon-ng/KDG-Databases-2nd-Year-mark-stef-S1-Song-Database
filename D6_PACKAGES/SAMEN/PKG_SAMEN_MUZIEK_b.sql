@@ -118,53 +118,53 @@ AS
             RETURN NULL;
     END get_random_genre_id;
 
---     FUNCTION get_random_artist_id RETURN NUMBER IS
---         v_random_artist_id NUMBER;
---     BEGIN
---         SELECT ARTIST_ID
---         INTO v_random_artist_id
---         FROM (SELECT ARTIST_ID
---               FROM ARTISTS
---               ORDER BY DBMS_RANDOM.VALUE)
---         WHERE ROWNUM = 1;
---
---         RETURN v_random_artist_id;
---     EXCEPTION
---         WHEN NO_DATA_FOUND THEN
---             RETURN NULL;
---     END get_random_artist_id;
+    FUNCTION get_random_artist_id RETURN NUMBER IS
+        v_random_artist_id NUMBER;
+    BEGIN
+        SELECT ARTIST_ID
+        INTO v_random_artist_id
+        FROM (SELECT ARTIST_ID
+              FROM ARTISTS
+              ORDER BY DBMS_RANDOM.VALUE)
+        WHERE ROWNUM = 1;
 
---     FUNCTION get_random_songs_id RETURN NUMBER IS
---         v_random_song_id NUMBER;
---     BEGIN
---         SELECT SONG_ID
---         INTO v_random_song_id
---         FROM (SELECT SONG_ID
---               FROM SONGS
---               ORDER BY DBMS_RANDOM.VALUE)
---         WHERE ROWNUM = 1;
---
---         RETURN v_random_song_id;
---     EXCEPTION
---         WHEN NO_DATA_FOUND THEN
---             RETURN NULL;
---     END get_random_songs_id;
+        RETURN v_random_artist_id;
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            RETURN NULL;
+    END get_random_artist_id;
 
---     FUNCTION get_random_event_id RETURN NUMBER IS
---         v_random_event_id NUMBER;
---     BEGIN
---         SELECT EVENT_ID
---         INTO v_random_event_id
---         FROM (SELECT EVENT_ID
---               FROM EVENTS
---               ORDER BY DBMS_RANDOM.VALUE)
---         WHERE ROWNUM = 1;
---
---         RETURN v_random_event_id;
---     EXCEPTION
---         WHEN NO_DATA_FOUND THEN
---             RETURN NULL;
---     END get_random_event_id;
+    FUNCTION get_random_songs_id RETURN NUMBER IS
+        v_random_song_id NUMBER;
+    BEGIN
+        SELECT SONG_ID
+        INTO v_random_song_id
+        FROM (SELECT SONG_ID
+              FROM SONGS
+              ORDER BY DBMS_RANDOM.VALUE)
+        WHERE ROWNUM = 1;
+
+        RETURN v_random_song_id;
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            RETURN NULL;
+    END get_random_songs_id;
+
+    FUNCTION get_random_event_id RETURN NUMBER IS
+        v_random_event_id NUMBER;
+    BEGIN
+        SELECT EVENT_ID
+        INTO v_random_event_id
+        FROM (SELECT EVENT_ID
+              FROM EVENTS
+              ORDER BY DBMS_RANDOM.VALUE)
+        WHERE ROWNUM = 1;
+
+        RETURN v_random_event_id;
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            RETURN NULL;
+    END get_random_event_id;
 
     FUNCTION get_random_nationality
         RETURN NUMBER
@@ -175,7 +175,6 @@ AS
         SELECT MIN(COUNTRY_ID), MAX(COUNTRY_ID) INTO v_first_primary_key, v_last_primary_key FROM COUNTRIES;
         RETURN random_number(v_first_primary_key, v_last_primary_key);
     END;
-
 
     PROCEDURE generateRandomSongs(p_amount IN NUMBER)
         IS
@@ -207,7 +206,63 @@ AS
             END LOOP;
         COMMIT;
         v_end_time := systimestamp;
-        DBMS_OUTPUT.PUT_LINE('Procedure "generateRandomSongs(' || p_amount || ')" heeft "' || p_amount || '" aantal records toegevoegd in "' || timestamp_diff(v_end_time, v_start_time) || '" ms');
+        DBMS_OUTPUT.PUT_LINE('Procedure "generateRandomSongs(' || p_amount || ')" heeft "' || p_amount ||
+                             '" aantal records toegevoegd in "' || timestamp_diff(v_end_time, v_start_time) || '" ms');
+    END;
+
+    PROCEDURE generateRandomSongs_bulk(p_amount IN NUMBER)
+        IS
+        TYPE song IS RECORD
+                     (
+                         title        VARCHAR2(255),
+                         release_date DATE,
+                         length       INTERVAL DAY TO SECOND,
+                         genre_id     NUMBER,
+                         bpm          NUMBER
+                     );
+        TYPE song_table IS TABLE OF song;
+        v_songs               song_table := song_table();
+        v_counter             NUMBER     := 0;
+        v_random_title        VARCHAR2(255);
+        v_random_release_date DATE;
+        v_random_length       INTERVAL DAY TO SECOND;
+        v_random_genre        NUMBER;
+        v_random_bpm          NUMBER;
+        v_start_time          TIMESTAMP;
+        v_end_time            TIMESTAMP;
+        v_genre_ids           type_tab_naam;
+    BEGIN
+        v_start_time := systimestamp;
+
+        SELECT GENRE_ID BULK COLLECT INTO v_genre_ids FROM GENRES;
+
+        WHILE v_counter < p_amount
+            LOOP
+                --inserten appart plaatsen, while loop behouden, waarbij record generate 2 loops, for all, eerst generen dan instoppen in een collection en dan alles inserten
+                v_random_title := get_random_combination(songs);
+                v_random_release_date := random_date(TO_DATE('01-01-1980', 'DD-MM-YYYY'),
+                                                     TO_DATE(CURRENT_DATE, 'DD-MM-YYYY'));
+                v_random_length :=
+                        generate_random_interval(random_number(0, 60), random_number(0, 60));
+                v_random_genre := v_genre_ids(random_number(1, v_genre_ids.COUNT));
+                v_random_bpm := random_number(0, 999);
+
+                v_songs.EXTEND;
+                v_songs(v_counter + 1) :=
+                        song(v_random_title, v_random_release_date, v_random_length, v_random_genre, v_random_bpm);
+
+                v_counter := v_counter + 1;
+            END LOOP;
+
+        FORALL i IN v_songs.FIRST .. v_songs.LAST
+            INSERT INTO SONGS (TITLE, RELEASEDATE, LENGTH, GENRE_ID, BPM)
+            VALUES (v_songs(i).title, v_songs(i).release_date, v_songs(i).length, v_songs(i).genre_id, v_songs(i).bpm);
+
+
+        COMMIT;
+        v_end_time := systimestamp;
+        DBMS_OUTPUT.PUT_LINE('Procedure "generateRandomSongs_bulk(' || p_amount || ')" heeft "' || p_amount ||
+                             '" aantal records toegevoegd in "' || timestamp_diff(v_end_time, v_start_time) || '" ms');
     END;
 
     PROCEDURE generateRandomArtists(p_amount IN NUMBER)
@@ -216,9 +271,9 @@ AS
         v_random_name        VARCHAR2(255);
         v_random_surname     VARCHAR2(255);
         v_random_stage_name  VARCHAR2(255);
-        v_random_nationality VARCHAR2(255);
-        v_start_time          TIMESTAMP;
-        v_end_time            TIMESTAMP;
+        v_random_nationality NUMBER;
+        v_start_time         TIMESTAMP;
+        v_end_time           TIMESTAMP;
     BEGIN
         v_start_time := systimestamp;
         WHILE v_counter < p_amount
@@ -234,7 +289,51 @@ AS
             END LOOP;
         COMMIT;
         v_end_time := systimestamp;
-        DBMS_OUTPUT.PUT_LINE('Procedure "generateRandomArtists(' || p_amount || ')" heeft "' || p_amount || '" aantal records toegevoegd in "' || timestamp_diff(v_end_time, v_start_time) || '" ms');
+        DBMS_OUTPUT.PUT_LINE('Procedure "generateRandomArtists(' || p_amount || ')" heeft "' || p_amount ||
+                             '" aantal records toegevoegd in "' || timestamp_diff(v_end_time, v_start_time) || '" ms');
+    END;
+
+    PROCEDURE generateRandomArtists_bulk(p_amount IN NUMBER)
+        IS
+        TYPE artist IS RECORD
+                       (
+                           name        VARCHAR2(255),
+                           surname     VARCHAR2(255),
+                           stage_name  VARCHAR2(255),
+                           nationality NUMBER
+                       );
+        TYPE artist_table IS TABLE OF artist;
+        v_artists            artist_table := artist_table();
+        v_counter            NUMBER       := 0;
+        v_random_name        VARCHAR2(255);
+        v_random_surname     VARCHAR2(255);
+        v_random_stage_name  VARCHAR2(255);
+        v_random_nationality NUMBER;
+        v_start_time         TIMESTAMP;
+        v_end_time           TIMESTAMP;
+    BEGIN
+        v_start_time := systimestamp;
+        WHILE v_counter < p_amount
+            LOOP
+                v_random_name := get_random_combination(first_names);
+                v_random_surname := get_random_combination(surnames);
+                v_random_stage_name := get_random_combination(stage_names);
+                v_random_nationality := get_random_nationality();
+
+                v_artists.EXTEND;
+                v_artists(v_counter + 1) :=
+                        artist(v_random_name, v_random_surname, v_random_stage_name, v_random_nationality);
+
+                v_counter := v_counter + 1;
+            END LOOP;
+
+        FORALL i IN v_artists.FIRST .. v_artists.LAST
+            INSERT INTO ARTISTS (NAME, SURNAME, STAGE_NAME, NATIONALITY)
+            VALUES (v_artists(i).name, v_artists(i).surname, v_artists(i).stage_name, v_artists(i).nationality);
+        COMMIT;
+        v_end_time := systimestamp;
+        DBMS_OUTPUT.PUT_LINE('Procedure "generateRandomArtists_bulk(' || p_amount || ')" heeft "' || p_amount ||
+                             '" aantal records toegevoegd in "' || timestamp_diff(v_end_time, v_start_time) || '" ms');
     END;
 
     PROCEDURE generateRandomEvents(p_amount IN NUMBER)
@@ -244,8 +343,8 @@ AS
         v_random_start_date DATE;
         v_random_end_date   DATE;
         v_random_location   VARCHAR2(255);
-        v_start_time          TIMESTAMP;
-        v_end_time            TIMESTAMP;
+        v_start_time        TIMESTAMP;
+        v_end_time          TIMESTAMP;
     BEGIN
         v_start_time := systimestamp;
         WHILE v_counter < p_amount
@@ -262,7 +361,53 @@ AS
             END LOOP;
         COMMIT;
         v_end_time := systimestamp;
-        DBMS_OUTPUT.PUT_LINE('Procedure "generateRandomEvents(' || p_amount || ')" heeft "' || p_amount || '" aantal records toegevoegd in "' || timestamp_diff(v_end_time, v_start_time) || '" ms');
+        DBMS_OUTPUT.PUT_LINE('Procedure "generateRandomEvents(' || p_amount || ')" heeft "' || p_amount ||
+                             '" aantal records toegevoegd in "' || timestamp_diff(v_end_time, v_start_time) || '" ms');
+    END;
+
+    PROCEDURE generateRandomEvents_bulk(p_amount IN NUMBER)
+        IS
+        TYPE event IS RECORD
+                      (
+                          name       VARCHAR2(255),
+                          start_date DATE,
+                          end_date   DATE,
+                          location   VARCHAR2(255)
+                      );
+        TYPE event_table IS TABLE OF event;
+        v_events            event_table := event_table();
+        v_counter           NUMBER      := 0;
+        v_random_name       VARCHAR2(255);
+        v_random_start_date DATE;
+        v_random_end_date   DATE;
+        v_random_location   VARCHAR2(255);
+        v_start_time        TIMESTAMP;
+        v_end_time          TIMESTAMP;
+    BEGIN
+        v_start_time := systimestamp;
+        WHILE v_counter < p_amount
+            LOOP
+                v_random_name := get_random_combination(event_names);
+                v_random_start_date := random_date(TO_DATE('01-01-1980', 'DD-MM-YYYY'),
+                                                   TO_DATE(CURRENT_DATE, 'DD-MM-YYYY'));
+                v_random_end_date := random_date(v_random_start_date, TO_DATE(CURRENT_DATE, 'DD-MM-YYYY'));
+                v_random_location := get_random_combination(event_locations);
+
+                v_events.EXTEND;
+                v_events(v_counter + 1) :=
+                        event(v_random_name, v_random_start_date, v_random_end_date, v_random_location);
+
+                v_counter := v_counter + 1;
+            END LOOP;
+
+        FORALL i IN v_events.FIRST .. v_events.LAST
+            INSERT INTO EVENTS (NAME, START_DATE, END_DATE, LOCATION)
+            VALUES (v_events(i).name, v_events(i).start_date, v_events(i).end_date, v_events(i).location);
+
+        COMMIT;
+        v_end_time := systimestamp;
+        DBMS_OUTPUT.PUT_LINE('Procedure "generateRandomEvents_bulk(' || p_amount || ')" heeft "' || p_amount ||
+                             '" aantal records toegevoegd in "' || timestamp_diff(v_end_time, v_start_time) || '" ms');
     END;
 
     PROCEDURE generateRandomPerformances(p_amount IN NUMBER)
@@ -274,12 +419,11 @@ AS
         v_isLive               NUMBER;
         v_performance_duration INTERVAL DAY TO SECOND;
         v_existing_performance NUMBER;
+        v_start_time           TIMESTAMP;
+        v_end_time             TIMESTAMP;
         v_artist_ids           type_tab_naam;
         v_song_ids             type_tab_naam;
         v_event_ids            type_tab_naam;
-        v_start_time          TIMESTAMP;
-        v_end_time            TIMESTAMP;
-        v_random_id_part       NUMBER;
     BEGIN
         v_start_time := systimestamp;
 
@@ -305,39 +449,105 @@ AS
 
                 -- if not insert performance
                 IF v_existing_performance = 0 THEN
-                    INSERT INTO PERFORMANCES (ARTIST_ID, SONG_ID, EVENT_ID, ISLIVE, PERFORMANCE_DURATION)
+                    INSERT
+                    INTO PERFORMANCES (ARTIST_ID, SONG_ID, EVENT_ID, ISLIVE, PERFORMANCE_DURATION)
                     VALUES (v_artist, v_song, v_event, v_isLive, v_performance_duration);
                 ELSE
-                    --                     -- if it does, take a random part (one of the id's) of the composite key and regenerate it
---                     v_random_id_part := random_number(1, 3);
---                     IF v_random_id_part = 1 THEN
---                         v_artist := get_random_artist_id();
---                     ELSIF v_random_id_part = 2 THEN
---                         v_song := get_random_songs_id();
---                     ELSE
---                         v_event := get_random_event_id();
---                     END IF;
---
---                     -- insert regenerated performance
---                     INSERT INTO PERFORMANCES (ARTIST_ID, SONG_ID, EVENT_ID, ISLIVE, PERFORMANCE_DURATION)
---                     VALUES (v_artist, v_song, v_event, v_isLive, v_performance_duration);
+                    -- (not implemented instead did recursion) if it does, take a random part (one of the id's) of the composite key and regenerate it
                     generateRandomPerformances(1);
                 END IF;
                 v_counter := v_counter + 1;
             END LOOP;
         COMMIT;
         v_end_time := systimestamp;
-        DBMS_OUTPUT.PUT_LINE('Procedure "generateRandomPerformances(' || p_amount || ')" heeft "' || p_amount || '" aantal records toegevoegd in "' || timestamp_diff(v_end_time, v_start_time) || '" ms');
+        DBMS_OUTPUT.PUT_LINE('Procedure "generateRandomPerformances(' || p_amount || ')" heeft "' || p_amount ||
+                             '" aantal records toegevoegd in "' || timestamp_diff(v_end_time, v_start_time) || '" ms');
     END;
 
-    PROCEDURE bewijs_m5_S1(p_amount_songs IN NUMBER, p_amount_artists IN NUMBER, p_amount_events IN NUMBER,
-                           p_amount_performances IN NUMBER)
+    PROCEDURE generateRandomPerformances_bulk(p_amount IN NUMBER)
+        IS
+        TYPE performance IS RECORD
+                            (
+                                artist               NUMBER,
+                                song                 NUMBER,
+                                event                NUMBER,
+                                isLive               NUMBER,
+                                performance_duration INTERVAL DAY TO SECOND
+                            );
+        TYPE performance_table IS TABLE OF performance;
+        v_performances         performance_table := performance_table();
+        v_counter              NUMBER            := 0;
+        v_artist               NUMBER;
+        v_song                 NUMBER;
+        v_event                NUMBER;
+        v_isLive               NUMBER;
+        v_performance_duration INTERVAL DAY TO SECOND;
+        v_existing_performance NUMBER;
+        v_artist_ids           type_tab_naam;
+        v_song_ids             type_tab_naam;
+        v_event_ids            type_tab_naam;
+        v_start_time           TIMESTAMP;
+        v_end_time             TIMESTAMP;
+--         v_random_id_part       NUMBER;
+    BEGIN
+        v_start_time := systimestamp;
+
+        SELECT ARTIST_ID BULK COLLECT INTO v_artist_ids FROM ARTISTS;
+        SELECT SONG_ID BULK COLLECT INTO v_song_ids FROM SONGS;
+        SELECT EVENT_ID BULK COLLECT INTO v_event_ids FROM EVENTS;
+
+        WHILE v_counter < p_amount
+            LOOP
+                v_artist := v_artist_ids(random_number(1, v_artist_ids.COUNT));
+                v_song := v_song_ids(random_number(1, v_song_ids.COUNT));
+                v_event := v_event_ids(random_number(1, v_event_ids.COUNT));
+                v_isLive := random_number(0, 1);
+                v_performance_duration := generate_random_interval(60, 60);
+
+                -- Check if performance already exists
+                SELECT COUNT(*)
+                INTO v_existing_performance
+                FROM PERFORMANCES
+                WHERE ARTIST_ID = v_artist
+                  AND SONG_ID = v_song
+                  AND EVENT_ID = v_event;
+
+                -- if not insert performance
+                IF v_existing_performance = 0 THEN
+                    v_performances.EXTEND;
+                    v_performances(v_counter + 1) := performance(v_artist, v_song, v_event, v_isLive,
+                                                                 v_performance_duration);
+                ELSE
+                    generateRandomPerformances_bulk(1);
+                END IF;
+                v_counter := v_counter + 1;
+            END LOOP;
+
+        FORALL i IN v_performances.FIRST .. v_performances.LAST
+            INSERT INTO PERFORMANCES (ARTIST_ID, SONG_ID, EVENT_ID, ISLIVE, PERFORMANCE_DURATION)
+            VALUES (v_performances(i).artist, v_performances(i).song, v_performances(i).event, v_performances(i).isLive,
+                    v_performances(i).performance_duration);
+
+        COMMIT;
+        v_end_time := systimestamp;
+        DBMS_OUTPUT.PUT_LINE('Procedure "generateRandomPerformances(' || p_amount || ')" heeft "' || p_amount ||
+                             '" aantal records toegevoegd in "' || timestamp_diff(v_end_time, v_start_time) || '" ms');
+    END;
+
+    PROCEDURE generate_s1_records(p_amount_songs IN NUMBER, p_amount_artists IN NUMBER, p_amount_events IN NUMBER,
+                                  p_amount_performances IN NUMBER)
         IS
     BEGIN
         generateRandomSongs(p_amount_songs);
         generateRandomArtists(p_amount_artists);
         generateRandomEvents(p_amount_events);
         generateRandomPerformances(p_amount_performances);
+    END;
+
+    PROCEDURE bewijs_m5_S1
+        IS
+    BEGIN
+        generate_s1_records(3000, 3000, 3000, 40000);
     END;
 
 END "PKG_SAMEN_MUZIEK";
