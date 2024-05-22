@@ -160,9 +160,6 @@ AS
         WHERE ROWNUM = 1;
 
         RETURN v_random_country_id;
-    EXCEPTION
-        WHEN NO_DATA_FOUND THEN
-            RETURN NULL;
     END get_random_country_id;
 
     FUNCTION randBody(p_amount_words NUMBER) RETURN VARCHAR2 IS
@@ -329,7 +326,7 @@ AS
         B_startDate := CURRENT_TIMESTAMP;
 
         SELECT SONG_ID BULK COLLECT INTO v_song_ids FROM SONGS;
-        SELECT PERSON_ID BULK COLLECT INTO v_person_ids FROM PERSONS;
+        SELECT PERSON_ID BULK COLLECT INTO v_person_ids FROM PERSONS order by dbms_random.value();
 
         --for each song generate a review from everybody
         for s in 1.. v_song_ids.COUNT
