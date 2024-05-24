@@ -84,8 +84,14 @@ CREATE TABLE Performances
     event_id             NUMBER                 NOT NULL,
     isLive               NUMBER                 NOT NULL,
     performance_duration interval day to second NOT NULL,
+    dj                   VARCHAR(255),
+    collaborator         VARCHAR2(255),
     CONSTRAINT PERFORMANCE_ID PRIMARY KEY (artist_id, song_id, event_id) not deferrable,
     CONSTRAINT isLive_bool check ((isLive = 0) or (isLive = 1))
+) PARTITION BY RANGE (isLive)
+(
+    PARTITION non_live_performances VALUES LESS THAN (1), -- voor een 0 value
+    PARTITION live_performances VALUES LESS THAN (2) -- voor een 1 value
 );
 
 

@@ -44,6 +44,15 @@ AS
                                                  'Pilton, England', 'Chicago, Illinois', 'Las Vegas, Nevada'
         );
 
+    dj_names string_array := string_array('Marshmello', 'Tiesto', 'Calvin Harris', 'David Guetta', 'Deadmau5', 'Avicii',
+                                          'Skrillex', 'Martin Garrix', 'Armin van Buuren', 'Diplo', 'Zedd',
+                                          'Steve Aoki', 'DJ Snake', 'Hardwell', 'Afrojack', 'Axwell Ingrosso',
+                                          'Kaskade Dillon Francis', 'Eric Prydz', 'Above & Beyond', 'Alan Walker',
+                                          'Don Diablo',
+                                          'The Chainsmokers', 'Kygo', 'Oliver Heldens',
+                                          'Nicky Romero', 'Alesso', 'Galantis', 'R3HAB', 'Nervo');
+
+
     --RANDOM DATA FUNCTIONS
     FUNCTION random_number(p_min IN NUMBER, p_max IN NUMBER)
         RETURN NUMBER AS
@@ -115,7 +124,8 @@ AS
         g_counter := g_counter + 1;
 
 --         random_song := stringArray(random_index) || random_number(0, 1000000);
-        random_song := stringArray(random_index) || g_counter;
+        -- om min 40MB te verkrijgen heb ik de waarde 2 keer achter elkaar geplaats
+        random_song := stringArray(random_index) || g_counter || ' ' || stringArray(random_index) || g_counter;
         RETURN random_song;
     END;
 
@@ -246,6 +256,8 @@ AS
         v_event                NUMBER;
         v_isLive               NUMBER;
         v_performance_duration INTERVAL DAY TO SECOND;
+        v_dj                   VARCHAR(255);
+        v_collaborator         VARCHAR(255);
         v_existing_performance NUMBER;
         v_start_time           TIMESTAMP;
         v_end_time             TIMESTAMP;
@@ -264,8 +276,10 @@ AS
                 v_artist := v_artist_ids(random_number(1, v_artist_ids.COUNT));
                 v_song := v_song_ids(random_number(1, v_song_ids.COUNT));
                 v_event := v_event_ids(random_number(1, v_event_ids.COUNT));
-                v_isLive := random_number(0, 1);
+                v_isLive := random_number(0, 2);
                 v_performance_duration := generate_random_interval(60, 60);
+                v_dj := get_random_combination(dj_names);
+                v_collaborator := get_random_combination(stage_names);
 
                 -- Check if performance already exists
                 SELECT COUNT(*)
@@ -278,8 +292,8 @@ AS
                 -- if not insert performance
                 IF v_existing_performance = 0 THEN
                     INSERT
-                    INTO PERFORMANCES (ARTIST_ID, SONG_ID, EVENT_ID, ISLIVE, PERFORMANCE_DURATION)
-                    VALUES (v_artist, v_song, v_event, v_isLive, v_performance_duration);
+                    INTO PERFORMANCES (ARTIST_ID, SONG_ID, EVENT_ID, ISLIVE, PERFORMANCE_DURATION, DJ, COLLABORATOR)
+                    VALUES (v_artist, v_song, v_event, v_isLive, v_performance_duration, v_dj, v_collaborator);
                 ELSE
                     -- (not implemented instead did recursion) if it does, take a random part (one of the id's) of the composite key and regenerate it
                     generateRandomPerformances(1);
@@ -444,7 +458,9 @@ AS
                                 song                 NUMBER,
                                 event                NUMBER,
                                 isLive               NUMBER,
-                                performance_duration INTERVAL DAY TO SECOND
+                                performance_duration INTERVAL DAY TO SECOND,
+                                dj                   VARCHAR(255),
+                                collaborator         VARCHAR2(255)
                             );
         TYPE performance_table IS TABLE OF performance;
         v_performances         performance_table := performance_table();
@@ -454,6 +470,8 @@ AS
         v_event                NUMBER;
         v_isLive               NUMBER;
         v_performance_duration INTERVAL DAY TO SECOND;
+        v_dj                   VARCHAR2(255);
+        v_collaborator         VARCHAR2(255);
         v_artist_ids           type_table_ids;
         v_song_ids             type_table_ids;
         v_event_ids            type_table_ids;
@@ -485,13 +503,15 @@ AS
                                             EXIT;
                                         END IF;
                                         v_event := v_event_ids(k);
-                                        v_isLive := random_number(0, 1);
+                                        v_isLive := random_number(0, 2);
                                         v_performance_duration := generate_random_interval(60, 60);
+                                        v_dj := get_random_combination(dj_names);
+                                        v_collaborator := get_random_combination(stage_names);
                                         v_performances.EXTEND;
 
                                         v_performances(v_counter + 1) :=
                                                 performance(v_artist, v_song, v_event, v_isLive,
-                                                            v_performance_duration);
+                                                            v_performance_duration, v_dj, v_collaborator);
                                         v_counter := v_counter + 1;
                                     END LOOP;
                             END LOOP;
@@ -499,9 +519,9 @@ AS
             END LOOP;
 
         FORALL i IN v_performances.FIRST .. v_performances.LAST
-            INSERT INTO PERFORMANCES (ARTIST_ID, SONG_ID, EVENT_ID, ISLIVE, PERFORMANCE_DURATION)
+            INSERT INTO PERFORMANCES (ARTIST_ID, SONG_ID, EVENT_ID, ISLIVE, PERFORMANCE_DURATION, DJ, COLLABORATOR)
             VALUES (v_performances(i).artist, v_performances(i).song, v_performances(i).event, v_performances(i).isLive,
-                    v_performances(i).performance_duration);
+                    v_performances(i).performance_duration, v_performances(i).dj, v_performances(i).collaborator);
 
         COMMIT;
         v_end_time := systimestamp;
