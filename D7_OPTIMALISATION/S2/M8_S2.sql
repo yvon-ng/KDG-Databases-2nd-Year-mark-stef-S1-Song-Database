@@ -4,7 +4,6 @@ BEGIN
     DBMS_STATS.GATHER_TABLE_STATS('PROJECT', 'REVIEWS');
 END;
 
-
 select segment_name,
        segment_type,
        sum(bytes / 1024 / 1024)          MB,
@@ -12,7 +11,6 @@ select segment_name,
 from dba_segments
 where segment_name = 'REVIEWS'
 group by segment_name, segment_type;
-
 
 -- overzicht van alle users en hoeveel ze gem aan een review geven
 explain plan for
@@ -23,9 +21,7 @@ from PERSONS p
 group by P.NAME, p.EMAIL, c.COUNTRY_NAME
 order by COUNTRY_NAME;
 
-
 SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
-
 
 --mat view
 --result of a querry so need to run mater view to update all subviews
@@ -47,8 +43,6 @@ AS
              join PROJECT.REVIEWS R on p.PERSON_ID = R.PERSON_ID
     group by P.NAME, p.EMAIL, c.COUNTRY_NAME
     order by COUNTRY_NAME;
-
-
 
 Explain Plan for
 SELECT *
